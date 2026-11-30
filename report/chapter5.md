@@ -15,7 +15,7 @@ Con el objetivo de garantizar un desarrollo fluido, estandarizado y consistente 
 | Version Control                     | Github / Rider     | Alojamiento de repositorios y gestión de versiones aplicando Gitflow y Conventional Commits.               |
 | Documentation                       | Markdown           | Documentación del reporte del proyecto.                                                                    |
 | Database Management                 | MySQL 8 / MySQL Workbench     | Motor de base de datos relacional y herramienta de administración y consulta.               |
-| API Documentation                   | OpenAPI / Scalar           |  Documento OpenAPI generado por el propio API y explorado de forma interactiva mediante Scalar.                                                                    |
+| API Documentation                   | Swashbuckle / Scalar       |  Documento OpenAPI generado por el propio API con Swashbuckle y explorado de forma interactiva mediante Scalar.                                                    |
 | Software Development (Web Services) | JetBrains Rider           |  IDE para el desarrollo del RESTful API con C# y ASP.NET Core 10.                                   |
 | Containerization                    | Docker Desktop / Docker Compose | Ejecución local de MySQL 8.4 y del RESTful API en contenedores; imagen del API para el despliegue. |
 | Automated Testing                   | xUnit / WebApplicationFactory / SQLite en memoria | Pruebas de dominio e integración del RESTful API (`dotnet test`). |

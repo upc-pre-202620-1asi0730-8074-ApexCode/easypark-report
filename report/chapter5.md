@@ -63,7 +63,7 @@ Para mantener un historial claro, consistente y facilitar la generación automá
     - Clases e Interfaces: PascalCase (ej. `LaboratoryController`).
     - Constantes: UPPER_CASE (ej. `MAX_GAS_LEVEL`).
     - Archivos CSS/HTML/Componentes: kebab-case (ej. `dashboard-view.component.html`).
-    - **C# (RESTful API):** clases, interfaces (prefijo `I`), métodos, propiedades y constantes en PascalCase (ej. `ReservationCommandService`, `IParkingSpaceRepository`); variables locales y parámetros en camelCase (ej. `plateNumber`).
+    - **C# (RESTful API):** clases, interfaces (prefijo `I`), métodos, propiedades y constantes en PascalCase (ej. `ReservationCommandService`, `IParkingSpotRepository`); variables locales y parámetros en camelCase (ej. `plateNumber`).
     - **JavaScript (Web Application):** variables y funciones en camelCase (ej. `currentReservation`); clases en PascalCase (ej. `AccessMovement`); constantes de módulo en UPPER_CASE.
     - **Archivos Vue, CSS y HTML:** kebab-case (ej. `access-form.vue`, `parking-stay-list.vue`).
     - **Base de datos:** tablas y columnas en `snake_case` y en inglés, según 4.8.
@@ -592,7 +592,7 @@ Las historias del Sprint 3 se descomponen en tareas técnicas. Las horas, respon
 
 #### 5.2.3.4 Development Evidence for Sprint Review
 
-En el Sprint 3 se implementó la primera versión de los Web Services de EasyPark, **EasyPark Platform**, en C# con ASP.NET Core 10. El codigo se organiza como un monolito modular que inicio con cinco bounded contexts —`Iam`, `Profiles`, `ParkingManagement`, `Reservations` y `AccessControl`— y se extendio con `MonitoringAlerts`, `Notifications` y `AnalyticsReporting` y un núcleo compartido (`Shared`). Cada contexto se divide en las capas `Domain` (agregados, objetos de valor, comandos, consultas y contratos de repositorio), `Application` (servicios de comandos y consultas y fachada ACL), `Infrastructure` (configuración de Entity Framework Core y repositorios) e `Interfaces` (controladores REST, recursos y *assemblers*), siguiendo la estructura del proyecto de referencia del curso.
+En el Sprint 3 se implementó la primera versión de los Web Services de EasyPark, **EasyPark Platform**, en C# con ASP.NET Core 10. El código se organiza como un monolito modular con cinco módulos físicos por bounded context core y genérico —`Iam`, `Profiles`, `ParkingManagement`, `Reservations` y `AccessControl`— y un sexto módulo compartido `ExtendedFeatures` que agrupa los tres bounded contexts de soporte (Monitoring and Alerts, Notifications, Analytics and Reporting) y el almacén de sesiones de IAM. Un núcleo compartido (`Shared`) ofrece utilidades comunes (`DomainException`, `Guard`, `IBaseRepository`, `IUnitOfWork`, `AppDbContext`, middleware HTTP). Cada módulo se divide en las capas `Domain` (agregados, objetos de valor, comandos, consultas y contratos de repositorio), `Application` (servicios de comandos y consultas y fachada ACL), `Infrastructure` (configuración de Entity Framework Core y repositorios) e `Interfaces` (controladores REST, recursos y *assemblers*), siguiendo la estructura del proyecto de referencia del curso.
 
 Principales decisiones de implementación:
 

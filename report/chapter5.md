@@ -203,31 +203,31 @@ https://trello.com/b/KxGrDhN2/sprintseasypark
 1. Captura de la Landing Page
    ![tb1 Landing Page - Inicio.png](../assets/images/tb1%20Landing%20Page%20-%20Inicio.png)
 
-2. Captura del apartado "Quienes somos":
+2. Captura del sección "Quienes somos":
    ![tb1 Landing Page - About us.png](../assets/images/tb1%20Landing%20Page%20-%20About%20us.png)
 
-3. Captura del apartado "Beneficios":
+3. Captura del sección "Beneficios":
    ![tb1 Landing Page - Benefits.png](../assets/images/tb1%20Landing%20Page%20-%20Benefits.png)
 
-4. Captura del apartado "Funcionalidades":
+4. Captura del sección "Funcionalidades":
    ![tb1 Landing Page - Features.png](../assets/images/tb1%20Landing%20Page%20-%20Features.png)
 
-5. Captura del apartado "Reservas":
+5. Captura del sección "Reservas":
    ![tb1 Landing Page - Bookings.png](../assets/images/tb1%20Landing%20Page%20-%20Bookings.png)
 
-6. Captura del apartado "Precios":
+6. Captura del sección "Precios":
    ![tb1 Landing Page -Pricing.png](../assets/images/tb1%20Landing%20Page%20-Pricing.png)
 
-7. Captura del apartado "Technology":
+7. Captura del sección "Technology":
    ![tb1 Landing Page - Technology.png](../assets/images/tb1%20Landing%20Page%20-%20Technology.png)
 
-8. Captura del apartado "Nuestro Equipo":
+8. Captura del sección "Nuestro Equipo":
    ![tb1 Landing Page - Our Team.png](../assets/images/tb1%20Landing%20Page%20-%20Our%20Team.png)
 
-9. Captura del apartado "Contacto"
+9. Captura del sección "Contacto"
    ![tb 1 Landing Page -Contact.png](../assets/images/tb%201%20Landing%20Page%20-Contact.png)
 
-10. Captura del apartado "Pie de pagina"
+10. Captura del sección "Pie de pagina"
     ![tb1 Landing Page - Footer.png](../assets/images/tb1%20Landing%20Page%20-%20Footer.png)
 
 #### 5.2.1.6 Services Documentation Evidence for Sprint Review.
@@ -302,9 +302,9 @@ En esta sección se describen los principales acuerdos y definiciones realizadas
 <tr>
     <td>Sprint Goal & User Stories</td>
     <td>
-      Our focus is on que el conductor pueda buscar y reservar un espacio, y el personal operativo pueda registrar el ingreso, la ocupación y la salida de los vehículos en la plataforma.
-      We believe it delivers reducción en el tiempo de búsqueda para conductores y mayor control operativo to los administradores de estacionamientos independientes.
-      This will be confirmed when el conductor complete una reserva en la aplicación y el administrador pueda visualizar el cambio de estado (a "Ocupado" o "Reservado") en su panel de control en tiempo real.
+      Our focus is on enabling drivers to find and reserve parking spaces and allowing parking operators to register vehicle entries, occupancy and exits.
+      We believe it delivers a shorter parking search process to drivers and clearer operational control to independent parking operators.
+      This will be confirmed when a driver completes a reservation and the operator can observe the corresponding space status in the dashboard.
     </td>
   </tr>
 
@@ -470,18 +470,18 @@ Los demás recursos (parking-facilities, reservations, access-movements, alerts,
 
 El recorrido de la aplicación es el siguiente:
 
-1.  Apartado de Acceso y registro digital ![EasyPark Admin Accesos y registro digital.png](../assets/images/EasyPark%20Admin%20Accesos%20y%20registro%20digital.png)
-2.  Apartado de registro de usuario ![EasyPark Admin Sign In.png](../assets/images/EasyPark%20Admin%20Sign%20In.png)
-3.  Apartado de Buscar estacionamiento ![EasyPark Admin Find Parking.png](../assets/images/EasyPark%20Admin%20Find%20Parking.png)
-4.  Apartado de reservaciones ![EasyPark Admin My reservations.png](../assets/images/EasyPark%20Admin%20My%20reservations.png)
-5.  Apartado de Notificaciones ![EasyPark Admin Notifications.png](../assets/images/EasyPark%20Admin%20Notifications.png)
-6.  Apartado de monitoreo y alertas ![EasyPark Admin Monitoreo y alertas.png](../assets/images/EasyPark%20Admin%20Monitoreo%20y%20alertas.png)
-7.  Apartado de Mi perfil tipo Admin ![EasyPark Admin Mi perfil.png](../assets/images/EasyPark%20Admin%20Mi%20perfil.png)
-8.  Apartado de Mi perfil tipo Usuario ![EasyPark User My profile.png](../assets/images/EasyPark%20User%20My%20profile.png)
-9.  Apartado de panel de control ![EasyPark Admin panel Control.png](../assets/images/EasyPark%20Admin%20panel%20Control.png)
-10. Apartado de Reportes y analítica ![EasyPark Admin Reportes y Analitica.png](../assets/images/EasyPark%20Admin%20Reportes%20y%20Analitica.png)
-11. Apartado de Registrar accesos ![EasyPark Admin Registrar acceso.png](../assets/images/EasyPark%20Admin%20Registrar%20acceso.png)
-12. Apartado de Instalaciones ![EasyPark Admin Mis instalaciones.png](../assets/images/EasyPark%20Admin%20Mis%20instalaciones.png)
+1.  Sección de Acceso y registro digital ![EasyPark Admin Accesos y registro digital.png](../assets/images/EasyPark%20Admin%20Accesos%20y%20registro%20digital.png)
+2.  Sección de registro de usuario ![EasyPark Admin Sign In.png](../assets/images/EasyPark%20Admin%20Sign%20In.png)
+3.  Sección de Buscar estacionamiento ![EasyPark Admin Find Parking.png](../assets/images/EasyPark%20Admin%20Find%20Parking.png)
+4.  Sección de reservaciones ![EasyPark Admin My reservations.png](../assets/images/EasyPark%20Admin%20My%20reservations.png)
+5.  Sección de Notificaciones ![EasyPark Admin Notifications.png](../assets/images/EasyPark%20Admin%20Notifications.png)
+6.  Sección de monitoreo y alertas ![EasyPark Admin Monitoreo y alertas.png](../assets/images/EasyPark%20Admin%20Monitoreo%20y%20alertas.png)
+7.  Sección de Mi perfil tipo Admin ![EasyPark Admin Mi perfil.png](../assets/images/EasyPark%20Admin%20Mi%20perfil.png)
+8.  Sección de Mi perfil tipo Usuario ![EasyPark User My profile.png](../assets/images/EasyPark%20User%20My%20profile.png)
+9.  Sección de panel de control ![EasyPark Admin panel Control.png](../assets/images/EasyPark%20Admin%20panel%20Control.png)
+10. Sección de Reportes y analítica ![EasyPark Admin Reportes y Analitica.png](../assets/images/EasyPark%20Admin%20Reportes%20y%20Analitica.png)
+11. Sección de Registrar accesos ![EasyPark Admin Registrar acceso.png](../assets/images/EasyPark%20Admin%20Registrar%20acceso.png)
+12. Sección de Instalaciones ![EasyPark Admin Mis instalaciones.png](../assets/images/EasyPark%20Admin%20Mis%20instalaciones.png)
 
 
 #### 5.2.2.7 Software Deployment Evidence for Sprint Review.
@@ -494,7 +494,7 @@ El despliegue de un backend productivo con base de datos relacional y hosting en
 
 Analíticos de contribución del repositorio con respecto al sprint 2:
 
-![Contribution Sprint2.png](../assets/Contribution%20Sprint2.png)
+![Contribution Sprint2.png](../assets/images/Contribution%20Sprint2.png)
 
 #### 5.2.2.8 Team Collaboration Insights during Sprint.
 
@@ -523,7 +523,7 @@ En esta sección se describen los acuerdos, antecedentes y objetivos establecido
 | **Attendees (Planning Meeting)** | Evangelista Ygnacio, Sergio Joaquin <br> Saravia Huaricancha, Arturo Axel <br> Negrón Muñoz, Cayo Manuel Stefano <br> Martín Farro, Alexis Sebastián <br> Lucas Córdova, Alvar |
 | **Sprint 2 Review Summary** | Durante el Sprint 2 se implementó la primera versión de la Frontend Web Application (v1.0.0) con Vue 3, PrimeVue, Pinia, Vue Router y vue-i18n, organizada por bounded context. Se completaron los contextos Identity and Access Management y Profiles and Vehicles, y se aplicaron las correcciones de la AV1. La aplicación consumió una API simulada con json-server, por lo que los datos no persistían en una base de datos real. |
 | **Sprint 2 Retrospective Summary** | El equipo mejoró en cuanto participación y hubo mejor comunicación entre los miembros. Se acordó que cada integrante mantenga sus bounded contexts en su propia rama, que se priorice el reemplazo de la API simulada por un RESTful API real y que las correcciones de la TB1 se resuelvan dentro del Sprint 3. |
-| **Sprint Goal** | Our focus is on que el conductor pueda buscar un estacionamiento, reservar y cancelar un espacio, y que el personal operativo pueda registrar ingresos y salidas, todo sobre datos persistentes. <br> We believe it delivers información confiable y consistente a conductores y administradores, al reemplazar los datos simulados por un RESTful API con base de datos real. <br> This will be confirmed when la Web Application opere contra el RESTful API desplegado, una reserva creada persista en MySQL y el cambio de estado del espacio se refleje al registrar el ingreso y la salida. |
+| **Sprint Goal** | Our focus is on enabling drivers to search, reserve and cancel parking spaces and operators to register entries and exits using persistent information. <br> We believe it delivers consistent availability and reliable access records to drivers and parking operators. <br> This will be confirmed when a reservation is stored in MySQL and the space status changes consistently after vehicle entry and exit through the deployed API. |
 | **Value Proposition – Visitors** | Acceso directo desde los botones del Landing Page hacia el registro y el inicio de sesión de la Web Application. |
 | **Value Proposition – Users** | Reservas, ocupación e historial de ingresos y salidas que se conservan en una base de datos real, en lugar de datos simulados. |
 | **Value Proposition – Developers** | Arquitectura en la nube (Firebase Hosting, contenedor Docker y MySQL remoto) con servicios documentados en OpenAPI. |
@@ -600,7 +600,7 @@ Principales decisiones de implementación:
 - **Seguridad:** contraseñas con BCrypt, JWT firmado (HS256) con los claims `sub`, `email` y `role`, autorización por rol (`DRIVER`, `OPERATOR_ADMIN`, `OPERATOR_STAFF`) y verificación de propiedad en cada caso de uso.
 - **Reglas de negocio en el servidor:** la creación de una reserva asigna y bloquea el espacio en la misma transacción (control de concurrencia optimista en `parking_spots.version`); el registro de un ingreso o una salida valida la reserva, abre o cierra la permanencia, calcula el cobro y actualiza el espacio y la reserva en una sola transacción; las reservas sin ingreso vencen automáticamente.
 - **Errores:** respuestas `application/problem+json` con un `code` estable que la Web Application traduce (por ejemplo `no-availability`).
-- **Integración:** la Web Application dejó de modificar espacios y reservas desde el navegador y consume los nuevos comandos del API; los módulos de alertas, notificaciones y reportes también tienen implementación de API y frontend en el repositorio integrado; sus flujos completos quedan pendientes de validacion funcional.
+- **Integración:** la Web Application dejó de modificar espacios y reservas desde el navegador y consume los nuevos comandos del API; los módulos de alertas, notificaciones y reportes también tienen implementación de API y frontend en el repositorio integrado; sus flujos completos quedan pendientes de validación funcional.
 - **Pruebas:** proyecto `EasyPark.Platform.Tests` con pruebas de dominio y de integración (xUnit y `WebApplicationFactory`).
 
 Repositorio del backend: https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend. Repositorio de la Web Application: https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp
@@ -620,15 +620,15 @@ En esta iteración la Web Application deja de depender de json-server para los c
 
 #### 5.2.3.5 Execution Evidence for Sprint Review
 
-En esta entrega se comprobaron la compilacion del frontend y la conectividad del API desplegado; los recorridos funcionales se documentan separando resultados observados y pruebas aun no realizadas. Esta distincion impide presentar capturas de interfaz como pruebas de todo el ciclo de reserva.
+En esta entrega se comprobaron la compilación del frontend y la conectividad del API desplegado; los recorridos funcionales se documentan separando resultados observados y pruebas aun no realizadas. Esta distincion impide presentar capturas de interfaz como pruebas de todo el ciclo de reserva.
 
 | Prueba | Ejecucion / evidencia | Resultado |
 | :--- | :--- | :--- |
-| Compilacion de la Web Application | `npm run build` (Vite 8.3.2) | Correcta; 974 modulos transformados |
+| Compilación de la Web Application | `npm run build` (Vite 8.3.2) | Correcta; 974 modulos transformados |
 | Pruebas de contrato API-only | `node --test tests/api-only-contract.test.mjs` | 4/4 correctas: sin json-server, reservas y accesos por API, URL de Render |
 | Backend activo | `GET /health/live` | HTTP 200 |
 | API y persistencia | `GET /health/ready` | HTTP 200; `{"status":"ready","database":"connected"}` |
-| Documentacion de servicios | `GET /swagger`, `GET /openapi/v1.json` | HTTP 200 en ambas rutas |
+| Documentación de servicios | `GET /swagger`, `GET /openapi/v1.json` | HTTP 200 en ambas rutas |
 | CORS del frontend publico | Preflight `OPTIONS /api/v1/authentication/sign-in` desde `https://easypark-5ffb2.web.app` | HTTP 204 con `access-control-allow-origin` correcto |
 | IAM y perfiles | Registro/inicio de sesion con cuentas nuevas de conductor y operador; consulta/edicion de perfil | Recorrido manual observado desde la Web Application |
 | Parking Management | El operador creo la sede `Prueba1`; el conductor la visualizo primero sin espacios y despues con dos espacios libres | Intercambio de datos observado entre roles, con API y MySQL conectados |
@@ -636,7 +636,7 @@ En esta entrega se comprobaron la compilacion del frontend y la conectividad del
 | Alertas, notificaciones y reportes | Pantallas y servicios disponibles en codigo | Pendiente comprobar ciclo funcional y persistencia |
 | Publicacion | `firebase deploy --only hosting --project easypark-5ffb2` | `Deploy complete!`; 42 archivos publicados |
 
-Las imágenes del registro, perfil, búsqueda, instalaciones, reservas y monitoreo aparecen en el apartado 5.2.3.4. Son evidencia visual de las pantallas del producto, pero no prueban por sí solas el funcionamiento completo del recorrido. Queda por incorporar la evidencia gráfica específica de `/health/ready` y del historial de despliegues en Firebase y Render. En las capturas deben ocultarse contraseñas, tokens y cadenas de conexión.
+Las imágenes del registro, perfil, búsqueda, instalaciones, reservas y monitoreo aparecen en el sección 5.2.3.4. Son evidencia visual de las pantallas del producto, pero no prueban por sí solas el funcionamiento completo del recorrido. Queda por incorporar la evidencia gráfica específica de `/health/ready` y del historial de despliegues en Firebase y Render. En las capturas deben ocultarse contraseñas, tokens y cadenas de conexión.
 
 **Incidencias no cerradas:** el navegador muestra `Invalid PrimeUI License`, pese a que se incluyo una clave Community en el build; `npm audit` reporto siete vulnerabilidades de severidad alta. Se registran como pendientes para el siguiente ciclo, no como pruebas aprobadas.
 #### 5.2.3.6 Services Documentation Evidence for Sprint Review
@@ -682,11 +682,11 @@ El equipo publico la Web Application en Firebase Hosting y la conecto al RESTful
 | Producto | Plataforma | Estado observado | URL |
 | :--- | :--- | :--- | :--- |
 | Landing Page | GitHub Pages | Publicada; los botones de acceso a la Web Application requieren actualización | https://upc-pre-202620-1asi0730-8074-apexcode.github.io/easypark-landing/ |
-| Web Application | Firebase Hosting | Nueva compilacion publicada; 42 archivos, `Deploy complete!` | https://easypark-5ffb2.web.app/ |
+| Web Application | Firebase Hosting | Nueva compilación publicada; 42 archivos, `Deploy complete!` | https://easypark-5ffb2.web.app/ |
 | RESTful Web Services | Render | HTTP 200 en `/health/live`, `/health/ready`, Swagger y OpenAPI; CORS validado | https://easypark-backend-qheu.onrender.com |
 | Base de datos | Aiven MySQL | Conexion confirmada desde Render (`database: connected`); dos migraciones definen 15 tablas | No publicar credenciales |
 
-En la defensa se deben mostrar capturas del panel de despliegue y el recorrido completo que pueda demostrarse; no se debe declarar que reservas, entradas, salidas o notificaciones estan validadas hasta probarlas. El aviso de licencia PrimeUI sigue pendiente y no afecta la verificacion de salud del API.
+En la defensa se deben mostrar capturas del panel de despliegue y el recorrido completo que pueda demostrarse; no se debe declarar que reservas, entradas, salidas o notificaciones estan validadas hasta probarlas. El aviso de licencia PrimeUI sigue pendiente y no afecta la verificación de salud del API.
 #### 5.2.3.8 Team Collaboration Insights during Sprint
 
 El trabajo del Sprint 3 se puede seguir en los repositorios de GitHub del backend, la aplicación web y el informe. La figura muestra la actividad de contribución registrada por el equipo.
@@ -725,11 +725,12 @@ Para el desarrollo del cuarto sprint, el equipo se enfoca en las épicas finales
 | **Attendees (Planning Meeting)** | Evangelista Ygnacio, Sergio Joaquin <br> Saravia Huaricancha, Arturo Axel <br> Negrón Muñoz, Cayo Manuel Stefano <br> Martín Farro, Alexis Sebastián <br> Lucas Córdova, Alvar |
 | **Sprint 3 Review Summary** | Durante el Sprint 3 se realizó con éxito la transición desde la API simulada (`json-server`) hacia el RESTful API real desarrollado en ASP.NET Core 10 con persistencia en MySQL 8, abarcando los bounded contexts de IAM, Profiles and Vehicles, Parking Management, Reservations y Access Control. |
 | **Sprint 3 Retrospective Summary** | El equipo mantuvo una sólida colaboración mediante GitFlow y la separación por bounded contexts. Como áreas de mejora, se priorizó optimizar el rendimiento de las transacciones concurrentes en reservas y asegurar la cobertura completa de pruebas unitarias y de integración antes del despliegue final. |
-| **Sprint Goal** | Implementar y conectar los servicios backend de monitoreo, alertas, notificaciones y reportes analíticos, cerrando el ciclo funcional completo de la plataforma EasyPark. |
+| **Sprint Goal** | Our focus is on providing parking operators with occupancy monitoring, alert resolution and reports, and drivers with reservation and access notifications. <br> We believe it delivers timely operational visibility to parking operators and clearer reservation and access status to drivers. <br> This will be confirmed when an operator consults occupancy, resolves an alert and generates a report, and a driver receives reservation and access notifications in a documented end-to-end scenario. |
 | **Sprint 1 Velocity** | 10 Story Points |
 | **Sprint 2 Velocity** | 32 Story Points |
 | **Sprint 3 Velocity** | 42 Story Points |
-| **Sum of Story Points** | 38 Story Points |
+| **Sprint 4 Velocity** | Capacidad acordada no consignada en el registro de planificación; no se infiere a partir del alcance. |
+| **Sum of Story Points** | 39 Story Points (11 User Stories distintas del Product Backlog) |
 
 ---
 #### 5.2.4.2 Aspect Leaders and Collaborators
@@ -749,15 +750,16 @@ El backlog del Sprint 4 cubre las tareas técnicas y de desarrollo para las epic
 
 | User Story ID | User Story Title | Work-Item / Task ID | Work-Item / Task Title | Description | Estimation (Hours) | Assigned To | Status |
 | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| US-29 | Recibir alerta por permanencia | T4-01 | Lógica y alertas de permanencia | Generar alertas automáticas en backend cuando un vehículo excede el tiempo contratado o de tolerancia. | 5 | Alexis Martín | Backend verificado |
-| US-30 / US-31 | Consultar y resolver alertas | T4-02 | Módulo de gestión de alertas | Endpoints REST para listar alertas activas por sede y permitir al operador marcarlas como resueltas. | 6 | Alvar Córdova | Backend verificado |
-| US-35 | Supervisar estacionamiento remotamente | T4-03 | Dashboard de supervisión remota | Implementar vistas y endpoints para supervisar el estado actual de los espacios y sectores en tiempo real. | 6 | Alvar Córdova | Métricas verificadas en backend; vista por validar |
-| US-36 / US-37 | Notificaciones de tiempo restante y vencimiento | T4-04 | Servicio de notificaciones | Desarrollar el servicio backend para programar y enviar avisos de tiempo restante y vencimiento de reserva. | 6 | Alexis Martín | Vencimiento implementado; tiempo restante por validar |
-| US-32 / US-33 | Reportes de ocupación y movimientos | T4-05 | Módulo de analítica y reportes | Crear endpoints y componentes gráficos para consultar reportes históricos de ocupación y flujos de vehículos. | 7 | Sergio Evangelista | Backend verificado; interfaz por validar |
-| US-18 | Consultar datos de la reserva | T4-06 | Detalle ampliado de reserva | Exponer información detallada y estados históricos de las reservas para el panel del conductor. | 4 | Arturo Saravia | Contrato REST disponible |
-| US-38 / US-40 | Confirmación de ingreso y recordatorio | T4-07 | Integración de avisos operativos | Automatizar avisos de confirmación al registrar ingresos y recordatorios previos a la hora de reserva. | 5 | Cayo Negrón | Aviso de ingreso verificado; recordatorio previo por validar |
+| US-29 | Recibir alerta por permanencia | T4-01 | Lógica y alertas de permanencia | Generar alertas automáticas en backend cuando un vehículo excede el tiempo contratado o de tolerancia. | 5 | Alexis Martín | Done (backend) |
+| US-30 / US-31 | Consultar y resolver alertas | T4-02 | Módulo de gestión de alertas | Endpoints REST para listar alertas activas por sede y permitir al operador marcarlas como resueltas. | 6 | Alvar Córdova | Done (backend) |
+| US-35 | Supervisar estacionamiento remotamente | T4-03 | Dashboard de supervisión remota | Implementar vistas y endpoints para supervisar el estado actual de los espacios y sectores en tiempo real. | 6 | Alvar Córdova | To-Review (interfaz) |
+| US-36 / US-37 | Notificaciones de tiempo restante y vencimiento | T4-04 | Servicio de notificaciones | Desarrollar el servicio backend para programar y enviar avisos de tiempo restante y vencimiento de reserva. | 6 | Alexis Martín | To-Review (tiempo restante) |
+| US-32 / US-33 | Reportes de ocupación y movimientos | T4-05 | Módulo de analítica y reportes | Crear endpoints y componentes gráficos para consultar reportes históricos de ocupación y flujos de vehículos. | 7 | Sergio Evangelista | To-Review (interfaz) |
+| US-18 | Consultar datos de la reserva | T4-06 | Detalle ampliado de reserva | Exponer información detallada y estados históricos de las reservas para el panel del conductor. | 4 | Arturo Saravia | To-Review (detalle en la interfaz) |
+| US-38 / US-40 | Confirmación de ingreso y recordatorio | T4-07 | Integración de avisos operativos | Automatizar avisos de confirmación al registrar ingresos y recordatorios previos a la hora de reserva. | 5 | Cayo Negrón | To-Review (recordatorio previo) |
+Los estados del backlog distinguen la implementación documentada y la validación del backend de la comprobación integral de la interfaz. Los estados de cierre se sustentan en las [evidencias técnicas del Sprint 4](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/tree/main/docs/evidencias/sprint4); los requisitos parcialmente verificados no se contabilizan como historias terminadas.
 
-Los estados del backlog distinguen la implementación documentada y la validación del backend de la comprobación integral de la interfaz. Los estados de cierre se sustentan en las [evidencias técnicas del Sprint 4](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/tree/main/docs/evidencias/sprint4); los requerimientos parcialmente verificados no se contabilizan como historias terminadas.
+**Interpretación de los estados:** Done (backend) corresponde al alcance técnico del Work-Item, sustentado en las pruebas del servicio; To-Review identifica una implementación o un contrato que todavía requiere comprobar los criterios de aceptación de la interfaz o el aviso específico. No equivale a una certificación de todas las User Stories del Sprint.
 
 #### 5.2.4.4 Development Evidence for Sprint Review
 
@@ -771,19 +773,40 @@ La organización del backend aplica las siguientes responsabilidades de capa, co
 
 **Principales implementaciones del Sprint 4:**
 * **Monitoreo y Alertas (`MonitoringAlerts`):** Reglas automáticas de detección de excedencia de tiempo de permanencia y endpoints para listar y resolver alertas operativas por sede.
-* **Notificaciones (`Notifications`):** Servicio de mensajería y eventos del sistema para notificar confirmaciones de reserva, recordatorios previos, tiempo restante, expiración e ingresos/salidas.
-* **Reportes y Analítica (`AnalyticsReporting`):** Consultas agregadas en tiempo real sobre porcentaje de ocupación por zona, ingresos diarios y disponibilidad de espacios.
+* **Notificaciones (`Notifications`):** Notificaciones automáticas de reserva confirmada, cancelada y vencida, de ingresos y salidas y de alertas; los avisos de tiempo restante y recordatorio previo se mantienen en el alcance por comprobar según sus criterios de aceptación.
+* **Reportes y Analítica (`AnalyticsReporting`):** Consultas y métricas de ocupación por estacionamiento, movimientos, estancias e ingresos, calculadas a partir de los datos persistidos.
 * **Internacionalización y Seguridad:** Soporte de mensajes de error estandarizados bajo RFC 7807 (`application/problem+json`) con localización mediante cabecera `Accept-Language` (`es` / `en`) y autenticación Bearer JWT.
 ![Sprint 4 - Capture - Database Connected .jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20Database%20Connected%20.jpeg)
 ![Sprint 4 - Capture - Easypark API.jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20Easypark%20API.jpeg)
 
 El backend agrupa las capacidades de Monitoring and Alerts, Notifications y Analytics and Reporting en `ExtendedFeatures`. Los ocho límites conceptuales del dominio no implican ocho proyectos ni ocho servicios desplegados. La estructura física se describe en el Capítulo IV y en el [repositorio del backend](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend).
 
+<!-- tb2-product-commits:start -->
+**Historial de implementación de los productos del Sprint 4**
+
+La tabla identifica los commits de los repositorios de producto en las ramas consultadas. La rama indica dónde se encuentra integrado el cambio, no la rama feature en la que se originó.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| [upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp) | `main` (contiene el commit) | [4f8b05cb](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/commit/4f8b05cbab8aa3e2f9fa6e3f32876dc7a821f3f1) | fix(webapp): restore PrimeUI license option | PrimeVue 5 always verifies a license, so removing the option made the 'Invalid PrimeUI License' banner appear. Read the key again from VITE_PRIME_UI_LICENSE_KEY, to be set in an untracked .env.local. | 2026-12-02 |
+| [upc-pre-202620-1asi0730-8074-ApexCode/easypark-landing](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-landing) | `main` (contiene el commit) | [79259857](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-landing/commit/792598578241c43be43f534e4a474e12875a74e1) | feat(js): update product video URL for autoplay | — | 2026-12-02 |
+| [upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp) | `main` (contiene el commit) | [e3fb5f69](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/commit/e3fb5f69d19e03bcd6049c407050f6944ff00534) | docs(webapp): rewrite README for API-only real backend | Remove the obsolete json-server / fake-api instructions, document the real backend configuration, all bounded contexts and the Firebase deployment. | 2026-11-30 |
+| [upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp) | `main` (contiene el commit) | [a499f0f5](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/commit/a499f0f54f60b1bbd3268bfd33e7bbe0b40abcb5) | feat(map): integrate real OpenStreetMap map with geolocation | Add a reusable FacilityMap component built on Leaflet + OpenStreetMap (no API key required) and use it in the driver search (home) and the parking detail view, replacing the previous simulated gradient maps. Includes a 'locate me' control using the browser Geolocation API. | 2026-11-30 |
+| [upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp) | `main` (contiene el commit) | [a1ff8151](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/commit/a1ff8151f9a31d1c2f9a9578e1a164af48a469dc) | fix(a11y): label search inputs and sync html lang with locale | Add accessible labels to the facility and access search inputs, hide their decorative icons from assistive tech, and keep the document lang attribute in sync with the active locale. | 2026-11-30 |
+| [upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp) | `main` (contiene el commit) | [62acb70c](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/commit/62acb70c9584e34d718b39aa6fbc2b8e4c718e36) | fix(webapp): remove invalid PrimeUI license and login 'or' divider | Drop the license option from the PrimeVue config (all components used are free core, so the empty key in production triggered the 'Invalid PrimeUI License' banner) and remove the unused license env var. Remove the meaningless 'or' divider that sat between the login form and the sign-up link with no alternative sign-in method. | 2026-11-30 |
+| [upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp) | `main` (contiene el commit) | [5cb4f4f6](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/commit/5cb4f4f61b757ee429f7a72cbe2139df9f46eea8) | i18n(locales): add map, legal, footer and sign-up terms strings | Add English and Spanish strings for the map, legal pages, footer and sign-up terms notice, and remove the obsolete login divider key. Both locales stay at full parity. | 2026-11-30 |
+| [upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp) | `main` (contiene el commit) | [54c8a8d6](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/commit/54c8a8d66a519fa3c0b52fe7193d6405bef26406) | chore(deps): fix npm audit vulnerabilities and add leaflet | Run npm audit fix (7 high severity vulnerabilities to 0) and add leaflet for the real map integration. | 2026-11-30 |
+| [upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp) | `main` (contiene el commit) | [0f8b3379](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/commit/0f8b3379915c69a482f0a4b0ef22bc7b9f01810e) | feat(legal): add terms of service and privacy policy pages | Add a shared legal document view with public routes for terms and privacy, a site footer linking to them, and an acceptance notice with links on the sign-up form. | 2026-11-30 |
+| [upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend) | `main` (contiene el commit) | [a58c3d69](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/commit/a58c3d6900c7c9d05978e157a55bce9129dbb0aa) | feat(sprint4): alertas y notificaciones automáticas, i18n es/en, documentación Scalar, dependencias seguras y evidencias | — | 2026-11-30 |
+| [upc-pre-202620-1asi0730-8074-ApexCode/easypark-landing](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-landing) | `main` (contiene el commit) | [e6877fac](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-landing/commit/e6877fac2a9060ee57a2758f925742394a2a3f12) | feat(js): update product video URL for autoplay | — | 2026-11-14 |
+| [upc-pre-202620-1asi0730-8074-ApexCode/easypark-landing](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-landing) | `main` (contiene el commit) | [0d01b70b](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-landing/commit/0d01b70b42e0f821d69874ccce32b4ea4ae5a145) | feat(js): add team video URL for autoplay | — | 2026-11-14 |
+<!-- tb2-product-commits:end -->
+
 #### 5.2.4.5 Execution Evidence for Sprint Review
 
-Durante el Sprint 4 se completó la integración funcional end-to-end entre la Web Application (Vue 3) desplegada en la nube y los ocho *bounded contexts* del RESTful API en ASP.NET Core 10 conectado a MySQL. Tanto conductores como administradores operan sobre datos persistentes en tiempo real.
+Durante el Sprint 4 se integraron los servicios del RESTful API en ASP.NET Core 10 con la Web Application en Vue 3. Las capturas representan vistas de los productos publicados y la verificación técnica del backend se sustenta en las pruebas automatizadas y los recorridos registrados con MySQL. La validación de cada criterio de aceptación en la interfaz se considera por separado.
 
-**Evidencias funcionales verificadas en producción:**
+**Capturas del producto y funcionalidades representadas:**
 1. **Inicio de Sesión y Roles (`IAM`):** Autenticación unificada con redirección automática según rol (`Driver` o `Administrator`) y soporte bilingüe (ES/EN).
    ![Sprint 4 - Capture - Sign in.jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20Sign%20in.jpeg)
 2. **Búsqueda y Detalle de Estacionamientos (`ParkingManagement`):** Visualización interactiva en mapa (Leaflet / OpenStreetMap) con filtrado por zona, disponibilidad y tarifas por hora, además de vista comparativa de sedes (*EasyPark Barranco*, *Miraflores*, *San Isidro*).
@@ -804,7 +827,7 @@ Durante el Sprint 4 se completó la integración funcional end-to-end entre la W
 | Pruebas unitarias y de integración | 79/79 aprobadas | [pruebas-automatizadas.txt](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/evidencias/sprint4/pruebas-automatizadas.txt) |
 | Recorrido E2E con MySQL 8 | 46 comprobaciones aprobadas | [e2e-mysql-flujo-completo.txt](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/evidencias/sprint4/e2e-mysql-flujo-completo.txt) |
 | Persistencia tras reinicio | 9/9 comprobaciones aprobadas | [e2e-mysql-persistencia-reinicio.txt](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/evidencias/sprint4/e2e-mysql-persistencia-reinicio.txt) |
-| Migraciones | 2 migraciones; 15 tablas de negocio y una de historial | [validacion-migraciones.txt](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/evidencias/sprint4/validacion-migraciones.txt) |
+| Migraciones | 2 migraciones; 15 tablas de negocio y una de historial | [validación-migraciones.txt](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/evidencias/sprint4/validacion-migraciones.txt) |
 | Auditoría NuGet | 0 paquetes vulnerables reportados tras correcciones | [dependencias-vulnerables.txt](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/evidencias/sprint4/dependencias-vulnerables.txt) |
 
 La [memoria de evidencias del Sprint 4](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/tree/main/docs/evidencias/sprint4) registra la corrección de dos vulnerabilidades altas de dependencias, la validación de las migraciones, el aislamiento de usuarios por propiedad y rol, y la evaluación automática de alertas. La [revisión de dependencias](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/SECURITY-DEPENDENCIES.md) detalla las actualizaciones efectuadas.
@@ -813,7 +836,7 @@ La [memoria de evidencias del Sprint 4](https://github.com/upc-pre-202620-1asi07
 El contrato completo de los ocho *bounded contexts* se encuentra documentado mediante OpenAPI 3.0.4 y publicado interactivamente a través de **Scalar** en producción:
 
 * **Documentación Interactiva Scalar:** `https://easypark-backend-qheu.onrender.com/scalar/v1`
-* **Health Check de Base de Datos:** `https://easypark-backend-qheu.onrender.com/health/ready` *(Respondiendo `{"status":"ready","database":"connected"}`)*
+* **Health Check de Base de Datos:** `https://easypark-backend-qheu.onrender.com/health/ready` (Respuesta de disponibilidad esperada: `{"status":"ready","database":"connected"}`)
 
 | Bounded Context | Endpoint Base | Verbos HTTP | Propósito y Acciones Implementadas |
 | :--- | :--- | :--- | :--- |
@@ -828,24 +851,128 @@ El contrato completo de los ocho *bounded contexts* se encuentra documentado med
 
 El [inventario de 61 operaciones HTTP](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/API-ENDPOINTS.md) identifica métodos, rutas, autenticación y resultados. La renovación de sesión utiliza `/api/v1/sessions/refresh`. Los registros de acceso devuelven un movimiento persistido cuyo `status` determina si se autorizó, rechazó o envió a revisión el acceso; HTTP 201 no implica necesariamente ingreso autorizado.
 
+<!-- tb2-api-contracts:start -->
+**Sintaxis, parámetros y resultados de las operaciones**
+
+Las 61 operaciones siguientes corresponden al inventario de contratos de los ocho contextos, según la documentación técnica del repositorio y el registro E2E con MySQL. Los ejemplos describen resultados documentados; el inventario íntegro de operaciones, esquemas de cuerpo y códigos de respuesta se encuentra en OpenAPI y en API-ENDPOINTS.md.
+
+| Bounded Context | HTTP y sintaxis de llamada | Parámetros y cuerpo | Autenticación | Acción | Responses | Ejemplo / significado del response |
+| --- | --- | --- | --- | --- | --- | --- |
+| IAM | POST /api/v1/authentication/sign-in | JSON: email, password | Sin JWT inicial | Autenticación | 200; 401; 403 | 200: token de acceso; 401: credenciales incorrectas |
+| IAM | POST /api/v1/sessions/refresh | Refresh token según esquema OpenAPI | Sin JWT inicial | Rotación de sesión | 200; 401 | 200: nuevos tokens; 401: reutilización rechazada |
+| Profiles and Vehicles | GET /api/v1/profiles | userAccountId (opcional) | Bearer JWT | Perfil propio | 200 | 200: lista del perfil de la cuenta autenticada |
+| Profiles and Vehicles | GET /api/v1/vehicles | profileId o plateNumber | Bearer JWT | Vehículos autorizados | 200 | 200: lista filtrada por perfil o placa |
+| Parking Management | GET /api/v1/parking-facilities?q=...&onlyAvailable=true | q, maxHourlyRate, onlyAvailable, latitude, longitude (opcionales) | Bearer JWT | Búsqueda de sedes | 200 | 200: sedes visibles al rol con disponibilidad |
+| Parking Management | GET /api/v1/parking-spots?facilityId={id} | facilityId (opcional) | Bearer JWT | Estado de espacios | 200 | 200: lista de espacios y estados |
+| Reservations | POST /api/v1/reservations | JSON según esquema OpenAPI de creación | Bearer JWT | Crear reserva | 201; 409 | 201 CONFIRMED; 409 no-availability |
+| Reservations | POST /api/v1/reservations/{id}/cancellation | id (ruta) | Bearer JWT | Cancelar reserva | 200; 409 | 200: estado CANCELLED si procede |
+| Access Control | POST /api/v1/access-movements | JSON según esquema OpenAPI; placa y tipo de movimiento | Bearer JWT | Registrar acceso | 201 | 201: COMPLETED, REJECTED o UNDER_REVIEW |
+| Access Control | GET /api/v1/parking-stays?open=true | open (opcional) | Bearer JWT | Consultar permanencias | 200 | 200: permanencias visibles del operador |
+| Monitoring and Alerts | GET /api/v1/alerts?status=ACTIVE | parkingFacilityId, status (opcionales) | Bearer JWT | Consultar alertas | 200 | 200: lista de alertas filtradas |
+| Monitoring and Alerts | POST /api/v1/alerts/evaluation?parkingFacilityId={id} | parkingFacilityId | Bearer JWT | Evaluar reglas | 200 | 200: cantidad de alertas emitidas y resueltas |
+| Notifications | GET /api/v1/notifications?status=SENT | status (opcional) | Bearer JWT | Bandeja del usuario | 200 | 200: notificaciones de la cuenta |
+| Notifications | PUT /api/v1/notifications/{id} | id; estado READ según esquema | Bearer JWT | Marcar como leída | 200 | 200: notificación actualizada |
+| Analytics and Reporting | POST /api/v1/occupancy-metrics | JSON según esquema de métrica | Bearer JWT | Calcular ocupación | 201/200 según contrato | Métrica calculada desde MySQL |
+| Analytics and Reporting | POST /api/v1/reports | JSON según esquema; periodo máximo 366 días | Bearer JWT | Generar reporte | 201/200 según contrato | Totales de movimientos, estancias e ingresos |
+| IAM | PUT /api/v1/authentication/password | JSON de cambio de contraseña | Bearer JWT | Cambia la contraseña de la cuenta autenticada | 200, 400, 401, 422 | Cambia la contraseña de la cuenta autenticada |
+| IAM | POST /api/v1/authentication/sign-up | JSON: email, password, role según contrato | Sin JWT inicial | Registra DRIVER u OPERATOR_ADMIN | 201, 400, 409 | Registra DRIVER u OPERATOR_ADMIN |
+| IAM Sessions | GET /api/v1/sessions | Sin parámetros adicionales | Bearer JWT | Sesiones activas sin el valor del token | Según OpenAPI | Sesiones activas sin el valor del token |
+| IAM Sessions | POST /api/v1/sessions | Cuerpo según contrato | Bearer JWT | Emite refresh token mostrado una sola vez | Según OpenAPI | Emite refresh token mostrado una sola vez |
+| IAM Sessions | POST /api/v1/sessions/revoke | Refresh token según esquema | Bearer JWT | Revoca sesión de la cuenta autenticada | 204 | Revoca sesión de la cuenta autenticada |
+| IAM Sessions | DELETE /api/v1/sessions/{id} | id (ruta) | Bearer JWT | Revoca la sesión por identificador | 204 | Revoca la sesión por identificador |
+| Profiles and Vehicles | POST /api/v1/profiles | JSON de perfil | Bearer JWT | Crea el perfil de la cuenta autenticada | 409 profile-exists; otros según OpenAPI | Crea el perfil de la cuenta autenticada |
+| Profiles and Vehicles | GET /api/v1/profiles/{id} | id (ruta) | Bearer JWT | Devuelve el perfil autorizado | 404 si no pertenece a la cuenta; otros según OpenAPI | Devuelve el perfil autorizado |
+| Profiles and Vehicles | PUT /api/v1/profiles/{id} | id; JSON de actualización | Bearer JWT | Actualiza el perfil propio | Según OpenAPI | Actualiza el perfil propio |
+| Profiles and Vehicles | POST /api/v1/vehicles | JSON de registro de vehículo | Bearer JWT | Registra un vehículo y valida placa y tipo | 201, 400, 409 | Registra un vehículo y valida placa y tipo |
+| Profiles and Vehicles | GET /api/v1/vehicles/{id} | id (ruta) | Bearer JWT | Devuelve el vehículo permitido por el rol | Según OpenAPI | Devuelve el vehículo permitido por el rol |
+| Profiles and Vehicles | PUT /api/v1/vehicles/{id} | id; JSON: tipo, marca, modelo, color o indicador predeterminado | Bearer JWT | Actualiza datos editables del vehículo; no modifica la placa | Según OpenAPI | Actualiza datos editables del vehículo; no modifica la placa |
+| Parking Management | POST /api/v1/parking-facilities | JSON: nombre, dirección, ubicación, tarifa y horario | Bearer JWT | Crea estacionamiento del operador | Según OpenAPI | Crea estacionamiento del operador |
+| Parking Management | GET /api/v1/parking-facilities/{id} | id (ruta) | Bearer JWT | Devuelve la sede y su disponibilidad según el rol | Según OpenAPI | Devuelve la sede y su disponibilidad según el rol |
+| Parking Management | PUT /api/v1/parking-facilities/{id} | id; JSON de actualización, incluido estado | Bearer JWT | Actualiza la sede del operador | Según OpenAPI | Actualiza la sede del operador |
+| Parking Management | POST /api/v1/parking-spots | JSON de espacio asociado a una sede | Bearer JWT | Crea espacio del operador | 409 code-taken; otros según OpenAPI | Crea espacio del operador |
+| Parking Management | GET /api/v1/parking-spots/{id} | id (ruta) | Bearer JWT | Devuelve espacio con estado AVAILABLE, RESERVED, OCCUPIED u OUT_OF_SERVICE | Según OpenAPI | Devuelve espacio con estado AVAILABLE, RESERVED, OCCUPIED u OUT_OF_SERVICE |
+| Parking Management | PUT /api/v1/parking-spots/{id} | id; JSON: código, nivel, tipo o estado | Bearer JWT | Actualiza espacio respetando las restricciones de ocupación | 409 spot-in-use; otros según OpenAPI | Actualiza espacio respetando las restricciones de ocupación |
+| Reservations | GET /api/v1/reservations | Sin parámetros adicionales | Bearer JWT | Lista reservas del conductor o de las sedes del operador | Según OpenAPI | Lista reservas del conductor o de las sedes del operador |
+| Reservations | GET /api/v1/reservations/{id} | id (ruta) | Bearer JWT | Devuelve una reserva autorizada | Según OpenAPI | Devuelve una reserva autorizada |
+| Reservations | PUT /api/v1/reservations/{id} | id; JSON status CANCELLED o estado actual | Bearer JWT | Cancela y libera espacio o mantiene estado de forma idempotente | 409 para cambio no permitido; otros según OpenAPI | Cancela y libera espacio o mantiene estado de forma idempotente |
+| Access Control | GET /api/v1/access-movements | Filtro por estacionamiento según contrato | Bearer JWT | Lista movimientos de las sedes del operador | Según OpenAPI | Lista movimientos de las sedes del operador |
+| Access Control | GET /api/v1/access-movements/{id} | id (ruta) | Bearer JWT | Devuelve un movimiento autorizado | 404 si no existe o pertenece a otro operador; otros según OpenAPI | Devuelve un movimiento autorizado |
+| Access Control | PUT /api/v1/access-movements/{id} | id; JSON status REJECTED para movimiento UNDER_REVIEW | Bearer JWT | Cierra movimiento en revisión | Según OpenAPI | Cierra movimiento en revisión |
+| Access Control | GET /api/v1/parking-stays/{id} | id (ruta) | Bearer JWT | Devuelve permanencia, entrada, salida, espacio y monto | Según OpenAPI | Devuelve permanencia, entrada, salida, espacio y monto |
+| Access Control | PUT /api/v1/parking-stays/{id} | id; espacio disponible según esquema | Bearer JWT | Reasigna permanencia abierta a otro espacio de la misma sede | Según OpenAPI | Reasigna permanencia abierta a otro espacio de la misma sede |
+| Monitoring and Alerts | GET /api/v1/alert-rules | Filtro por estacionamiento según esquema | Bearer JWT | Lista reglas de sedes del operador | Según OpenAPI | Lista reglas de sedes del operador |
+| Monitoring and Alerts | POST /api/v1/alert-rules | JSON de regla por sede | Bearer JWT | Crea regla de alerta | 409 si ya existe mismo tipo; otros según OpenAPI | Crea regla de alerta |
+| Monitoring and Alerts | GET /api/v1/alert-rules/{id} | id (ruta) | Bearer JWT | Devuelve una regla autorizada | 403 si pertenece a otro operador; otros según OpenAPI | Devuelve una regla autorizada |
+| Monitoring and Alerts | PUT /api/v1/alert-rules/{id} | id; JSON: tipo, severidad, umbral o enabled | Bearer JWT | Actualiza regla sin cambiar la sede | Según OpenAPI | Actualiza regla sin cambiar la sede |
+| Monitoring and Alerts | POST /api/v1/alerts | JSON de alerta manual; estancia y movimiento si corresponden | Bearer JWT | Registra alerta vinculada a la sede autorizada | Según OpenAPI | Registra alerta vinculada a la sede autorizada |
+| Monitoring and Alerts | GET /api/v1/alerts/{id} | id (ruta) | Bearer JWT | Devuelve alerta de las sedes del operador | Según OpenAPI | Devuelve alerta de las sedes del operador |
+| Monitoring and Alerts | PUT /api/v1/alerts/{id} | id; JSON status RESOLVED o nota | Bearer JWT | Resuelve alerta o actualiza nota | 409 si se intenta reabrir; otros según OpenAPI | Resuelve alerta o actualiza nota |
+| Notifications | GET /api/v1/notification-templates | Sin parámetros adicionales | Bearer JWT | Lista plantillas por tipo e idioma | Según OpenAPI | Lista plantillas por tipo e idioma |
+| Notifications | POST /api/v1/notification-templates | JSON de plantilla | Bearer JWT | Crea plantilla como OPERATOR_ADMIN | 409 si tipo e idioma ya existen; otros según OpenAPI | Crea plantilla como OPERATOR_ADMIN |
+| Notifications | GET /api/v1/notification-templates/{id} | id (ruta) | Bearer JWT | Devuelve una plantilla | Según OpenAPI | Devuelve una plantilla |
+| Notifications | PUT /api/v1/notification-templates/{id} | id; JSON de plantilla | Bearer JWT | Actualiza plantilla como OPERATOR_ADMIN | 409 si tipo e idioma ya existen; otros según OpenAPI | Actualiza plantilla como OPERATOR_ADMIN |
+| Notifications | POST /api/v1/notifications | JSON de destinatario y referencias autorizadas | Bearer JWT | Envía notificación manual a destinatario permitido | Según OpenAPI | Envía notificación manual a destinatario permitido |
+| Notifications | GET /api/v1/notifications/{id} | id (ruta) | Bearer JWT | Devuelve una notificación propia | 404 para cuenta ajena; otros según OpenAPI | Devuelve una notificación propia |
+| Analytics and Reporting | GET /api/v1/occupancy-metrics | Sin parámetros adicionales | Bearer JWT | Lista métricas de las sedes del operador | Según OpenAPI | Lista métricas de las sedes del operador |
+| Analytics and Reporting | GET /api/v1/occupancy-metrics/{id} | id (ruta) | Bearer JWT | Devuelve una métrica de ocupación | Según OpenAPI | Devuelve una métrica de ocupación |
+| Analytics and Reporting | PUT /api/v1/occupancy-metrics/{id} | id; actualización según esquema | Bearer JWT | Recalcula la métrica con datos actuales | Según OpenAPI | Recalcula la métrica con datos actuales |
+| Analytics and Reporting | GET /api/v1/reports | Sin parámetros adicionales | Bearer JWT | Lista reportes de las sedes del operador | Según OpenAPI | Lista reportes de las sedes del operador |
+| Analytics and Reporting | GET /api/v1/reports/{id} | id (ruta) | Bearer JWT | Devuelve un reporte | Según OpenAPI | Devuelve un reporte |
+| Analytics and Reporting | PUT /api/v1/reports/{id} | id; tipo o periodo según contrato | Bearer JWT | Recalcula reporte con el tipo o periodo actualizado | Según OpenAPI | Recalcula reporte con el tipo o periodo actualizado |
+
+**Ejemplo de llamada:** `GET /api/v1/parking-facilities?onlyAvailable=true` con encabezados `Authorization: Bearer <access_token>` y `Accept-Language: es`. Scalar permite proporcionar el token y ejecutar la operación desde su referencia interactiva.
+
+**Ejemplo de respuesta de error (documentado en el README del backend):**
+
+```json
+{"status":409,"title":"Conflicto","detail":"El espacio seleccionado no está disponible.","code":"no-availability","traceId":"0HN..."}
+```
+
+El código 409 expresa una restricción del dominio y la propiedad `code` permite localizar el mensaje sin depender del idioma. El [registro E2E](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/evidencias/sprint4/e2e-mysql-flujo-completo.txt) documenta, entre otros resultados, una reserva confirmada por 6.00 PEN y el rechazo de una segunda reserva incompatible. El ejemplo JSON es ilustrativo; las respuestas concretas dependen de los datos y del estado del sistema.
+
+**Documentación y cambios:** [repositorio del backend](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend), [API-ENDPOINTS.md](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/API-ENDPOINTS.md), [OpenAPI](https://easypark-backend-qheu.onrender.com/openapi/v1.json), [Scalar](https://easypark-backend-qheu.onrender.com/scalar/v1), [a58c3d69](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/commit/a58c3d6900c7c9d05978e157a55bce9129dbb0aa) y [4ea1c5ca](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/4ea1c5cad5b1d108ca3f46481972aeb7b4cc4075). Las capturas de la referencia de servicios y conexión con MySQL se registran en 5.2.4.4.
+<!-- tb2-api-contracts:end -->
+
 #### 5.2.4.7 Software Deployment Evidence for Sprint Review
-Al cierre del Sprint 4, la totalidad del ecosistema de **EasyPark** se encuentra desplegado y operativo en la nube, utilizando servicios de alojamiento en la nube y comunicación segura mediante HTTPS:
+La solución se publica mediante GitHub Pages, Firebase Hosting, Render y MySQL administrado. Las direcciones registradas y el procedimiento de verificación se detallan a continuación; el estado de los recorridos autenticados se evalúa por separado:
 
 | Producto | Plataforma Cloud | Estado | URL de Producción |
 | :--- | :--- | :--- | :--- |
-| **Landing Page** | GitHub Pages | Desplegado y operativo | `https://upc-pre-202620-1asi0730-8074-apexcode.github.io/easypark-landing/index.html?lang=es` |
-| **Web Application (Frontend)** | Firebase Hosting | Desplegado y operativo | `https://easypark-5ffb2.web.app/` |
-| **RESTful Web Services (Backend)** | Render (Docker Web Service) | Desplegado y operativo | `https://easypark-backend-qheu.onrender.com/scalar/v1`|
-| **Base de Datos Relacional** | Aiven for MySQL 8 | Conectada (`ready`) | Instancia remota con SSL requerido verificada en `/health/ready`|
+| **Landing Page** | GitHub Pages | URL de publicación registrada | `https://upc-pre-202620-1asi0730-8074-apexcode.github.io/easypark-landing/index.html?lang=es` |
+| **Web Application (Frontend)** | Firebase Hosting | URL de publicación registrada | `https://easypark-5ffb2.web.app/` |
+| **RESTful Web Services (Backend)** | Render (Docker Web Service) | URL de publicación registrada | `https://easypark-backend-qheu.onrender.com/scalar/v1`|
+| **Base de Datos Relacional** | Aiven for MySQL 8 | Conexión registrada en las evidencias del equipo | Instancia remota con TLS; comprobación mediante `/health/ready`|
+
+<!-- tb2-deployment:start -->
+**Procedimiento de publicación y verificación del Sprint 4**
+
+1. **Landing Page — GitHub Pages.** Publicar el contenido estático del repositorio `easypark-landing` en GitHub Pages. El archivo `assets/js/main.js` configura la URL de Firebase y las rutas de inicio de sesión, registro y búsqueda, y crea un iframe de YouTube para cada video cuando se activa su botón. Comprobar los enlaces desde el navegador y la versión móvil. [Repositorio de la Landing Page](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-landing).
+2. **Web Application — Firebase Hosting.** Configurar `VITE_EASYPARK_API_URL` con el RESTful API de Render, instalar dependencias mediante `npm ci`, generar `dist/` mediante `npm run build` y publicar con `firebase deploy --only hosting`. `firebase.json` conserva la resolución de rutas de la SPA. [Documentación del frontend](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/blob/main/README.md).
+3. **Web Services — Render.** Configurar un Web Service Docker desde `render.yaml` o `Dockerfile`. Mantener las credenciales de conexión y el secreto JWT como variables privadas; establecer el origen CORS exacto de Firebase, habilitar migraciones y evaluar las reglas de alertas. La base MySQL administrada utiliza TLS. [Guía de despliegue del backend](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/DEPLOYMENT.md).
+4. **Verificación posterior.** Consultar `/health/ready`, `/scalar/v1` y `/openapi/v1.json`; ejecutar las pruebas del backend y verificar en el navegador el inicio de sesión y el consumo del RESTful API sin errores CORS. Las evidencias de las pruebas con MySQL y del esquema migrado se enlazan desde 5.2.4.5. Las capturas de la API y la conexión de base de datos ya se incluyen en 5.2.4.4.
+
+**Comprobación HTTP del entorno publicado — 2026-12-02**
+
+| Servicio | HTTP | Alcance del resultado |
+| --- | --- | --- |
+| Landing Page | 200 | Respuesta HTTP; no confirma interacción autenticada |
+| Web Application | 200 | Respuesta HTTP; no confirma interacción autenticada |
+| MySQL readiness | 503 | No se obtuvo una respuesta satisfactoria |
+| OpenAPI | 503 | No se obtuvo una respuesta satisfactoria |
+| Scalar | 503 | No se obtuvo una respuesta satisfactoria |
+| Landing JavaScript | 200 | CTA y configuraciones de videos presentes |
+
+Estas comprobaciones no crean reservas ni modifican información del entorno publicado.
+<!-- tb2-deployment:end -->
 
 #### 5.2.4.8 Team Collaboration Insights during Sprint
 
-La elaboracion del informe durante el cierre del proyecto se
+La elaboración del informe durante el cierre del proyecto se
 sustenta en el historial de cambios del repositorio. Los registros
-permiten identificar la autoria de las modificaciones y mantener
+permiten identificar la autoría de las modificaciones y mantener
 la trazabilidad de las contribuciones documentales.
 
-| Autor Git | Contribucion registrada | Commit |
+| Autor Git | Contribución registrada | Commit |
 | --- | --- | --- |
 | AlvarLC | docs(report): substantiate final conclusions and technical bibliography | [0202756](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/0202756) |
 | AlvarLC | docs(report): update cover version history and cumulative outcome evidence | [3eae847](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/3eae847) |
@@ -854,15 +981,36 @@ la trazabilidad de las contribuciones documentales.
 | AlvarLC | docs(chapter3): consolidate user stories and preserve acceptance criteria | [aeddced](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/aeddced) |
 | AlvarLC | docs(chapter2): substantiate competitive analysis and domain vocabulary | [3295336](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/3295336) |
 | AlvarLC | docs(chapter1): clarify validation indicators and product scope | [f4c19fe](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/f4c19fe) |
-| axis | docs(chapter5): add recording links for Fabio Calderon and Esteban Chavez | [6cb63a6](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/6cb63a6) |
-| axis | docs(db): rewrite section 4.8 and regenerate ER diagrams from backend code | [289595c](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/289595c) |
+| Alexis Martín (axismf) | docs(chapter5): add recording links for Fabio Calderon and Esteban Chavez | [6cb63a6](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/6cb63a6) |
+| Alexis Martín (axismf) | docs(db): rewrite section 4.8 and regenerate ER diagrams from backend code | [289595c](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/289595c) |
 | Stefano Negron | docs(cap5): add Sprint 4, captures | [cf57f49](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/cf57f49) |
 | Stefano Negron | docs(cap5): add interview links | [aed47f2](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/aed47f2) |
-| axis | docs(arch): add Structurizr DSL source and fix OpenAPI generator attribution | [4ea1c5c](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/4ea1c5c) |
-| axis | docs(ddd): align sections 4.6 and 4.7 with backend implementation. | [2aa5b02](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/2aa5b02) |
-| axis | docs(cap2): rewrite ubiquitous language with backend terminology. | [f328975](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/f328975) |
+| Alexis Martín (axismf) | docs(arch): add Structurizr DSL source and fix OpenAPI generator attribution | [4ea1c5c](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/4ea1c5c) |
+| Alexis Martín (axismf) | docs(ddd): align sections 4.6 and 4.7 with backend implementation. | [2aa5b02](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/2aa5b02) |
+| Alexis Martín (axismf) | docs(cap2): rewrite ubiquitous language with backend terminology. | [f328975](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/f328975) |
 | Sergi9017 | docs(chapter5): update interview records with additional details and links | [50b50dd](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/50b50dd) |
 
+<!-- tb2-product-collaboration:start -->
+**Colaboración en los repositorios de producto**
+
+Los cambios de implementación se identifican en los historiales de Landing Page, Web Application y RESTful API. El cuadro contabiliza únicamente los commits identificados en las referencias consultadas, sin confundir actividad del informe con implementación del producto. Los registros no representan una medición de esfuerzo ni de cumplimiento por sí solos.
+
+| Integrante o autor Git | Landing Page | Web Application | RESTful API | Total identificado |
+| --- | --- | --- | --- | --- |
+| Sergio Evangelista | 3 | 0 | 1 | 4 |
+| Stefano Negrón | 0 | 0 | 0 | 0 |
+| Alexis Martín | 0 | 0 | 0 | 0 |
+| Alvar Córdova | 0 | 0 | 0 | 0 |
+| Arturo Saravia | 0 | 8 | 0 | 8 |
+
+| Repositorio | Historial | GitHub Insights |
+| --- | --- | --- |
+| easypark-backend | [Commits](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/commits/main/) | [Contributors](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/graphs/contributors) |
+| easypark-webapp | [Commits](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/commits/main/) | [Contributors](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/graphs/contributors) |
+| easypark-landing | [Commits](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-landing/commits/main/) | [Contributors](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-landing/graphs/contributors) |
+
+Los commits individuales de implementación se detallan en 5.2.4.4. La contribución al informe se presenta en Project Report Collaboration Insights y en el Student Outcome.
+<!-- tb2-product-collaboration:end -->
 
 ## 5.3. Validation Interviews
 
@@ -900,77 +1048,122 @@ la trazabilidad de las contribuciones documentales.
 
 Este registro reúne las entrevistas realizadas a conductores y administradores de estacionamientos. Se presentan los datos de cada sesión y los comentarios que quedaron documentados.
 
-| N.° | Segmento | Entrevistado (nombre o seudónimo, con consentimiento) | Fecha | Duración | Entrevistador | Enlace a la grabación | Resumen de hallazgos |
-| :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | Conductor | Kevin Romero | 11/11/2026 | 16:00 | Cayo Negron | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202517482_upc_edu_pe/IQAU0rr3_NMfQLXwkFhqMo2bAf_GDlOUefnQ_6A-3Sla8jM?e=arNOci | El entrevistado manifesto una percepcion positiva sobre la interfaz del sistema, comento que le parecio muy intuitiva y facil de usar, que los indicadores son accesibles y que los colores le son pertinentes para identicar el estado de las reservas. Destaco la utilidad de los filtros e indicadores. Como aspecto de mejora indico que se podrian usar iconos o imagenes para que sea mas visual la interfaz. |
-| 2 | Conductor | Joaquin | 12/11/2026 | 10:15 | Alexis Martin |https://upcedupe-my.sharepoint.com/:v:/g/personal/u202517482_upc_edu_pe/IQDFnilZmph_RpoyGrvCHnDRAZxf2P12wXY72nYMzcOgHgA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=bzvCd1 | |
-| 3 | Conductor | Fabio Calderon | 13/11/2026 | 4:23 | Sergio Evangelista | https://lix.li/dKnLQ | El entrevistado Fabio Calderón evalúa EasyPark de forma mayormente positiva. Le parece clara la información de precio, disponibilidad y horario, y sencillo el flujo de reserva (fecha, hora de inicio, duración y vehículo registrado). Destaca que las notificaciones de “My Reservations” avisan bien cuando el tiempo está por vencer o ya venció. Comenta que suele demorar unos 15 minutos buscando estacionamiento en zonas concurridas dando vueltas, por lo que valora que la app muestre el precio y un indicador de espacios disponibles como información esencial. Los indicadores de espacios libres le ayudan a decidir rápido, y los textos, tarifas y botones le resultan fáciles de leer. Como mejora, sugiere agregar filtros por costo o disponibilidad y una mejor gestión de los estacionamientos cercanos a su localidad. |
-| 4 | Conductor | Esteban Chavez | 13/11/2026 | 4:36 | Sergio Evangelista | https://lix.li/p1cxn | El entrevistado Esteban Chavez comparte una perspectiva mayormente positiva sobre EasyPark. Encuentra los indicadores de espacios disponibles bastante intuitivos para identificar rápidamente dónde estacionar, y considera que los textos, tarifas y botones principales se entienden bien siempre que sean visibles. Actualmente enfrenta bastante demora al buscar estacionamiento, teniendo que esperar un tiempo considerable hasta encontrar un espacio, por lo que para confiar en la app necesita ver principalmente si hay espacios disponibles y dónde está ubicado el estacionamiento. Como mejora, propone agregar un filtro para ordenar los estacionamientos por precio, distancia y disponibilidad, mostrar el tiempo aproximado para llegar al lugar, y mantener un diseño sencillo con información importante y botones fáciles de identificar.|
-| 5 | Administrador / operador | Aristides  Aguirre | 11/11/2026 | 18:34 | Cayo Negron|https://upcedupe-my.sharepoint.com/:v:/g/personal/u202517482_upc_edu_pe/IQDo_p-m0c4_Sqfwvmg9CWymAWCQW1XzMuK18SMc969yjPA?e=uDsgWc| El entrevistado indicó que el dashboard permite identificar rápidamente los espacios libres y ocupados que pueda tener su establecimiento, señaló que la información presentada es clara y no genera sobrecarga visual de manera que no resulta complicada de entender.  |
-| 6 | Administrador / operador | Uziel | 12/11/2026 | 13:00 | Arturo Saravia |  https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312447_upc_edu_pe/IQDbI5UQgKyxS5anr2PcOXBcAespTfCwwlYeBZXwOzmPvfo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Mgj6hA | |
-| 7 | Administrador / operador | Diego Coartas | 12/11/2026 | 10:38  | Arturo Saravia | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312447_upc_edu_pe/IQD8251027PKTaTYs2rQPy_jAXnGg-O3oCyeju70hK4w9jw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Is9gFR | |
-| 8 | Administrador / operador | Diego Coartas | 12/11/2026 | 9:00  | Alexis Martin | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202517482_upc_edu_pe/IQAsyd3U-pDITIPEYZlC1OseASN4LXRnkA1mKIXptAPFyy0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=67Hj4Q | |
+| N.° | Segmento | Entrevistado | Edad | Distrito | Fecha | Inicio en video | Duración | Entrevistador | Grabación | Resumen de hallazgos |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Conductor | Kevin Romero | 31 años (Needfinding) |  | 11/11/2026 |  | 16:00 | Cayo Negron | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202517482_upc_edu_pe/IQAU0rr3_NMfQLXwkFhqMo2bAf_GDlOUefnQ_6A-3Sla8jM?e=arNOci | El entrevistado manifestó una percepcion positiva sobre la interfaz del sistema, comento que le pareció muy intuitiva y fácil de usar, que los indicadores son accesibles y que los colores le son pertinentes para identicar el estado de las reservas. Destaco la utilidad de los filtros e indicadores. Como aspecto de mejora indico que se podrian usar iconos o imagenes para que sea mas visual la interfaz. |
+| 2 | Conductor | Joaquin |  |  | 12/11/2026 |  | 10:15 | Alexis Martin | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202517482_upc_edu_pe/IQDFnilZmph_RpoyGrvCHnDRAZxf2P12wXY72nYMzcOgHgA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=bzvCd1 |  |
+| 3 | Conductor | Fabio Calderon |  |  | 13/11/2026 |  | 4:23 | Sergio Evangelista | https://lix.li/dKnLQ | El entrevistado Fabio Calderón evalúa EasyPark de forma mayormente positiva. Le parece clara la información de precio, disponibilidad y horario, y sencillo el flujo de reserva (fecha, hora de inicio, duración y vehículo registrado). Destaca que las notificaciones de “My Reservations” avisan bien cuando el tiempo está por vencer o ya venció. Comenta que suele demorar unos 15 minutos buscando estacionamiento en zonas concurridas dando vueltas, por lo que valora que la app muestre el precio y un indicador de espacios disponibles como información esencial. Los indicadores de espacios libres le ayudan a decidir rápido, y los textos, tarifas y botones le resultan fáciles de leer. Como mejora, sugiere agregar filtros por costo o disponibilidad y una mejor gestión de los estacionamientos cercanos a su localidad. |
+| 4 | Conductor | Esteban Chavez | 20 años (Needfinding) |  | 13/11/2026 |  | 4:36 | Sergio Evangelista | https://lix.li/p1cxn | El entrevistado Esteban Chavez comparte una perspectiva mayormente positiva sobre EasyPark. Encuentra los indicadores de espacios disponibles bastante intuitivos para identificar rápidamente dónde estacionar, y considera que los textos, tarifas y botones principales se entienden bien siempre que sean visibles. Actualmente enfrenta bastante demora al buscar estacionamiento, teniendo que esperar un tiempo considerable hasta encontrar un espacio, por lo que para confiar en la app necesita ver principalmente si hay espacios disponibles y dónde está ubicado el estacionamiento. Como mejora, propone agregar un filtro para ordenar los estacionamientos por precio, distancia y disponibilidad, mostrar el tiempo aproximado para llegar al lugar, y mantener un diseño sencillo con información importante y botones fáciles de identificar. |
+| 5 | Administrador / operador | Aristides  Aguirre | 61 años (Needfinding) |  | 11/11/2026 |  | 18:34 | Cayo Negron | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202517482_upc_edu_pe/IQDo_p-m0c4_Sqfwvmg9CWymAWCQW1XzMuK18SMc969yjPA?e=uDsgWc | El entrevistado indicó que el dashboard permite identificar rápidamente los espacios libres y ocupados que pueda tener su establecimiento, señaló que la información presentada es clara y no genera sobrecarga visual de manera que no resulta complicada de entender. |
+| 6 | Administrador / operador | Uziel |  |  | 12/11/2026 |  | 13:00 | Arturo Saravia | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312447_upc_edu_pe/IQDbI5UQgKyxS5anr2PcOXBcAespTfCwwlYeBZXwOzmPvfo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Mgj6hA |  |
+| 7 | Administrador / operador | Diego Coartas |  |  | 12/11/2026 |  | 10:38 | Arturo Saravia | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312447_upc_edu_pe/IQD8251027PKTaTYs2rQPy_jAXnGg-O3oCyeju70hK4w9jw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Is9gFR |  |
+| 8 | Administrador / operador | Diego Coartas |  |  | 12/11/2026 |  | 9:00 | Alexis Martin | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202517482_upc_edu_pe/IQAsyd3U-pDITIPEYZlC1OseASN4LXRnkA1mKIXptAPFyy0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=67Hj4Q |  |
 
 
-El registro contiene ocho sesiones documentadas: cuatro correspondientes a conductores y cuatro al segmento de administradores u operadores. Dos registros corresponden al mismo nombre de entrevistado, por lo que el número de sesiones no equivale al número de participantes únicos. Los comentarios documentados valoran la claridad de las tarifas, la disponibilidad de espacios y la facilidad de uso de las pantallas. Entre las mejoras sugeridas figuran reforzar los elementos visuales y facilitar la comparación por precio, distancia y disponibilidad. Las duraciones, grabaciones o respuestas que no aparecen en el registro original se mantienen sin atribuirles resultados no documentados.
+El registro contiene ocho sesiones documentadas: cuatro correspondientes a conductores y cuatro al segmento de administradores u operadores. Dos registros corresponden al mismo nombre de entrevistado, por lo que el número de sesiones no equivale al número de participantes únicos. Los comentarios documentados valoran la claridad de las tarifas, la disponibilidad de espacios y la facilidad de uso de las pantallas. Entre las mejoras sugeridas figuran reforzar los elementos visuales y facilitar la comparación por precio, distancia y disponibilidad. El análisis se basa en los comentarios registrados durante las sesiones de validación.
 ![VI - KEVIN.png](../assets/images/VI%20-%20KEVIN.png)
 ![VI - ARISTIDES.png](../assets/images/VI%20-%20ARISTIDES.png)
 ![VI - ARTURO - DIEGO.png](../assets/images/VI%20-%20ARTURO%20-%20DIEGO.png)
 ![VI - ARTURO - UZIEL.png](../assets/images/VI%20-%20ARTURO%20-%20UZIEL.png)
+
 ### 5.3.3. Evaluaciones según heurísticas
 
-La evaluación heurística registrada el 12 de noviembre de 2026 corresponde a la Web Application integrada usando las diez heurísticas de usabilidad de Jakob Nielsen. Cada hallazgo se registra con la tarea en que apareció, la heurística incumplida, su severidad (0 = no es problema, 1 = cosmético, 2 = menor, 3 = mayor, 4 = catastrófico) y la recomendación.
+<!-- tb2-heuristics -->
 
-**Carrera:** Ingeniería de Software · **Curso:** Aplicaciones Web · **Producto:** EasyPark Web Application · **Producto evaluado por:** equipo EasyPark · **Fecha:** 12/11/2026
+**UX Heuristics & Principles Evaluation — Usability, Inclusive Design, Information Architecture**
 
-**Tareas evaluadas:** registro e inicio de sesión; perfil y vehículos; búsqueda y reserva; cancelación; gestión de sedes y espacios; registro de ingreso y salida.
+**Carrera:** Ingeniería de Software · **Curso:** Aplicaciones Web · **Sección:** 8074 · **Auditor:** ApexCode · **Producto:** EasyPark Web Application.
 
-| Heurística | Descripción |
-| :--- | :--- |
-| H1 | Visibilidad del estado del sistema |
-| H2 | Correspondencia entre el sistema y el mundo real |
-| H3 | Control y libertad del usuario |
-| H4 | Consistencia y estándares |
-| H5 | Prevención de errores |
-| H6 | Reconocer antes que recordar |
-| H7 | Flexibilidad y eficiencia de uso |
-| H8 | Diseño estético y minimalista |
-| H9 | Ayudar a reconocer, diagnosticar y recuperarse de errores |
-| H10 | Ayuda y documentación |
+La sesión de validación registrada el 12/11/2026 se complementa con la revisión documental de cambios de accesibilidad del 30/11/2026. Se distinguen los problemas observados o comentarios de usuarios de los hallazgos históricos respaldados por el código.
 
-| N.° | Problema | Tarea / pantalla | Heurística | Severidad | Recomendación |
-| :---: | :--- | :--- | :---: | :---: | :--- |
-| 1 | La tarjeta del estacionamiento no presenta una acción de reserva suficientemente visible. | Búsqueda de estacionamientos | H6, H7 | 2 | Añadir un botón de reserva claramente identificable y un estado visual cuando el usuario pasa el cursor. |
-| 2 | La pantalla de inicio de sesión muestra el separador «or» sin ofrecer otra modalidad de acceso. | Inicio de sesión | H4, H8 | 1 | Eliminar el separador mientras no exista una segunda opción de autenticación. |
-| 3 | Durante la entrevista con Kevin Romero se sugirió incorporar más iconos o imágenes para facilitar la lectura de la interfaz. | Vistas del conductor | H6, H8 | 1 | Reforzar con iconos los estados de las reservas y las acciones principales de las tarjetas. |
-| 4 | Esteban Chávez señaló que la ubicación y la disponibilidad son decisivas al elegir un estacionamiento y propuso incorporar el tiempo estimado de llegada. | Búsqueda y detalle del estacionamiento | H2, H6 | 2 | Mostrar distancia y tiempo estimado y ofrecer un acceso directo a las indicaciones de ruta. |
+**Tareas evaluadas:** registro e inicio de sesión, perfil y vehículos, búsqueda y reserva, cancelación, gestión de sedes y espacios, registro de ingreso y salida. La revisión documental de accesibilidad considera las etiquetas de búsqueda y el idioma del documento.
+
+**Escala de severidad (Anexo D):** 1 = superficial; 2 = menor; 3 = mayor; 4 = muy grave, impide continuar.
+
+| # | Problema | Escala de severidad | Heurística / principio |
+| --- | --- | --- | --- |
+| 1 | Acción de reserva poco visible | 2 | Usability: reconocimiento antes que recuerdo; eficiencia de uso |
+| 2 | Separador sin modalidad alternativa de inicio de sesión | 1 | Usability: consistencia y estándares |
+| 3 | Estados de reserva poco diferenciados mediante elementos visuales | 1 | Usability: reconocimiento antes que recuerdo |
+| 4 | Información de llegada y comparación de sedes | 2 | Information Architecture: findability y utilidad |
+| 5 | Campos de búsqueda sin una etiqueta accesible adecuada (hallazgo histórico) | 2 | Inclusive Design: proporcionar experiencias comparables |
+| 6 | Idioma del documento no sincronizado con la interfaz (hallazgo histórico) | 2 | Inclusive Design: proporcionar experiencias comparables |
+
+**Descripción de problemas**
+
+**Problema #1: Acción de reserva poco visible**
+
+**Severidad:** 2. **Heurística o principio:** Usability: reconocimiento antes que recuerdo; eficiencia de uso.
+
+**Problema:** En la búsqueda de estacionamientos, la acción principal puede requerir un esfuerzo adicional para identificar el siguiente paso.
+
+**Recomendación:** Presentar una acción de reserva identificable y con estado de foco.
+
+**Evidencia:** Hallazgo registrado el 12/11/2026.
+
+**Problema #2: Separador sin modalidad alternativa de inicio de sesión**
+
+**Severidad:** 1. **Heurística o principio:** Usability: consistencia y estándares.
+
+**Problema:** La pantalla mostraba el separador «or» sin ofrecer una segunda modalidad de autenticación.
+
+**Recomendación:** Retirar el separador cuando no existe otro mecanismo de inicio de sesión.
+
+**Evidencia:** Hallazgo registrado el 12/11/2026; [5cb4f4f6](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/commit/5cb4f4f61b757ee429f7a72cbe2139df9f46eea8) registra la eliminación de una clave de traducción obsoleta, no prueba por sí solo el cambio visual.
+
+**Problema #3: Estados de reserva poco diferenciados mediante elementos visuales**
+
+**Severidad:** 1. **Heurística o principio:** Usability: reconocimiento antes que recuerdo.
+
+**Problema:** Kevin Romero sugirió reforzar los indicadores y estados mediante iconos o imágenes para facilitar la lectura. Se trata de una oportunidad de mejora documentada, no de una prueba de incumplimiento de WCAG.
+
+**Recomendación:** Acompañar los estados con texto e iconos consistentes, sin depender exclusivamente del color.
+
+**Evidencia:** Entrevista de validación de Kevin Romero.
+
+**Problema #4: Información de llegada y comparación de sedes**
+
+**Severidad:** 2. **Heurística o principio:** Information Architecture: findability y utilidad.
+
+**Problema:** Esteban Chávez solicitó conocer el tiempo aproximado de llegada y facilitar la comparación por precio, distancia y disponibilidad.
+
+**Recomendación:** Organizar los criterios de comparación y presentar distancia e información de llegada cuando estén disponibles.
+
+**Evidencia:** Entrevista de validación de Esteban Chávez.
+
+**Problema #5: Campos de búsqueda sin una etiqueta accesible adecuada (hallazgo histórico)**
+
+**Severidad:** 2. **Heurística o principio:** Inclusive Design: proporcionar experiencias comparables.
+
+**Problema:** El cambio del 30/11 incorpora nombres accesibles a los campos de búsqueda de estacionamientos y accesos y oculta los iconos decorativos a tecnologías de asistencia.
+
+**Recomendación:** Conservar las etiquetas y comprobar la navegación con teclado y lector de pantalla.
+
+**Evidencia:** Corrección registrada en [a1ff8151](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/commit/a1ff8151f9a31d1c2f9a9578e1a164af48a469dc); no constituye una prueba de lector de pantalla ejecutada.
+
+**Problema #6: Idioma del documento no sincronizado con la interfaz (hallazgo histórico)**
+
+**Severidad:** 2. **Heurística o principio:** Inclusive Design: proporcionar experiencias comparables.
+
+**Problema:** El cambio del 30/11 sincroniza el atributo `lang` del documento con el idioma activo.
+
+**Recomendación:** Mantener sincronizado el idioma y comprobar la lectura de mensajes en ambos idiomas.
+
+**Evidencia:** Corrección registrada en [a1ff8151](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/commit/a1ff8151f9a31d1c2f9a9578e1a164af48a469dc).
+
 ## 5.4. Video About-the-Product
 
-**Enlace del video About-the-Product:** https://www.youtube.com/watch?v=Lp8mRXcFZK4
+<!-- tb2-video -->
 
-**Propósito del video:** mostrar el problema, la propuesta de valor y el funcionamiento real de EasyPark con la Web Application conectada al RESTful API.
+El material audiovisual presenta la propuesta de valor de EasyPark para conductores y operadores de estacionamientos. La publicación se orienta a los visitantes de la Landing Page y a los usuarios de la aplicación.
 
-| Escena | Duración aprox. | Contenido | Pantalla / recurso |
-| :---: | :---: | :--- | :--- |
-| 1 | 0:00–0:30 | El problema: tiempo perdido buscando estacionamiento y registros manuales de los operadores | Landing Page |
-| 2 | 0:30–1:00 | La propuesta: reserva anticipada para conductores y control digital para operadores | Landing Page (beneficios) |
-| 3 | 1:00–2:00 | Conductor: registro, vehículo, búsqueda con tarifa y disponibilidad, reserva con código | Web Application desplegada |
-| 4 | 2:00–3:15 | Operador: sede y espacios, espacio reservado, ingreso por placa, salida con importe | Web Application desplegada |
-| 5 | 3:15–3:45 | Respaldo técnico: datos guardados en MySQL y servicios documentados en Scalar | Referencia interactiva del API desplegado |
-| 6 | 3:45–4:15 | Cierre: próximos pasos y llamado a la acción | Landing Page |
-
+**YouTube:** [Video About-the-Product](https://www.youtube.com/watch?v=Lp8mRXcFZK4).
 
 ## 5.5. Video About-the-Team
 
-**Enlace del video About-the-Team:** https://youtu.be/QKnrOvBO4II
+<!-- tb2-video -->
 
-**Propósito del video:** mostrar cómo trabajó el equipo ApexCode durante el proyecto.
+El material audiovisual tiene como propósito presentar el proceso de colaboración del equipo ApexCode, la distribución de responsabilidades y los aprendizajes del desarrollo de EasyPark.
 
-| Escena | Contenido | Responsable |
-| :---: | :--- | :--- |
-| 1 | Presentación del equipo y de la startup ApexCode | Verificado |
-| 2 | Cada integrante (30–40 s): rol, bounded context liderado y principal aporte durante el proyecto | Cada integrante |
-| 3 | Organización: Trello, GitFlow, Conventional Commits y reuniones de planificación y revisión | Verificado |
-| 4 | Evidencia de colaboración: GitHub Insights de los repositorios | Verificado |
-| 5 | Aprendizajes y dificultades superadas | Verificado |
-| 6 | Cierre | Verificado |
+**YouTube:** [Video About-the-Team](https://youtu.be/QKnrOvBO4II).
+

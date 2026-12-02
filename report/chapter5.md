@@ -709,6 +709,117 @@ A continuación se relacionan los principales aportes con commits específicos. 
 | Arturo Saravia | Backend | Pruebas de integración, comprobaciones del API y corrección de dependencias | [`2478752`](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/commit/2478752), [`9df8cd7`](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/commit/9df8cd7), [`defd344`](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/commit/defd344) |
 
 La distribución por componentes permitió desarrollar varios servicios de forma paralela. La integración posterior exigió conciliar contratos, dependencias y archivos compartidos; el historial de commits conserva esos cambios. Las tareas asignadas en Trello se revisan junto con estos registros para distinguir lo planificado de lo implementado.
+
+## 5.2.4 Sprint 4
+
+#### 5.2.4.1 Sprint Planning
+Para el desarrollo del cuarto sprint, el equipo se enfoca en las épicas finales del sistema: Supervisión, Alertas, Notificaciones y Reportes / Analítica, consolidando los componentes avanzados del backend y su integración completa con la aplicación web.
+| Campo | Detalle |
+| :--- | :--- |
+| **Sprint #** | Sprint 4 |
+| **Sprint Planning Background** | Reunión de planificación técnica para definir los entregables de supervisión remota, alertas, analítica de reportes y notificaciones del sistema. |
+| **Date** | 2026-11-25 |
+| **Time** | 17:00 |
+| **Location** | Reunión virtual |
+| **Prepared By** | Martín Farro, Alexis Sebastián |
+| **Attendees (Planning Meeting)** | Evangelista Ygnacio, Sergio Joaquin <br> Saravia Huaricancha, Arturo Axel <br> Negrón Muñoz, Cayo Manuel Stefano <br> Martín Farro, Alexis Sebastián <br> Lucas Córdova, Alvar |
+| **Sprint 3 Review Summary** | Durante el Sprint 3 se realizó con éxito la transición desde la API simulada (`json-server`) hacia el RESTful API real desarrollado en ASP.NET Core 10 con persistencia en MySQL 8, abarcando los bounded contexts de IAM, Profiles and Vehicles, Parking Management, Reservations y Access Control. |
+| **Sprint 3 Retrospective Summary** | El equipo mantuvo una sólida colaboración mediante GitFlow y la separación por bounded contexts. Como áreas de mejora, se priorizó optimizar el rendimiento de las transacciones concurrentes en reservas y asegurar la cobertura completa de pruebas unitarias y de integración antes del despliegue final. |
+| **Sprint Goal** | Implementar y conectar los servicios backend de monitoreo, alertas, notificaciones y reportes analíticos, cerrando el ciclo funcional completo de la plataforma EasyPark. |
+| **Sprint 1 Velocity** | 10 Story Points |
+| **Sprint 2 Velocity** | 32 Story Points |
+| **Sprint 3 Velocity** | 42 Story Points |
+| **Sum of Story Points** | 38 Story Points |
+
+---
+#### 5.2.4.2 Aspect Leaders and Collaborators
+Matriz de liderazgo y colaboración (LACX) para el Sprint 4:
+
+| Team Member (Last Name, First Name) | GitHub Username | Monitoring and Alerts | Notifications | Analytics and Reporting | Access Control / Supervisión | Profile / Reservations |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| Evangelista Ygnacio, Sergio Joaquin | Sergi9017 | C | C | L | C | C |
+| Saravia Huaricancha, Arturo Axel | thunder053 | C | C | C | C | L |
+| Negrón Muñoz, Cayo Manuel Stefano | fano1106-n | C | L | C | C | C |
+| Martín Farro, Alexis Sebastián | axismf | L | C | C | C | C |
+| Lucas Córdova, Alvar | Alvarl | C | C | C | L | C |
+#### 5.2.4.3 Sprint 4 Backlog 
+El backlog del Sprint 4 cubre las tareas técnicas y de desarrollo para las epics finales de supervisión, alertas, notificaciones y analítica.
+
+**Trello Link:** [Tablero Sprints_EasyPark](https://trello.com/b/KxGrDhN2/sprintseasypark)
+
+| User Story ID | User Story Title | Work-Item / Task ID | Work-Item / Task Title | Description | Estimation (Hours) | Assigned To | Status |
+| :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
+| US-29 | Recibir alerta por permanencia | T4-01 | Lógica y alertas de permanencia | Generar alertas automáticas en backend cuando un vehículo excede el tiempo contratado o de tolerancia. | 5 | Alexis Martín | To Do |
+| US-30 / US-31 | Consultar y resolver alertas | T4-02 | Módulo de gestión de alertas | Endpoints REST para listar alertas activas por sede y permitir al operador marcarlas como resueltas. | 6 | Alvar Córdova | To Do |
+| US-35 | Supervisar estacionamiento remotamente | T4-03 | Dashboard de supervisión remota | Implementar vistas y endpoints para supervisar el estado actual de los espacios y sectores en tiempo real. | 6 | Alvar Córdova | To Do |
+| US-36 / US-37 | Notificaciones de tiempo restante y vencimiento | T4-04 | Servicio de notificaciones | Desarrollar el servicio backend para programar y enviar avisos de tiempo restante y vencimiento de reserva. | 6 | Alexis Martín | To Do |
+| US-32 / US-33 | Reportes de ocupación y movimientos | T4-05 | Módulo de analítica y reportes | Crear endpoints y componentes gráficos para consultar reportes históricos de ocupación y flujos de vehículos. | 7 | Sergio Evangelista | To Do |
+| US-18 | Consultar datos de la reserva | T4-06 | Detalle ampliado de reserva | Exponer información detallada y estados históricos de las reservas para el panel del conductor. | 4 | Arturo Saravia | To Do |
+| US-38 / US-40 | Confirmación de ingreso y recordatorio | T4-07 | Integración de avisos operativos | Automatizar avisos de confirmación al registrar ingresos y recordatorios previos a la hora de reserva. | 5 | Cayo Negrón | To Do |
+#### 5.2.4.4 Development Evidence for Sprint Review
+
+En el Sprint 4 se consolidó y extendió la plataforma de Web Services de EasyPark (**EasyPark Platform**), desarrollada en C# con ASP.NET Core 10. El código se organiza bajo una arquitectura de monolito modular que inició en el ciclo anterior con cinco *bounded contexts* —`Iam`, `Profiles`, `ParkingManagement`, `Reservations` y `AccessControl`— y se extendió en esta iteración incorporando los tres contextos restantes: **`MonitoringAlerts`**, **`Notifications`** y **`AnalyticsReporting`**, además del núcleo transversal compartido (`Shared`).
+
+Cada contexto se divide estrictamente en las cuatro capas arquitectónicas siguiendo la estructura del proyecto de referencia del curso:
+* **Domain:** Agregados, entidades, objetos de valor, comandos, consultas y contratos de repositorio.
+* **Application:** Servicios de aplicación (comandos y consultas) y fachadas Anti-Corruption Layer (ACL) para la comunicación desacoplada entre contextos.
+* **Infrastructure:** Configuración de persistencia con Entity Framework Core 10 sobre MySQL 8 y repositorios concretos.
+* **Interfaces:** Controladores REST (`/api/v1/*`), recursos (DTOs) y *assemblers* de transformación.
+
+**Principales implementaciones del Sprint 4:**
+* **Monitoreo y Alertas (`MonitoringAlerts`):** Reglas automáticas de detección de excedencia de tiempo de permanencia y endpoints para listar y resolver alertas operativas por sede.
+* **Notificaciones (`Notifications`):** Servicio de mensajería y eventos del sistema para notificar confirmaciones de reserva, recordatorios previos, tiempo restante, expiración e ingresos/salidas.
+* **Reportes y Analítica (`AnalyticsReporting`):** Consultas agregadas en tiempo real sobre porcentaje de ocupación por zona, ingresos diarios y disponibilidad de espacios.
+* **Internacionalización y Seguridad:** Soporte de mensajes de error estandarizados bajo RFC 7807 (`application/problem+json`) con localización mediante cabecera `Accept-Language` (`es` / `en`) y autenticación Bearer JWT.
+![Sprint 4 - Capture - Database Connected .jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20Database%20Connected%20.jpeg)
+![Sprint 4 - Capture - Easypark API.jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20Easypark%20API.jpeg)
+
+
+
+#### 5.2.4.5 Execution Evidence for Sprint Review
+
+Durante el Sprint 4 se completó la integración funcional end-to-end entre la Web Application (Vue 3) desplegada en la nube y los ocho *bounded contexts* del RESTful API en ASP.NET Core 10 conectado a MySQL. Tanto conductores como administradores operan sobre datos persistentes en tiempo real.
+
+**Evidencias funcionales verificadas en producción:**
+1. **Inicio de Sesión y Roles (`IAM`):** Autenticación unificada con redirección automática según rol (`Driver` o `Administrator`) y soporte bilingüe (ES/EN).
+   ![Sprint 4 - Capture - Sign in.jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20Sign%20in.jpeg)
+2. **Búsqueda y Detalle de Estacionamientos (`ParkingManagement`):** Visualización interactiva en mapa (Leaflet / OpenStreetMap) con filtrado por zona, disponibilidad y tarifas por hora, además de vista comparativa de sedes (*EasyPark Barranco*, *Miraflores*, *San Isidro*).
+   ![Sprint 4 - Capture - Buscar Estacionamientos.jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20Buscar%20Estacionamientos.jpeg)
+   ![Sprint 4 - Capture -  Find Parking .jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20%20Find%20Parking%20.jpeg)
+   ![Sprint 4 - Capture - Parking Details.jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20Parking%20Details.jpeg)
+3. **Centro de Notificaciones del Conductor (`Notifications`):** Bandeja de notificaciones con conteo de mensajes recibidos/no leídos y categorización por eventos (*Reserva confirmada*, *Recordatorio*, *Tiempo restante*, *Reserva vencida*, *Confirmación de ingreso/salida* y *Alerta de permanencia*).
+   ![Sprint 4 - Capture - Notifications.jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20Notifications.jpeg)
+4. **Panel de Control Administrativo (`AnalyticsReporting` & `MonitoringAlerts`):** Dashboard ejecutivo en tiempo real que muestra ocupación total, ingresos del día, alertas activas, espacios libres y desglose de ocupación por zona.
+   ![Sprint 4 - Capture - Panel de control.jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20Panel%20de%20control.jpeg)
+5. **Políticas de Privacidad y Cumplimiento:** Vista legal integrada con detalles sobre tratamiento de datos, geolocalización y cifrado de credenciales.
+   ![Sprint 4 - Capture - Privacy Policy.jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20Privacy%20Policy.jpeg)
+
+#### 5.2.4.6 Services Documentation for Sprint Review
+El contrato completo de los ocho *bounded contexts* se encuentra documentado mediante OpenAPI 3.0.4 y publicado interactivamente a través de **Scalar** en producción:
+
+* **Documentación Interactiva Scalar:** `https://easypark-backend-qheu.onrender.com/scalar/v1`
+* **Health Check de Base de Datos:** `https://easypark-backend-qheu.onrender.com/health/ready` *(Respondiendo `{"status":"ready","database":"connected"}`)*
+
+| Bounded Context | Endpoint Base | Verbos HTTP | Propósito y Acciones Implementadas |
+| :--- | :--- | :--- | :--- |
+| **IAM & Sessions** | `/api/v1/authentication` | POST, PUT | Registro, inicio de sesión con emisión de JWT y gestión de sesiones/contraseñas. |
+| **Profiles and Vehicles** | `/api/v1/profiles`, `/api/v1/vehicles` | GET, POST, PUT | Gestión del perfil de conductor/operador y administración de vehículos por placa. |
+| **Parking Management** | `/api/v1/parking-facilities`, `/api/v1/parking-spots` | GET, POST, PUT | Búsqueda georreferenciada, detalle de sedes, tarifas y gestión de espacios. |
+| **Reservations** | `/api/v1/reservations` | GET, POST, PUT | Creación de reservas con bloqueo de espacio, consulta activa y cancelación. |
+| **Access Control** | `/api/v1/access-movements`, `/api/v1/parking-stays` | GET, POST, PUT | Registro de ingresos/salidas por placa, gestión de estancias y reasignación de espacios. |
+| **Monitoring and Alerts** | `/api/v1/alerts` | GET, POST, PUT | Consulta de alertas activas por sede y resolución de incidencias de permanencia. |
+| **Notifications** | `/api/v1/notifications` | GET, PUT | Listado de notificaciones del usuario, filtrado por no leídas y marcado como leído. |
+| **Analytics and Reporting** | `/api/v1/analytics` | GET | Métricas consolidadas de ocupación en tiempo real, ingresos y reportes operativos. |
+#### 5.2.4.7 Team Collaboration Insights during Sprint
+Al cierre del Sprint 4, la totalidad del ecosistema de **EasyPark** se encuentra desplegado y operativo en la nube, garantizando disponibilidad continua y comunicación segura mediante HTTPS:
+
+| Producto | Plataforma Cloud | Estado | URL de Producción |
+| :--- | :--- | :--- | :--- |
+| **Landing Page** | GitHub Pages | Desplegado y operativo | `https://upc-pre-202620-1asi0730-8074-apexcode.github.io/easypark-landing/index.html?lang=es` |
+| **Web Application (Frontend)** | Render (Static Site) | Desplegado y operativo | `https://easypark-webapp.onrender.com` |
+| **RESTful Web Services (Backend)** | Render (Docker Web Service) | Desplegado y operativo | `https://easypark-backend-qheu.onrender.com/scalar/v1`|
+| **Base de Datos Relacional** | Aiven for MySQL 8 | Conectada (`ready`) | Instancia remota con SSL requerido verificada en `/health/ready`|
+
 ## 5.3. Validation Interviews
 
 ### 5.3.1. Diseño de Entrevistas

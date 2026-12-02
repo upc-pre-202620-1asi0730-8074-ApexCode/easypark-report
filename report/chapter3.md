@@ -281,7 +281,7 @@ El Impact Mapping es una técnica de planificación estratégica que permite rel
 
 <img src="../assets/images/Impact map Administradores.png" >
 
-La trazabilidad de los requerimientos se apoya en las Epics, los identificadores de historias y los contratos de servicio. El estado de ejecución no se deduce únicamente de la existencia de un endpoint: requiere verificar los criterios de aceptación, las restricciones por rol y los resultados observables en la aplicación. Los requerimientos de evolución conservan su identidad en el Product Backlog aunque no formen parte del alcance implementado.
+La trazabilidad de los requisitos se apoya en las Epics, los identificadores de historias y los contratos de servicio. El estado de ejecución no se deduce únicamente de la existencia de un endpoint: requiere verificar los criterios de aceptación, las restricciones por rol y los resultados observables en la aplicación. Los requisitos de evolución conservan su identidad en el Product Backlog aunque no formen parte del alcance implementado.
 
 La especificación distingue el alcance previsto de las capacidades confirmadas mediante el contrato REST. Las historias relacionadas con sensores IoT, clasificación por tipo de usuario, comparación visual y recordatorios anticipados requieren evidencia específica de su comportamiento; su inclusión en el Product Backlog no equivale a su ejecución completa. Los identificadores se conservan para mantener la trazabilidad entre diseño, desarrollo y revisión.
 

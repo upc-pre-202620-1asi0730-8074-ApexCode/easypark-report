@@ -173,6 +173,28 @@ ApexCode. (2026). *Seguridad de dependencias*. https://github.com/upc-pre-202620
 
 ApexCode. (2026). *Configuración y despliegue del backend*. https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/DEPLOYMENT.md
 
+Instituto Nacional de Estadística e Informática [INEI]. (s.f.). *Estadísticas: Transporte y comunicaciones*. https://www.inei.gob.pe/estadisticas/indice-tematico/transport-and-communications/
+
+Ministerio de Transportes y Comunicaciones [MTC]. (s.f.). *Portal institucional*. https://www.gob.pe/mtc
+
+Municipalidad Metropolitana de Lima. (s.f.). *Portal institucional*. https://www.munlima.gob.pe/
+
+Evans, E. (2003). *Domain-driven design: Tackling complexity in the heart of software*. Addison-Wesley.
+
+Vernon, V. (2013). *Implementing domain-driven design*. Addison-Wesley.
+
+Khononov, V. (2021). *Learning domain-driven design: Aligning software architecture and business strategy*. O'Reilly Media.
+
+Vue.js. (s.f.). *Vue.js — The progressive JavaScript framework*. https://vuejs.org/
+
+PrimeTek. (s.f.). *PrimeVue — Next generation Vue UI component library*. https://primevue.org/
+
+Agafonkin, V. (s.f.). *Leaflet — an open-source JavaScript library for mobile-friendly interactive maps*. https://leafletjs.com/
+
+OpenStreetMap Foundation. (s.f.). *OpenStreetMap*. https://www.openstreetmap.org/about
+
+GitHub. (s.f.). *GitHub Pages documentation*. https://docs.github.com/en/pages
+
 # Anexos
 
 ## Anexo A. Videos de Exposiciones

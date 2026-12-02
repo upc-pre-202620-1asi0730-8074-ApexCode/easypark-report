@@ -20,6 +20,8 @@ Finalmente, se concluye que EasyPark no solo responde a una necesidad real de re
 
 La integracion con la Web Application permitio registrar cuentas, editar perfiles y comprobar que una sede creada por el administrador aparezca en la busqueda del conductor con su tarifa y dos espacios disponibles. La API de Render devolvio `ready` y `database: connected`; la aplicacion fue publicada en Firebase. Se requiere completar las pruebas funcionales de reservas, accesos, notificaciones y reportes y adjuntar las evidencias correspondientes a las entrevistas.
 
+En conjunto, el valor de EasyPark se encuentra en relacionar los procesos del conductor con la gestión operativa del estacionamiento. El desarrollo de los contratos REST y del modelo de persistencia constituye la base técnica de esta integración. Su evaluación debe distinguir las funcionalidades desarrolladas, las pruebas documentadas y los resultados observados en el entorno publicado. Las mejoras de rendimiento, adopción comercial y reducción de tiempos requieren mediciones específicas antes de expresarse como resultados cuantitativos.
+
 # Recomendaciones
 
 • **Sobre la continuidad del desarrollo del sistema**: Se recomienda continuar con la implementación progresiva de las funcionalidades planificadas, priorizando aquellos módulos que representan el valor diferencial de Easypark. Lo cual permitirá consolidar una experiencia de usuario más eficiente y alineada con las necesidades identificadas durante la etapa de investigación.
@@ -114,6 +116,28 @@ Oracle. (s.f.). *MySQL Connector/NET Developer Guide: Entity Framework Core supp
 OpenAPI Initiative. (s.f.). *OpenAPI Specification*. https://spec.openapis.org/oas/latest.html
 
 Render. (2026). *Deploy for free*. https://render.com/docs/free
+
+Apparka. (s.f.). *Aplicación Apparka*. https://www.apparka.pe/app-apparka/
+
+iPark. (s.f.). *Solución de Parking Digital*. https://ipark.pe/
+
+Intellisoft Parking. (s.f.). *Solución de gestión de estacionamientos iPark*. https://intellisoftparking.com/park/index.php/productos/ipark.html
+
+Parkopedia. (s.f.). *Parking Data*. https://business.parkopedia.com/parking-data
+
+Brown, S.. (s.f.). *C4 model: Diagrams*. https://c4model.com/diagrams
+
+Brandolini, A.. (s.f.). *Introducing EventStorming*. https://www.eventstorming.com/book/
+
+Microsoft. (s.f.). *Use Domain Analysis to Model Microservices*. https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis
+
+Microsoft. (s.f.). *Use Tactical DDD to Design Microservices*. https://learn.microsoft.com/en-us/azure/architecture/microservices/model/tactical-ddd
+
+Microsoft. (s.f.). *ASP.NET Core 10 documentation*. https://learn.microsoft.com/aspnet/core/?view=aspnetcore-10.0
+
+Microsoft. (s.f.). *Entity Framework Core documentation*. https://learn.microsoft.com/es-es/ef/
+
+Scalar. (s.f.). *ASP.NET Core API Reference*. https://scalar.com/products/api-references/integrations/aspnetcore/integration
 
 # Anexos
 

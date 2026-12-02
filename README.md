@@ -13,13 +13,13 @@ EasyPark propone una plataforma digital para mejorar la gestión de estacionamie
 - Supervisión y reportes para administradores.
 - Reducción del tiempo y la incertidumbre al buscar estacionamiento.
 
-Este repositorio incluye la documentación del proyecto, abarcando la investigación del problema, análisis de usuarios y competidores, entrevistas, requerimientos, diseño, arquitectura, implementación y evidencias del desarrollo.
+Este repositorio incluye la documentación del proyecto, abarcando la investigación del problema, análisis de usuarios y competidores, entrevistas, requisitos, diseño, arquitectura, implementación y evidencias del desarrollo.
 
 ## Datos del Proyecto
 
 - Universidad: Universidad Peruana de Ciencias Aplicadas (UPC)
-- Facultad: Ingenieria
-- Carrera: Ingenieria de Software
+- Facultad: Ingeniería
+- Carrera: Ingeniería de Software
 - Periodo: 2026-20
 - Curso: Aplicaciones Web (1ASI0730)
 - NRC: 8074
@@ -37,18 +37,21 @@ Este repositorio incluye la documentación del proyecto, abarcando la investigac
 | Córdova, Alvar Lucas          | U202324461 |
 | Saravia Huaricancha, Arturo Axel        | u202312447 |
 
-## Indice del Informe
+## Índice del Informe
 
-- [Caratula, registro de versiones y tabla de contenidos](report/caratula.md)
-- [Capitulo I:Introduccion](report/chapter1.md)
-- [Capitulo II: Requirements Elicitation & Analysis](report/chapter2.md)
+- [Carátula, registro de versiones y tabla de contenidos](report/caratula.md)
+- [Capítulo I: Introducción](report/chapter1.md)
+- [Capítulo II: Requirements Elicitation & Analysis](report/chapter2.md)
 - [Capítulo III: Requirements Specification](report/chapter3.md)
 - [Capítulo IV: Product Design](report/chapter4.md)
 - [Capítulo V: Product Implementation, Validation & Deployment](report/chapter5.md)
 - [Sprint 1](report/chapter5.md#521-sprint-1)
+- [Sprint 2](report/chapter5.md#522-sprint-2)
+- [Sprint 3](report/chapter5.md#523-sprint-3)
+- [Sprint 4](report/chapter5.md#524-sprint-4)
 - [Conclusiones](report/conclusiones.md)
 - [Recomendaciones](report/conclusiones.md#recomendaciones)
-- [Bibliografia](report/conclusiones.md#bibliografía)
+- [Bibliografía](report/conclusiones.md#bibliografía)
 - [Anexos](report/conclusiones.md#anexos)
 
 ## Convenciones del Trabajo
@@ -58,4 +61,4 @@ Este repositorio incluye la documentación del proyecto, abarcando la investigac
 
 ## Estado
 
-Documento actualizado con los entregables registrados hasta Octubre de 2026.
+Documento actualizado para la revisión del TB2 (Sprint 4, diciembre de 2026). El historial de cambios y las evidencias de implementación se encuentran en el informe.

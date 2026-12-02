@@ -1,4 +1,4 @@
-﻿# Capítulo I: Introducción
+# Capítulo I: Introducción
 
 ## 1.1 Startup Profile
 
@@ -45,7 +45,7 @@ En la actualidad, Lima es una ciudad con mayor tráfico y mayor uso de vehículo
 
 **3. ¿Cuándo se presenta el problema? (When?)**
 
-El problema se vuelve más evidente durante los periodos de mayor demanda como las hora pico, lugares de mucha afluencia, entre otros. Podemos observar que este problema se agrava cuando varios vehículos intentan ingresar, estacionar o se retiran en un mismo periodo de tiempo. Asimismo, otro factor determinante es el momento en el que el administrador necesita ausentarse, cuando existen fallas en los métodos de registro o cuando un conductor necesita encontrar estacionamiento rápidamente y no dispone de información sobre la disponibilidad.
+El problema se vuelve más evidente durante los periodos de mayor demanda como las horas pico, lugares de mucha afluencia, entre otros. Podemos observar que este problema se agrava cuando varios vehículos intentan ingresar, estacionar o se retiran en un mismo periodo de tiempo. Asimismo, otro factor determinante es el momento en el que el administrador necesita ausentarse, cuando existen fallas en los métodos de registro o cuando un conductor necesita encontrar estacionamiento rápidamente y no dispone de información sobre la disponibilidad.
 
 **4. ¿Dónde sucede? (Where?)**
 
@@ -155,6 +155,7 @@ Creemos que lograremos reducir el tiempo y la incertidumbre asociados con la bú
 
 Lo sabremos porque veremos un aumento en el número de reservas realizadas antes de llegar al establecimiento y una reducción en el tiempo promedio que los conductores reportan haber tardado en encontrar estacionamiento.
 
+**Contraste de las hipótesis.** Las entrevistas de investigación y de validación del Capítulo II y del Capítulo V aportan evidencia cualitativa sobre las dificultades para localizar espacios, la necesidad de consultar tarifas y disponibilidad y la utilidad de los indicadores de ocupación. Los comentarios favorables sobre la interfaz permiten valorar su comprensión inicial, pero no cuantifican una reducción del tiempo de búsqueda, pérdidas económicas o errores operativos frente a un proceso manual. Estos resultados requieren una medición comparativa; la integración física de sensores permanece como una posibilidad de evolución del producto.
 
 #### 1.2.2.4 Lean UX Canvas
 
@@ -162,6 +163,8 @@ Link del canva: [https://canva.link/tmpird6tydk3ppn](https://canva.link/tmpird6t
 
 *Figura 1 (Lean UX Canvas)*
 ![Lean UX Canvas](../assets/images/uxcanva.png)
+
+**Criterios de evaluación de la propuesta de valor.** La utilidad del producto se evalúa mediante el tiempo empleado para localizar y reservar un espacio, el éxito del registro de ingreso y salida y la consistencia de la disponibilidad registrada. Estos indicadores permiten contrastar las hipótesis del Lean UX Process sin atribuir porcentajes de mejora a una medición que no se haya realizado. La integración con dispositivos IoT forma parte de la evolución prevista de la solución y no constituye por sí misma evidencia de una integración física operativa.
 
 ### 1.3 Segmentos objetivo
 

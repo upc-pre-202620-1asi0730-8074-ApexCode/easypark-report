@@ -2,7 +2,7 @@
 
 ## 5.1. Software Configuration Management
 ### 5.1.1. Software Development Environment Configuration
-Con el objetivo de garantizar un desarrollo fluido, estandarizado y consistente en todos los miembros del equipo ApexCodeSolutions, se ha definido el siguiente entorno de desarrollo para la startup EasyPark:
+Con el objetivo de garantizar un desarrollo fluido, estandarizado y consistente en todos los miembros del equipo ApexCode, se ha definido el siguiente entorno de desarrollo para la startup EasyPark:
 
 | Actividad                           | Producto           | Propósito / Uso                                                                                            |
 | ----------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------- |
@@ -710,9 +710,9 @@ A continuación se relacionan los principales aportes con commits específicos. 
 
 La distribución por componentes permitió desarrollar varios servicios de forma paralela. La integración posterior exigió conciliar contratos, dependencias y archivos compartidos; el historial de commits conserva esos cambios. Las tareas asignadas en Trello se revisan junto con estos registros para distinguir lo planificado de lo implementado.
 
-## 5.2.4 Sprint 4
+### 5.2.4 Sprint 4
 
-#### 5.2.4.1 Sprint Planning
+#### 5.2.4.1 Sprint Planning 4
 Para el desarrollo del cuarto sprint, el equipo se enfoca en las épicas finales del sistema: Supervisión, Alertas, Notificaciones y Reportes / Analítica, consolidando los componentes avanzados del backend y su integración completa con la aplicación web.
 | Campo | Detalle |
 | :--- | :--- |
@@ -742,7 +742,7 @@ Matriz de liderazgo y colaboración (LACX) para el Sprint 4:
 | Negrón Muñoz, Cayo Manuel Stefano | fano1106-n | C | L | C | C | C |
 | Martín Farro, Alexis Sebastián | axismf | L | C | C | C | C |
 | Lucas Córdova, Alvar | Alvarl | C | C | C | L | C |
-#### 5.2.4.3 Sprint 4 Backlog 
+#### 5.2.4.3 Sprint Backlog 4
 El backlog del Sprint 4 cubre las tareas técnicas y de desarrollo para las epics finales de supervisión, alertas, notificaciones y analítica.
 
 **Trello Link:** [Tablero Sprints_EasyPark](https://trello.com/b/KxGrDhN2/sprintseasypark)
@@ -794,7 +794,7 @@ Durante el Sprint 4 se completó la integración funcional end-to-end entre la W
 5. **Políticas de Privacidad y Cumplimiento:** Vista legal integrada con detalles sobre tratamiento de datos, geolocalización y cifrado de credenciales.
    ![Sprint 4 - Capture - Privacy Policy.jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20Privacy%20Policy.jpeg)
 
-#### 5.2.4.6 Services Documentation for Sprint Review
+#### 5.2.4.6 Services Documentation Evidence for Sprint Review
 El contrato completo de los ocho *bounded contexts* se encuentra documentado mediante OpenAPI 3.0.4 y publicado interactivamente a través de **Scalar** en producción:
 
 * **Documentación Interactiva Scalar:** `https://easypark-backend-qheu.onrender.com/scalar/v1`
@@ -810,15 +810,41 @@ El contrato completo de los ocho *bounded contexts* se encuentra documentado med
 | **Monitoring and Alerts** | `/api/v1/alerts` | GET, POST, PUT | Consulta de alertas activas por sede y resolución de incidencias de permanencia. |
 | **Notifications** | `/api/v1/notifications` | GET, PUT | Listado de notificaciones del usuario, filtrado por no leídas y marcado como leído. |
 | **Analytics and Reporting** | `/api/v1/analytics` | GET | Métricas consolidadas de ocupación en tiempo real, ingresos y reportes operativos. |
-#### 5.2.4.7 Team Collaboration Insights during Sprint
-Al cierre del Sprint 4, la totalidad del ecosistema de **EasyPark** se encuentra desplegado y operativo en la nube, garantizando disponibilidad continua y comunicación segura mediante HTTPS:
+#### 5.2.4.7 Software Deployment Evidence for Sprint Review
+Al cierre del Sprint 4, la totalidad del ecosistema de **EasyPark** se encuentra desplegado y operativo en la nube, utilizando servicios de alojamiento en la nube y comunicación segura mediante HTTPS:
 
 | Producto | Plataforma Cloud | Estado | URL de Producción |
 | :--- | :--- | :--- | :--- |
 | **Landing Page** | GitHub Pages | Desplegado y operativo | `https://upc-pre-202620-1asi0730-8074-apexcode.github.io/easypark-landing/index.html?lang=es` |
-| **Web Application (Frontend)** | Render (Static Site) | Desplegado y operativo | `https://easypark-webapp.onrender.com` |
+| **Web Application (Frontend)** | Firebase Hosting | Desplegado y operativo | `https://easypark-5ffb2.web.app/` |
 | **RESTful Web Services (Backend)** | Render (Docker Web Service) | Desplegado y operativo | `https://easypark-backend-qheu.onrender.com/scalar/v1`|
 | **Base de Datos Relacional** | Aiven for MySQL 8 | Conectada (`ready`) | Instancia remota con SSL requerido verificada en `/health/ready`|
+
+#### 5.2.4.8 Team Collaboration Insights during Sprint
+
+La elaboracion del informe durante el cierre del proyecto se
+sustenta en el historial de cambios del repositorio. Los registros
+permiten identificar la autoria de las modificaciones y mantener
+la trazabilidad de las contribuciones documentales.
+
+| Autor Git | Contribucion registrada | Commit |
+| --- | --- | --- |
+| AlvarLC | docs(report): substantiate final conclusions and technical bibliography | [0202756](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/0202756) |
+| AlvarLC | docs(report): update cover version history and cumulative outcome evidence | [3eae847](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/3eae847) |
+| AlvarLC | docs(chapter5): document Sprint 4 traceability and API contracts | [031174f](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/031174f) |
+| AlvarLC | docs(chapter4): align architecture and database narrative with source | [82c0b43](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/82c0b43) |
+| AlvarLC | docs(chapter3): consolidate user stories and preserve acceptance criteria | [aeddced](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/aeddced) |
+| AlvarLC | docs(chapter2): substantiate competitive analysis and domain vocabulary | [3295336](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/3295336) |
+| AlvarLC | docs(chapter1): clarify validation indicators and product scope | [f4c19fe](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/f4c19fe) |
+| axis | docs(chapter5): add recording links for Fabio Calderon and Esteban Chavez | [6cb63a6](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/6cb63a6) |
+| axis | docs(db): rewrite section 4.8 and regenerate ER diagrams from backend code | [289595c](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/289595c) |
+| Stefano Negron | docs(cap5): add Sprint 4, captures | [cf57f49](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/cf57f49) |
+| Stefano Negron | docs(cap5): add interview links | [aed47f2](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/aed47f2) |
+| axis | docs(arch): add Structurizr DSL source and fix OpenAPI generator attribution | [4ea1c5c](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/4ea1c5c) |
+| axis | docs(ddd): align sections 4.6 and 4.7 with backend implementation. | [2aa5b02](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/2aa5b02) |
+| axis | docs(cap2): rewrite ubiquitous language with backend terminology. | [f328975](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/f328975) |
+| Sergi9017 | docs(chapter5): update interview records with additional details and links | [50b50dd](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/50b50dd) |
+
 
 ## 5.3. Validation Interviews
 
@@ -860,16 +886,15 @@ Este registro reúne las entrevistas realizadas a conductores y administradores 
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | Conductor | Kevin Romero | 11/11/2026 | 16:00 | Cayo Negron | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202517482_upc_edu_pe/IQAU0rr3_NMfQLXwkFhqMo2bAf_GDlOUefnQ_6A-3Sla8jM?e=arNOci | El entrevistado manifesto una percepcion positiva sobre la interfaz del sistema, comento que le parecio muy intuitiva y facil de usar, que los indicadores son accesibles y que los colores le son pertinentes para identicar el estado de las reservas. Destaco la utilidad de los filtros e indicadores. Como aspecto de mejora indico que se podrian usar iconos o imagenes para que sea mas visual la interfaz. |
 | 2 | Conductor | Joaquin | 12/11/2026 | 10:15 | Alexis Martin |https://upcedupe-my.sharepoint.com/:v:/g/personal/u202517482_upc_edu_pe/IQDFnilZmph_RpoyGrvCHnDRAZxf2P12wXY72nYMzcOgHgA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=bzvCd1 | |
-| 3 | Conductor | Fabio Calderon | 13/11/2026 |  | Sergio Evangelista | https://lix.li/dKnLQ | El entrevistado Fabio Calderón evalúa EasyPark de forma mayormente positiva. Le parece clara la información de precio, disponibilidad y horario, y sencillo el flujo de reserva (fecha, hora de inicio, duración y vehículo registrado). Destaca que las notificaciones de “My Reservations” avisan bien cuando el tiempo está por vencer o ya venció. Comenta que suele demorar unos 15 minutos buscando estacionamiento en zonas concurridas dando vueltas, por lo que valora que la app muestre el precio y un indicador de espacios disponibles como información esencial. Los indicadores de espacios libres le ayudan a decidir rápido, y los textos, tarifas y botones le resultan fáciles de leer. Como mejora, sugiere agregar filtros por costo o disponibilidad y una mejor gestión de los estacionamientos cercanos a su localidad. |
-| 4 | Conductor | Esteban Chavez | 13/11/2026 |  | Sergio Evangelista | https://lix.li/p1cxn | El entrevistado Esteban Chavez comparte una perspectiva mayormente positiva sobre EasyPark. Encuentra los indicadores de espacios disponibles bastante intuitivos para identificar rápidamente dónde estacionar, y considera que los textos, tarifas y botones principales se entienden bien siempre que sean visibles. Actualmente enfrenta bastante demora al buscar estacionamiento, teniendo que esperar un tiempo considerable hasta encontrar un espacio, por lo que para confiar en la app necesita ver principalmente si hay espacios disponibles y dónde está ubicado el estacionamiento. Como mejora, propone agregar un filtro para ordenar los estacionamientos por precio, distancia y disponibilidad, mostrar el tiempo aproximado para llegar al lugar, y mantener un diseño sencillo con información importante y botones fáciles de identificar.|
+| 3 | Conductor | Fabio Calderon | 13/11/2026 | 4:23 | Sergio Evangelista | https://lix.li/dKnLQ | El entrevistado Fabio Calderón evalúa EasyPark de forma mayormente positiva. Le parece clara la información de precio, disponibilidad y horario, y sencillo el flujo de reserva (fecha, hora de inicio, duración y vehículo registrado). Destaca que las notificaciones de “My Reservations” avisan bien cuando el tiempo está por vencer o ya venció. Comenta que suele demorar unos 15 minutos buscando estacionamiento en zonas concurridas dando vueltas, por lo que valora que la app muestre el precio y un indicador de espacios disponibles como información esencial. Los indicadores de espacios libres le ayudan a decidir rápido, y los textos, tarifas y botones le resultan fáciles de leer. Como mejora, sugiere agregar filtros por costo o disponibilidad y una mejor gestión de los estacionamientos cercanos a su localidad. |
+| 4 | Conductor | Esteban Chavez | 13/11/2026 | 4:36 | Sergio Evangelista | https://lix.li/p1cxn | El entrevistado Esteban Chavez comparte una perspectiva mayormente positiva sobre EasyPark. Encuentra los indicadores de espacios disponibles bastante intuitivos para identificar rápidamente dónde estacionar, y considera que los textos, tarifas y botones principales se entienden bien siempre que sean visibles. Actualmente enfrenta bastante demora al buscar estacionamiento, teniendo que esperar un tiempo considerable hasta encontrar un espacio, por lo que para confiar en la app necesita ver principalmente si hay espacios disponibles y dónde está ubicado el estacionamiento. Como mejora, propone agregar un filtro para ordenar los estacionamientos por precio, distancia y disponibilidad, mostrar el tiempo aproximado para llegar al lugar, y mantener un diseño sencillo con información importante y botones fáciles de identificar.|
 | 5 | Administrador / operador | Aristides  Aguirre | 11/11/2026 | 18:34 | Cayo Negron|https://upcedupe-my.sharepoint.com/:v:/g/personal/u202517482_upc_edu_pe/IQDo_p-m0c4_Sqfwvmg9CWymAWCQW1XzMuK18SMc969yjPA?e=uDsgWc| El entrevistado indicó que el dashboard permite identificar rápidamente los espacios libres y ocupados que pueda tener su establecimiento, señaló que la información presentada es clara y no genera sobrecarga visual de manera que no resulta complicada de entender.  |
 | 6 | Administrador / operador | Uziel | 12/11/2026 | 13:00 | Arturo Saravia |  https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312447_upc_edu_pe/IQDbI5UQgKyxS5anr2PcOXBcAespTfCwwlYeBZXwOzmPvfo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Mgj6hA | |
 | 7 | Administrador / operador | Diego Coartas | 12/11/2026 | 10:38  | Arturo Saravia | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312447_upc_edu_pe/IQD8251027PKTaTYs2rQPy_jAXnGg-O3oCyeju70hK4w9jw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Is9gFR | |
 | 8 | Administrador / operador | Diego Coartas | 12/11/2026 | 9:00  | Alexis Martin | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202517482_upc_edu_pe/IQAsyd3U-pDITIPEYZlC1OseASN4LXRnkA1mKIXptAPFyy0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=67Hj4Q | |
 
 
-
-En el registro constan siete participantes: cuatro conductores y tres administradores u operadores. Los comentarios documentados valoran la claridad de las tarifas, la disponibilidad de espacios y la facilidad de uso de las pantallas. Entre las mejoras sugeridas figuran reforzar los elementos visuales y facilitar la comparación por precio, distancia y disponibilidad. Las duraciones, grabaciones o respuestas que no aparecen en el registro original se mantienen sin atribuirles resultados no documentados.
+El registro comprende ocho entrevistas: cuatro correspondientes a conductores y cuatro al segmento de administradores u operadores. Los comentarios documentados valoran la claridad de las tarifas, la disponibilidad de espacios y la facilidad de uso de las pantallas. Entre las mejoras sugeridas figuran reforzar los elementos visuales y facilitar la comparación por precio, distancia y disponibilidad. Las duraciones, grabaciones o respuestas que no aparecen en el registro original se mantienen sin atribuirles resultados no documentados.
 ![VI - KEVIN.png](../assets/images/VI%20-%20KEVIN.png)
 ![VI - ARISTIDES.png](../assets/images/VI%20-%20ARISTIDES.png)
 ![VI - ARTURO - DIEGO.png](../assets/images/VI%20-%20ARTURO%20-%20DIEGO.png)

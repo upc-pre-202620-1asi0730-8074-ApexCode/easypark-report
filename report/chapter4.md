@@ -656,6 +656,23 @@ El siguiente cuadro resume, para cada bounded context, el módulo físico que lo
 
 Los subdominios **core** concentran la ventaja competitiva de EasyPark: *Parking Management*, *Reservations* y *Access Control*. Los de **soporte** —*Monitoring and Alerts*, *Analytics and Reporting* y *Notifications*— se materializan dentro del módulo compartido `ExtendedFeatures` y reaccionan ante los hechos registrados por los contextos core. Los **genéricos** —*Identity and Access Management* y *Profiles and Vehicles*— resuelven necesidades comunes a cualquier plataforma de servicio. Las relaciones entre contextos siguen tres patrones y se materializan mediante *Anti-Corruption Layers* implementadas como facades: proveedor/cliente entre *Parking Management* y *Reservations* a través de `IParkingManagementContextFacade`, y entre *Parking Management* / *Profiles* y *Access Control* a través de las facades homónimas; consumo de los hechos del dominio por los contextos de soporte, que leen el estado compartido de `Reservations`, `AccessControl` y `ParkingManagement`; y modelo conforme en el caso de *Analytics and Reporting*, que consume la información de ocupación y movimientos tal como la registran los contextos core. La gestión de suscripciones y pagos de los planes comerciales, presente en el Landing Page, se reconoce como un subdominio de soporte previsto para una iteración posterior y por ello no forma parte del alcance modelado.
 
+La arquitectura se organiza mediante límites lógicos del modelo de dominio dentro de una API modular, sin asumir que cada Bounded Context sea un microservicio independiente. El modelo C4 distingue contexto, contenedores y componentes ([Brown](https://c4model.com/diagrams)); los límites del dominio se definen por las responsabilidades y el significado de los términos del negocio ([Microsoft](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis)).
+
+| Área funcional | Responsabilidad |
+| --- | --- |
+| Identity & Access Management | Identidad, autenticación y autorización. |
+| Profiles & Vehicles | Información de perfiles y vehículos. |
+| Parking Management | Gestión de instalaciones y espacios. |
+| Reservations | Ciclo de vida de las reservas. |
+| Access Control | Registro de ingresos, salidas y permanencias. |
+| Monitoring & Alerts | Evaluación y gestión de alertas. |
+| Notifications | Comunicación de acontecimientos relevantes al usuario. |
+| Analytics & Reporting | Consulta de métricas y reportes operativos. |
+
+La organización física del backend incluye ExtendedFeatures para funcionalidades de soporte; la agrupación en código no implica que todos los conceptos tengan un modelo de dominio idéntico ni que existan tres servicios desplegados de manera independiente.
+
+La descomposición de seis a ocho contextos refina el alcance del diseño para distinguir responsabilidades de soporte. Esta evolución no implica por sí sola una separación física de aplicaciones o bases de datos.
+
 ### 4.6.2. Software Architecture Context Diagram
 
 El diagrama de contexto presenta EasyPark como una sola caja, rodeada por las personas que lo utilizan y los sistemas con los que intercambia información.
@@ -697,6 +714,17 @@ Las principales decisiones de arquitectura que se reflejan en los diagramas C4, 
 | Propagar los cambios entre contextos mediante eventos de dominio y un motor de políticas en segundo plano | Arquitectura orientada a eventos (en proceso) | Alertas, notificaciones y métricas reaccionan a los movimientos y reservas sin acoplarse a los contextos que los originan. |
 | Autenticar cada solicitud con JWT de corta duración y *refresh tokens* | Autenticación sin estado (*stateless*) | El API no mantiene sesión en memoria, lo que permite escalarlo horizontalmente. |
 | Persistir todos los contextos en una sola base MySQL con tablas propias por contexto | Base de datos compartida con propiedad por contexto | Se conserva la integridad referencial y cada contexto sigue siendo dueño exclusivo de sus tablas. |
+
+**Tecnologías identificadas en la implementación.**
+
+| Componente | Tecnología | Evidencia de código |
+| --- | --- | --- |
+| RESTful API | ASP.NET Core 10 | Configuración documentada del backend |
+| Persistencia | MySQL mediante MySql.EntityFrameworkCore | Configuración documentada del backend |
+| Web Application | Vue 3 | Aplicación web |
+| Mapas | Leaflet y OpenStreetMap | Aplicación web |
+
+Fuentes: [easypark-backend](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/tree/main) y [easypark-webapp](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/tree/main).
 
 ### 4.6.4. Software Architecture Components Diagrams
 

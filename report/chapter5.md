@@ -746,6 +746,7 @@ Matriz de liderazgo y colaboración (LACX) para el Sprint 4:
 El backlog del Sprint 4 cubre las tareas técnicas y de desarrollo para las epics finales de supervisión, alertas, notificaciones y analítica.
 
 **Trello Link:** [Tablero Sprints_EasyPark](https://trello.com/b/KxGrDhN2/sprintseasypark)
+![Sprint 4 - Capture - Trello.png](../assets/images/Sprint%204%20-%20Capture%20-%20Trello.png)
 
 | User Story ID | User Story Title | Work-Item / Task ID | Work-Item / Task Title | Description | Estimation (Hours) | Assigned To | Status |
 | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |

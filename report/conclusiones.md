@@ -184,7 +184,6 @@ ApexCode. (2026). *Configuración y despliegue del backend*. https://github.com/
 | AV2 | Exposición del Sprint 3 | https://lix.li/Z4XVX5 |
 | AV2 | Video About-the-Product (primera versión) | https://youtu.be/5vQjvJ_VTxE |
 | AV2 | Video About-the-Team (primera versión) | https://youtu.be/QKnrOvBO4II |
-
 | TB2 | Video About-the-Product (versión registrada en el Capítulo V) | https://www.youtube.com/watch?v=Lp8mRXcFZK4 |
 | TB2 | Video About-the-Team (enlace de YouTube registrado en el Capítulo V) | https://youtu.be/QKnrOvBO4II |
 

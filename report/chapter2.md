@@ -147,6 +147,14 @@ La principal oportunidad de diferenciación para EasyPark consiste en integrar u
 
 Finalmente, se identificó la existencia de una empresa internacional que utiliza el nombre EasyPark y opera en más de veinte países. Aunque no se confirmó su presencia en Perú, representa un riesgo de identidad y posicionamiento. Por este motivo, antes de convertir la propuesta académica en un producto comercial, será necesario evaluar un nombre diferente y comprobar su disponibilidad legal.
 
+**Fuentes primarias del análisis competitivo.** La comparación utiliza información comercial publicada por cada proveedor. La ausencia de una característica en estas páginas no demuestra que el competidor carezca de ella.
+
+| Competidor | Oferta documentada | Fuente |
+| --- | --- | --- |
+| Apparka | Localización de estacionamientos, reservas y gestión de abonados desde su aplicación. | [Aplicación Apparka](https://www.apparka.pe/app-apparka/) |
+| iPark | Gestión digital de estacionamientos por suscripción en la nube y opciones de pago digital. | [iPark](https://ipark.pe/) |
+| Parkopedia | Servicios de información sobre estacionamientos a escala internacional. | [Parking Data](https://business.parkopedia.com/parking-data) |
+| EasyPark | Propuesta que reúne búsqueda y reservas con gestión operativa de instalaciones y espacios. | [Código de la aplicación](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/tree/main) |
 
 ### 2.1.2. Estrategias y tácticas frente a competidores
 
@@ -792,4 +800,8 @@ A continuación, se presenta el glosario de términos clave del dominio utilizad
 
 •	**Vehículo / Vehicle**: Medio de transporte del conductor, el cual representa la entidad física que ingresa, ocupa un espacio específico y posteriormente abandona el establecimiento.
 
-•	**Zona / Zone**: Agrupación lógica y espacial de múltiples espacios, configurada por el administrador para optimizar la distribución, control y clasificación operativa del estacionamiento. 
+•	**Zona / Zone**: Agrupación lógica y espacial de múltiples espacios, configurada por el administrador para optimizar la distribución, control y clasificación operativa del estacionamiento.
+
+### Alcance del lenguaje ubicuo
+
+Los términos del dominio se interpretan dentro del contexto que los utiliza. En particular, una instalación de estacionamiento (ParkingFacility) contiene espacios de estacionamiento (ParkingSpot); la reserva expresa un compromiso de uso, mientras que el registro de acceso representa una operación de ingreso o salida. Una consulta de disponibilidad no constituye necesariamente un acontecimiento del dominio. La separación entre comandos, consultas y acontecimientos facilita el análisis colaborativo mediante EventStorming ([Brandolini](https://www.eventstorming.com/book/)).

@@ -22,6 +22,8 @@ La integracion con la Web Application permitio registrar cuentas, editar perfile
 
 En conjunto, el valor de EasyPark se encuentra en relacionar los procesos del conductor con la gestión operativa del estacionamiento. El desarrollo de los contratos REST y del modelo de persistencia constituye la base técnica de esta integración. Su evaluación debe distinguir las funcionalidades desarrolladas, las pruebas documentadas y los resultados observados en el entorno publicado. Las mejoras de rendimiento, adopción comercial y reducción de tiempos requieren mediciones específicas antes de expresarse como resultados cuantitativos.
 
+La verificación técnica registrada al cierre del Sprint 4 obtuvo 79 pruebas automatizadas aprobadas, 46 comprobaciones end-to-end con MySQL y nueve verificaciones de persistencia después del reinicio de la API. Las dos migraciones produjeron quince tablas de negocio y una de historial; la auditoría de dependencias no reportó paquetes NuGet vulnerables después de las actualizaciones. Estos resultados se sustentan en las [evidencias técnicas del backend](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/tree/main/docs/evidencias/sprint4) y no representan una medición de adopción comercial, reducción del tiempo de búsqueda ni una certificación independiente de producción.
+
 # Recomendaciones
 
 • **Sobre la continuidad del desarrollo del sistema**: Se recomienda continuar con la implementación progresiva de las funcionalidades planificadas, priorizando aquellos módulos que representan el valor diferencial de Easypark. Lo cual permitirá consolidar una experiencia de usuario más eficiente y alineada con las necesidades identificadas durante la etapa de investigación.
@@ -36,11 +38,11 @@ En conjunto, el valor de EasyPark se encuentra en relacionar los procesos del co
 
 • **Refuerzo en la Integración Continua (CI)**: Como los demás Bounded Contexts (Reservations, Monitoring, Access Control) continúan desarrollándose en paralelo por diferentes miembros, se recomienda aumentar la frecuencia de integración de ramas y mantener revisiones de código cruzadas más estrictas para evitar los "pequeños retrasos en la integración" que el equipo ya había identificado como riesgo en el Sprint 1.
 
-• **Sobre la verificacion del Sprint 3**: ya se comprobaron compilacion, cuatro pruebas de contrato, endpoints de salud, CORS y despliegue Firebase. Falta ejecutar el recorrido completo de reservas, accesos y reportes antes de considerarlos validados.
+• **Continuidad de la validación:** repetir el recorrido de reservas, accesos y reportes en el entorno publicado y conservar la evidencia de los datos persistidos.
 
 • **Sobre los planes gratuitos de despliegue**: considerar que el servicio gratuito de Render se suspende tras 15 minutos sin tráfico y que Aiven puede apagar una base gratuita sin actividad; activar ambos servicios antes de cada demostración.
 
-• **Sobre los contextos de soporte**: revisar en produccion los flujos de Monitoring and Alerts, Notifications y Analytics and Reporting, que ya cuentan con implementacion en el repositorio; no declarar que todos operan sin pruebas.
+• **Sobre los contextos de soporte**: revisar en producción los flujos de Monitoring and Alerts, Notifications y Analytics and Reporting, que ya cuentan con implementacion en el repositorio; comprobar su comportamiento integrado en el entorno publicado.
 
 # Bibliografía
 
@@ -125,9 +127,9 @@ Intellisoft Parking. (s.f.). *Solución de gestión de estacionamientos iPark*. 
 
 Parkopedia. (s.f.). *Parking Data*. https://business.parkopedia.com/parking-data
 
-Brown, S.. (s.f.). *C4 model: Diagrams*. https://c4model.com/diagrams
+Brown, S. (s.f.). *C4 model: Diagrams*. https://c4model.com/diagrams
 
-Brandolini, A.. (s.f.). *Introducing EventStorming*. https://www.eventstorming.com/book/
+Brandolini, A. (s.f.). *Introducing EventStorming*. https://www.eventstorming.com/book/
 
 Microsoft. (s.f.). *Use Domain Analysis to Model Microservices*. https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis
 
@@ -138,6 +140,14 @@ Microsoft. (s.f.). *ASP.NET Core 10 documentation*. https://learn.microsoft.com/
 Microsoft. (s.f.). *Entity Framework Core documentation*. https://learn.microsoft.com/es-es/ef/
 
 Scalar. (s.f.). *ASP.NET Core API Reference*. https://scalar.com/products/api-references/integrations/aspnetcore/integration
+
+ApexCode. (2026). *Inventario de operaciones HTTP del Sprint 4*. https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/API-ENDPOINTS.md
+
+ApexCode. (2026). *Evidencias técnicas del Sprint 4*. https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/tree/main/docs/evidencias/sprint4
+
+ApexCode. (2026). *Seguridad de dependencias*. https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/SECURITY-DEPENDENCIES.md
+
+ApexCode. (2026). *Configuración y despliegue del backend*. https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/DEPLOYMENT.md
 
 # Anexos
 
@@ -150,6 +160,8 @@ Scalar. (s.f.). *ASP.NET Core API Reference*. https://scalar.com/products/api-re
 | AV2 | Exposición del Sprint 3 | https://lix.li/Z4XVX5 |
 | AV2 | Video About-the-Product (primera versión) | https://youtu.be/5vQjvJ_VTxE |
 | AV2 | Video About-the-Team (primera versión) | https://youtu.be/QKnrOvBO4II |
+
+| TB2 | Video About-the-Product (versión registrada en el Capítulo V) | https://www.youtube.com/watch?v=Lp8mRXcFZK4 |
 
 ## Anexo B. Repositorios del Proyecto
 

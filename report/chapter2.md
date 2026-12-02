@@ -147,6 +147,14 @@ La principal oportunidad de diferenciación para EasyPark consiste en integrar u
 
 Finalmente, se identificó la existencia de una empresa internacional que utiliza el nombre EasyPark y opera en más de veinte países. Aunque no se confirmó su presencia en Perú, representa un riesgo de identidad y posicionamiento. Por este motivo, antes de convertir la propuesta académica en un producto comercial, será necesario evaluar un nombre diferente y comprobar su disponibilidad legal.
 
+**Fuentes primarias del análisis competitivo.** La comparación utiliza información comercial publicada por cada proveedor. La ausencia de una característica en estas páginas no demuestra que el competidor carezca de ella.
+
+| Competidor | Oferta documentada | Fuente |
+| --- | --- | --- |
+| Apparka | Localización de estacionamientos, reservas y gestión de abonados desde su aplicación. | [Aplicación Apparka](https://www.apparka.pe/app-apparka/) |
+| iPark | Gestión digital de estacionamientos por suscripción en la nube y opciones de pago digital. | [iPark](https://ipark.pe/) |
+| Parkopedia | Servicios de información sobre estacionamientos a escala internacional. | [Parking Data](https://business.parkopedia.com/parking-data) |
+| EasyPark | Propuesta que reúne búsqueda y reservas con gestión operativa de instalaciones y espacios. | [Código de la aplicación](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/tree/main) |
 
 ### 2.1.2. Estrategias y tácticas frente a competidores
 
@@ -739,7 +747,7 @@ Se utilizó la guía Step-by-Step Guide de Philippe Bourgau para llevar a cabo e
 
 ![Big Brainstorm.jpg](../assets/images/Big%20Brainstorm.jpg)
 
-* **Paso 1**: Exploración Abierta (Open)Esta fase inicial consistió en una sesión de "lluvia de ideas" para identificar todos los Eventos de Dominio (Domain Events) significativos dentro del contexto de gestión de estacionamientos de EasyPark. El equipo mapeó eventos que cubren todo el ciclo de vida de las reservas, la operación del recinto y las notificaciones, incluyendo:   Búsqueda y Reserva: Eventos como Search for parking, Check availability, Reserved space y Booking confirmation sent.   Gestión Operativa: Eventos críticos para el control del recinto, incluyendo Vehicle entry recorded, Occupation updated, Space allocated to zone y Vehicle reassigned.   Automatización de Accesos: Hitos impulsados por hardware, como Scanned Plate y Open Doors.   Manejo de Excepciones y Alertas: Identificación preliminar de situaciones irregulares como Maximum stay time exceeded, Expiration notice sent e Irregularity alert generated.
+* **Paso 1**: Exploración Abierta (Open). Esta fase inicial consistió en una sesión de "lluvia de ideas" para identificar todos los Eventos de Dominio (Domain Events) significativos dentro del contexto de gestión de estacionamientos de EasyPark. El equipo mapeó eventos que cubren todo el ciclo de vida de las reservas, la operación del recinto y las notificaciones, incluyendo:   Búsqueda y Reserva: Acciones de búsqueda y consulta (Search for parking y Check availability), junto con acontecimientos como Reserved space y Booking confirmation sent.   Gestión Operativa: Eventos críticos para el control del recinto, incluyendo Vehicle entry recorded, Occupation updated, Space allocated to zone y Vehicle reassigned.   Automatización de Accesos: Hitos impulsados por hardware, como Scanned Plate y Open Doors.   Manejo de Excepciones y Alertas: Identificación preliminar de situaciones irregulares como Maximum stay time exceeded, Expiration notice sent e Irregularity alert generated.
 
 ![Brainstorm 1 Open.jpg](../assets/images/Brainstorm%201%20Open.jpg)
 
@@ -750,46 +758,91 @@ Se utilizó la guía Step-by-Step Guide de Philippe Bourgau para llevar a cabo e
 * **Paso 3**: Cierre con Comandos y Políticas (Close)El refinamiento final de la línea de tiempo incorpora los Commands (acciones en azul) y Policies (reglas de negocio en púrpura) que conectan a los actores con los eventos, definiendo el comportamiento automatizado del sistema. Las decisiones arquitectónicas clave incluyen:   Políticas de Reserva y Capacidad: Se establece que cuando el conductor ejecuta el comando Book space, el sistema aplica la política de reducir temporalmente la disponibilidad del estacionamiento (If booked, temporarily reduce availability).   Gestión del Tiempo y Alertas Automatizadas: Al registrar una entrada (Record Entry), se activa una regla de negocio para iniciar el temporizador de estadía (Start duration timer). Si se acerca la hora límite, el sistema envía un recordatorio (Send Reminder); si el vehículo excede el tiempo pagado (If a vehicle exceeds the paid time), se genera automáticamente una alerta de permanencia (Generate Alert) que notifica al administrador (Notify Administrator).   Resolución de Conflictos Operativos: Se estructura el proceso para el manejo de incidencias, donde el administrador audita la advertencia (Check Alert), revisa la información (Revised alert) y ejecuta el comando de resolución (Resolve alert), finalizando con el evento de alerta de parqueo solucionada (Parking Alert resolved).
 ![Brainstorm 3 Close.jpg](../assets/images/Brainstorm%203%20Close.jpg)
 
+En la exploración inicial se registraron tanto acciones de los usuarios como acontecimientos del negocio. Una búsqueda de estacionamientos o una consulta de disponibilidad describe una lectura; una reserva creada, un ingreso registrado o un espacio liberado describe un cambio relevante para la operación. Esta distinción permite ordenar el flujo y refinarlo en el diseño de nivel táctico sin confundir las interacciones de interfaz con los eventos del dominio. La reserva debe considerar la disponibilidad antes de confirmar la asignación del espacio. La técnica de modelado se basa en [EventStorming](https://www.eventstorming.com/book/).
+
 ## 2.5. Ubiquitous Language
-El Ubiquitous Language define un conjunto de términos compartidos entre todos los actores del dominio de negocio (Conductores y Administradores), con el objetivo  de eliminar ambigüedades y asegurar una comunicación clara dentro del equipo y con los stakeholders.
-A continuación, se presenta el glosario de términos clave del dominio utilizado en Easypark.
+El Ubiquitous Language define un conjunto de términos compartidos entre todos los actores del dominio de negocio (Conductores, Administradores y Personal Operativo), con el objetivo de eliminar ambigüedades y asegurar una comunicación clara dentro del equipo y con los stakeholders. Los términos aparecen con su etiqueta en castellano, seguida de su equivalente en inglés, el nombre del tipo técnico cuando aplica y su definición. La organización por bounded context refleja la estructura del modelo descrita en el Capítulo IV.
 
-•	**Abonado / Subscriber**: Cliente frecuente sujeto a un acuerdo de pago periódico, el cual goza de derechos de acceso a espacios preasignados dentro del recinto.
+### Actores del dominio
 
-• **Administrador / Administrator (Personal Operativo)**: Entidad encargada de la gestión del establecimiento físico, responsable de registrar ingresos, monitorizar la ocupación, y gestionar alertas operativas a través del panel de control central (Insights Hub).
+- **Conductor / Driver (`UserRole.Driver`)**: Persona natural que opera un vehículo y emplea la plataforma digital para los procesos de búsqueda, comparación, reserva y acceso a espacios de estacionamiento. Se representa en el modelo como un `UserAccount` con rol `Driver` y un `Profile` asociado.
+- **Administrador / Administrator (`UserRole.OperatorAdmin`)**: Representante del negocio que gestiona uno o varios estacionamientos físicos: configura espacios y tarifas, define reglas de alerta, consulta reportes y supervisa la operación a través del panel de control. Se representa como un `UserAccount` con rol `OperatorAdmin` y un `Profile` con `CompanyName` y `JobTitle`.
+- **Personal Operativo / Operator Staff (`UserRole.OperatorStaff`)**: Colaborador delegado del administrador que atiende el punto de control del estacionamiento registrando ingresos, salidas y rechazos. Se representa como un `UserAccount` con rol `OperatorStaff` y un `Profile` vinculado al mismo estacionamiento que el administrador que lo registra.
+- **Abonado / Subscriber**: Conductor con un acuerdo de pago periódico y derechos de acceso preferentes a espacios preasignados dentro de un estacionamiento.
 
-•	**Alerta de Permanencia / Overstay Alert (Situación Irregular)**: Notificación automática del sistema, dirigida al administrador, la cual se activa al detectarse que un vehículo ha excedido el umbral de tiempo pagado o permitido.
+### Identity and Access Management (IAM)
 
-•	**Conductor / Driver (Usuario Final)**: Persona natural que opera un vehículo y emplea la plataforma digital para realizar procesos de búsqueda, comparación, reserva y pago de espacios de estacionamiento.
+- **Cuenta de usuario / User Account (`UserAccount`)**: Agregado raíz que encapsula las credenciales (`Email`, `PasswordHash`), el rol (`UserRole`) y el estado (`AccountStatus`) de toda persona autenticada en la plataforma.
+- **Correo electrónico / Email Address (`EmailAddress`)**: Objeto de valor inmutable que normaliza el correo a minúsculas y valida su formato. Garantía de unicidad en `user_accounts.email`.
+- **Rol / Role (`UserRole`)**: Enumeración con tres valores de contrato: `DRIVER`, `OPERATOR_ADMIN` y `OPERATOR_STAFF`. Determina la experiencia y los permisos resueltos por la Web Application.
+- **Estado de cuenta / Account Status (`AccountStatus`)**: Enumeración con dos valores de contrato: `ACTIVE` e `INACTIVE`. Una cuenta inactiva no puede iniciar sesión.
+- **Token de renovación / Refresh Token (`RefreshToken`)**: Credencial de larga duración, almacenada como *hash* SHA-256, que permite emitir nuevos *access tokens* sin volver a solicitar la contraseña. Se persiste dentro del módulo compartido `ExtendedFeatures` y se referencia al `UserAccount` por identificador.
+- **Sesión vigente / Active Session**: Modelo de lectura que combina el `UserAccount` autenticado, su rol y el `RefreshToken` activo, utilizado por el middleware de autorización para resolver cada solicitud al API.
 
-•	**Disponibilidad / Availability:** Métrica dinámica en tiempo real que cuantifica la cantidad exacta de espacios libres en un estacionamiento. Esta variable es requisito indispensable para la validación algorítmica de ingresos y reservas.
+### Profiles and Vehicles
 
-•	**Espacio / Space (Cupo)**: Unidad física individual y mínima destinada al parqueo de un vehículo. Este elemento transita entre tres estados sistémicos mutuamente excluyentes: Disponible, Ocupado o Reservado.
+- **Perfil / Profile (`Profile`)**: Agregado raíz con los datos personales de la cuenta (nombre, apellidos, teléfono, foto). Para operadores, además, el nombre de la empresa (`CompanyName`) y el cargo (`JobTitle`). Una cuenta tiene un solo perfil.
+- **Vehículo / Vehicle (`Vehicle`)**: Agregado raíz que representa el vehículo del conductor. Se identifica por su `PlateNumber` y referencia opcionalmente a un `Profile` como propietario (`ProfileId`). Puede existir sin propietario cuando se registra en el punto de control una placa desconocida.
+- **Placa / Plate Number (`PlateNumber`)**: Objeto de valor inmutable que normaliza las placas peruanas al formato `ABC-123` (automóvil) o `1234-AB` (motocicleta) y valida el patrón con expresiones regulares. Es el dato central del modelo: residen en `vehicles.plate_number`, con restricción de unicidad e índice, y las reservas y los movimientos la referencian a través del `VehicleId`.
+- **Tipo de vehículo / Vehicle Type (`VehicleType`)**: Enumeración con cuatro valores de contrato: `CAR`, `SUV`, `VAN` y `MOTORCYCLE`. Para una placa de motocicleta, el tipo se infiere automáticamente.
+- **Vehículo predeterminado / Default Vehicle (`Vehicle.IsDefault`)**: Marca que indica cuál de los vehículos de un conductor se selecciona por defecto al crear una reserva. Solo un vehículo con propietario puede marcarse como predeterminado.
 
-•	**Estacionamiento / Parking Lot (Establecimiento)**: Infraestructura o espacio físico debidamente delimitado cuya gestión operativa y comercial se realiza mediante la plataforma EasyPark. 
+### Parking Management
 
-•	**Insights Hub / Panel de control**: Módulo web del administrador desde el cual visualiza la ocupación en tiempo real, gestiona las alertas operativas y consulta los reportes del estacionamiento.
+- **Estacionamiento / Parking Facility (`ParkingFacility`)**: Agregado raíz que modela el establecimiento físico: nombre, dirección, coordenadas de latitud y longitud, tarifa por hora (`HourlyRate`), horario de apertura y cierre (`OpenTime`, `CloseTime`) y estado operativo (`FacilityStatus`). Es gestionado por un `OperatorProfileId`.
+- **Espacio / Parking Spot (`ParkingSpot`)**: Agregado raíz que modela cada cupo físico individual: código visible (`Code`), nivel (`Level`), tipo (`SpotType`) y estado (`SpotStatus`). Protege sus transiciones mediante los métodos `Reserve`, `Occupy`, `Release`, `MarkOutOfService` y `ReturnToService`, y expone un contador `Version` como *optimistic concurrency token* que impide dobles asignaciones concurrentes.
+- **Estado del estacionamiento / Facility Status (`FacilityStatus`)**: Enumeración con tres valores de contrato: `ACTIVE`, `INACTIVE` y `MAINTENANCE`. Un estacionamiento inactivo o en mantenimiento no aparece en las búsquedas del conductor.
+- **Tipo de espacio / Spot Type (`SpotType`)**: Enumeración con los mismos valores de contrato que `VehicleType`: `CAR`, `SUV`, `VAN` y `MOTORCYCLE`. La reserva y el ingreso exigen que el tipo del vehículo coincida con el del espacio.
+- **Estado del espacio / Spot Status (`SpotStatus`)**: Enumeración con cuatro valores de contrato: `AVAILABLE`, `OCCUPIED`, `RESERVED` y `OUT_OF_SERVICE`. Los tres primeros son estados de negocio; el último lo asigna el operador para retirar un cupo del servicio.
+- **Tarifa / Hourly Rate (`ParkingFacility.HourlyRate`)**: Precio por hora definido por el administrador del estacionamiento, expresado en la divisa del propio estacionamiento (hoy `PEN` por defecto). Se emplea como criterio de filtrado y como base del cálculo del monto estimado de la reserva y del cobro de la permanencia.
+- **Disponibilidad / Availability**: Métrica dinámica que cuantifica la cantidad de espacios en estado `AVAILABLE` de un estacionamiento. Es requisito indispensable para la validación de reservas e ingresos.
 
-•	**Insights Hub / Panel de control**: Módulo web del administrador desde el cual visualiza la ocupación en tiempo real, gestiona las alertas operativas y consulta los reportes del estacionamiento.
+### Reservations
 
-•	**Ingreso / Entry (Check-in)**: Evento operativo que registra la llegada oficial de un vehículo al estacionamiento. Este evento altera el estado del espacio asignado a "Ocupado" e inicia el cómputo del tiempo de permanencia.
+- **Reserva / Reservation (`Reservation`)**: Agregado raíz único del contexto que representa la asignación anticipada de un espacio a un conductor, para un vehículo y una ventana temporal (`StartAt` + `DurationMinutes`).
+- **Código de reserva / Reservation Code (`ReservationCode`)**: Clase estática que genera cadenas legibles con el patrón `EP-XXXXXXXX` a partir de un alfabeto sin caracteres ambiguos. El código se presenta al conductor y es el insumo del código QR que se muestra en el punto de control.
+- **Estado de reserva / Reservation Status (`ReservationStatus`)**: Enumeración con seis valores de contrato: `PENDING`, `CONFIRMED`, `ACTIVE`, `COMPLETED`, `CANCELLED` y `EXPIRED`. La transición entre estados se protege con los métodos `Activate`, `Complete`, `Cancel` y `Expire` del agregado.
+- **Monto estimado / Estimated Amount (`Reservation.EstimatedAmount`)**: Importe calculado al momento de crear la reserva a partir de la tarifa vigente y de la duración solicitada. No se ajusta posteriormente aunque la tarifa del estacionamiento cambie.
+- **Notificación de vencimiento / Expiration Notification**: Aviso preventivo enviado al conductor para informarle sobre la proximidad del vencimiento de su ventana reservada. Se materializa como una `Notification` con plantilla del tipo correspondiente.
 
-•	**Notificación de Vencimiento / Expiration Notification (Tiempo Restante)**: Conjunto de alertas preventivas enviadas al conductor mediante la aplicación para informarle sobre la proximidad de la finalización de su reserva o tiempo autorizado. Tienen como objetivo mitigar el riesgo de penalizaciones por exceso de tiempo.
+### Access Control
 
-•	**Ocupación / Occupancy**: Proporción temporal que relaciona el recuento de espacios ocupados respecto a la capacidad total instalada del establecimiento.
+- **Movimiento de acceso / Access Movement (`AccessMovement`)**: Agregado raíz que registra cada intento de ingreso (`Entry`) o salida (`Exit`) en el punto de control, incluidos los rechazos. Captura el `PlateNumber` leído como instantánea, el operador que lo registró, el método de captura (`QrCode`, `Manual` o `IotSensor`) y el resultado (`MovementStatus`).
+- **Estancia / Parking Stay (`ParkingStay`)**: Agregado raíz que representa el tiempo que un vehículo permanece en un espacio, desde el movimiento de ingreso (`EntryMovementId`) hasta el de salida (`ExitMovementId`). Al cerrarse calcula el cobro final (`ChargedAmount`) mediante `CalculateCharge`.
+- **Ingreso / Check-in**: Término operativo para un `AccessMovement` del tipo `Entry` con estado `Completed`. Dispara la creación de una `ParkingStay`.
+- **Salida / Check-out**: Término operativo para un `AccessMovement` del tipo `Exit` con estado `Completed`. Cierra la `ParkingStay` correspondiente y libera el espacio.
+- **Reasignación de espacio / Spot Reassignment (`ParkingStay.ReassignSpot`)**: Operación por la cual el personal operativo traslada una estancia abierta a otro espacio físico ante contingencias (desperfectos, obstrucciones). No afecta al cobro del tiempo acumulado.
+- **Método de registro / Registration Method (`RegistrationMethod`)**: Enumeración con tres valores de contrato: `QR_CODE`, `MANUAL` y `IOT_SENSOR`. Describe cómo se capturó la placa en el punto de control.
+- **Estado del movimiento / Movement Status (`MovementStatus`)**: Enumeración con cuatro valores de contrato: `IN_PROGRESS`, `COMPLETED`, `UNDER_REVIEW` y `REJECTED`.
+- **Motivos de rechazo / Rejection Reasons (`AccessRejectionReasons`)**: Conjunto de cadenas canónicas que describen por qué un movimiento fue rechazado o enviado a revisión: `vehicle-under-review`, `vehicle-already-inside`, `no-active-reservation`, `no-availability`, `no-active-stay`. La Web Application las traduce al idioma del usuario.
+- **Monto cobrado / Charged Amount (`ParkingStay.ChargedAmount`)**: Importe final calculado al cierre de la estancia aplicando la tarifa vigente al momento del cierre sobre los minutos efectivos de permanencia.
 
-•	**Permanencia / Stay (Duración)**: Intervalo temporal continuo, calculado de manera automática desde el momento de registro de ingreso (Check-in) hasta el evento de salida (Check-out) del vehículo.
+### Monitoring and Alerts
 
-•	**Reasignación / Reassignment**: Procedimiento administrativo que consiste en la transferencia lógica y física de un vehículo desde su espacio original hacia otro. Suele ejecutarse para la resolución de contingencias operativas internas.
+- **Alerta / Alert (`Alert`)**: Registro que materializa una incidencia operativa detectada por el sistema (permanencia excedida, capacidad crítica) o reportada por el operador. Conserva su tipo (`AlertType`), severidad (`Severity`), estado (`ACTIVE` / `RESOLVED`) y, cuando corresponde, la estancia o el movimiento que la originaron. El título legible se deriva del tipo y se traduce en la Web Application.
+- **Regla de alerta / Alert Rule (`AlertRule`)**: Configuración por estacionamiento y por tipo de alerta que define el umbral (`Threshold`) y la severidad por defecto, y permite habilitarla o deshabilitarla sin modificar el código.
+- **Alerta de permanencia / Overstay Alert**: Instancia de `Alert` del tipo correspondiente, emitida cuando una `ParkingStay` excede el umbral configurado para el estacionamiento.
+- **Alerta de capacidad / Capacity Alert**: Instancia de `Alert` del tipo correspondiente, emitida cuando la ocupación de un estacionamiento supera el umbral configurado por el administrador.
+- **Resolución de alerta / Alert Resolution**: Acción del administrador u operador que cambia el estado de una `Alert` a `RESOLVED` y registra quién la cerró (`ResolvedBy`), cuándo (`ResolvedAt`) y, opcionalmente, con qué nota (`Note`).
 
-•	**Reserva / Reservation**: Transacción lógica que garantiza de manera anticipada la asignación de un espacio disponible a un conductor, concretada previo a su arribo físico al establecimiento.
+### Analytics and Reporting
 
-•	**Salida / Exit (Check-out)**: Evento operativo que registra la culminación de la estancia del vehículo. Esta transacción restaura el estado del espacio a "Disponible", liberándolo para futuras asignaciones.
+- **Métrica de ocupación / Occupancy Metric (`OccupancyMetric`)**: Muestra puntual que registra la ocupación de un estacionamiento en un instante (`MeasuredAt`): cupos totales, ocupados, reservados y fuera de servicio, porcentaje y tasa, entradas y salidas, permanencia promedio e ingreso. Es el modelo de lectura que alimenta el panel de control.
+- **Reporte / Report (`Report`)**: Registro que resume un período de operación (`PeriodStart` a `PeriodEnd`, con tope de 366 días) para un estacionamiento: total de movimientos, estancias completadas y recaudación. Lo solicita un operador (`OperatorId`) y se genera bajo demanda.
+- **Ocupación / Occupancy**: Proporción entre los espacios ocupados y la capacidad total del estacionamiento. Se mide en `OccupancyMetric` y se proyecta en los dashboards.
+- **Panel de control / Dashboard**: Modelo de lectura compuesto, armado en los endpoints del controlador `OccupancyMetricsController` a partir de las `OccupancyMetric` más recientes de los estacionamientos del operador. Internamente conocido como *Insights Hub*.
 
-•	**Tarifa / Rate**: Estructura de costos y parámetros de cobro definida por el administrador del estacionamiento. Se emplea como criterio de filtrado en las búsquedas del conductor y como base de cálculo para la facturación final de la permanencia.
+### Notifications
 
-•	**Tipo de Usuario / User Type**: Categorización funcional y de control de accesos asignada a zonas o espacios concretos (ej. Cliente, Personal, Delivery). Esta política de negocio está orientada a mantener el orden y prevenir el uso indebido de las instalaciones.
+- **Notificación / Notification (`Notification`)**: Aviso dirigido a un destinatario (`RecipientId`) que materializa un hecho relevante del dominio: una reserva confirmada o cancelada, un ingreso rechazado, una alerta emitida, un vencimiento próximo. Conserva su canal (`Channel`), estado (`Status`), instante de envío y de lectura, y el contenido tal como se entregó.
+- **Plantilla de notificación / Notification Template (`NotificationTemplate`)**: Define el título (`TitleTemplate`) y el cuerpo (`BodyTemplate`) de un aviso por tipo (`Type`) y configuración regional (`Locale`). La unicidad de la pareja (`Type`, `Locale`) garantiza una sola plantilla por combinación de evento e idioma.
+- **Canal / Channel (`Notification.Channel`)**: Medio por el cual se entrega el aviso al destinatario. El canal por defecto es `IN_APP`.
 
-•	**Vehículo / Vehicle**: Medio de transporte del conductor, el cual representa la entidad física que ingresa, ocupa un espacio específico y posteriormente abandona el establecimiento.
+### Conceptos transversales
 
-•	**Zona / Zone**: Agrupación lógica y espacial de múltiples espacios, configurada por el administrador para optimizar la distribución, control y clasificación operativa del estacionamiento. 
+- **Permanencia / Stay (Duración)**: Intervalo temporal continuo entre el `Entry` y el `Exit` del vehículo. En el modelo se materializa como `ParkingStay`.
+- **Tiempo excedido / Overstay**: Diferencia positiva entre la permanencia real y el tiempo reservado o permitido. Dispara la alerta de permanencia correspondiente.
+
+### Alcance del lenguaje ubicuo
+
+Los términos del dominio se interpretan dentro del contexto que los utiliza. En particular, una instalación de estacionamiento (ParkingFacility) contiene espacios de estacionamiento (ParkingSpot); la reserva expresa un compromiso de uso, mientras que el registro de acceso representa una operación de ingreso o salida. Una consulta de disponibilidad no constituye necesariamente un acontecimiento del dominio. La separación entre comandos, consultas y acontecimientos facilita el análisis colaborativo mediante EventStorming ([Brandolini](https://www.eventstorming.com/book/)).

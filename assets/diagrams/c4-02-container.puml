@@ -1,0 +1,48 @@
+@startuml
+title <size:24>Container View: EasyPark</size>\n<size:24>Container View: EasyPark - Diagrama de Contenedores (C4, nivel 2) del sistema EasyPark.</size>
+
+set separator none
+top to bottom direction
+
+<style>
+  root {
+    BackgroundColor: #ffffff
+    FontColor: #444444
+  }
+</style>
+
+!include <C4/C4>
+!include <C4/C4_Context>
+!include <C4/C4_Container>
+
+Person(Conductor, "Conductor", $descr="Busca, compara y reserva espacios, y consulta sus avisos.", $tags="", $link="")
+Person(Administradordeestacionamiento, "Administrador de estacionamiento", $descr="Registra zonas y espacios, supervisa la ocupacion y consulta reportes.", $tags="", $link="")
+Person(Personaloperativo, "Personal operativo", $descr="Registra ingresos y salidas, y atiende alertas en sitio.", $tags="", $link="")
+Person(Visitante, "Visitante", $descr="Conductor o administrador que aun no utiliza EasyPark.", $tags="", $link="")
+System(SensoresIoTdeocupacion, "Sensores IoT de ocupacion", $descr="Deteccion automatica del estado de los espacios. Integracion opcional.", $tags="", $link="")
+System(ServiciodeMapasyGeolocalizacion, "Servicio de Mapas y Geolocalizacion", $descr="Geocodificacion de direcciones, mapa de resultados y calculo de distancia al destino.", $tags="", $link="")
+System(ServiciodeCorreoTransaccional, "Servicio de Correo Transaccional", $descr="Entrega de confirmaciones, recordatorios y avisos de vencimiento.", $tags="", $link="")
+
+System_Boundary("EasyPark_boundary", "EasyPark", $tags="") {
+  Container(EasyPark.WebApplication, "Web Application", $techn="Vue 3, PrimeVue, Pinia y Vue Router", $descr="Aplicacion de pagina unica que resuelve los modulos de conductor y de administrador segun el rol autenticado.", $tags="", $link="")
+  Container(EasyPark.RESTfulAPI, "RESTful API", $techn="ASP.NET Core 10, C# 14 y Entity Framework Core", $descr="Expone la logica de los ocho bounded contexts como servicios REST documentados con OpenAPI y protegidos con JWT.", $tags="", $link="")
+  ContainerDb(EasyPark.BasedeDatos, "Base de Datos", $techn="MySQL 8", $descr="Persiste cuentas, perfiles, vehiculos, sedes, espacios, reservas, movimientos, alertas y notificaciones.", $tags="", $link="")
+  Container(EasyPark.LandingPage, "Landing Page", $techn="HTML5, CSS3 y JavaScript", $descr="Sitio informativo con la propuesta de valor, los planes y las preguntas frecuentes; sus call-to-action derivan a cada segmento objetivo.", $tags="", $link="")
+}
+
+Rel(Conductor, EasyPark.LandingPage, "Visita el sitio informativo", $techn="HTTPS", $tags="", $link="")
+Rel(Visitante, EasyPark.LandingPage, "Navega entre secciones", $techn="HTTPS", $tags="", $link="")
+Rel(Administradordeestacionamiento, EasyPark.LandingPage, "Consulta planes y beneficios", $techn="HTTPS", $tags="", $link="")
+Rel(Conductor, EasyPark.WebApplication, "Busca, reserva y consulta avisos", $techn="HTTPS", $tags="", $link="")
+Rel(Administradordeestacionamiento, EasyPark.WebApplication, "Registra zonas, supervisa y exporta reportes", $techn="HTTPS", $tags="", $link="")
+Rel(Personaloperativo, EasyPark.WebApplication, "Registra accesos", $techn="HTTPS", $tags="", $link="")
+Rel(EasyPark.LandingPage, EasyPark.WebApplication, "Deriva mediante los call-to-action de cada segmento", $techn="HTTPS", $tags="", $link="")
+Rel(EasyPark.WebApplication, EasyPark.RESTfulAPI, "Consume los servicios de negocio", $techn="JSON/HTTPS", $tags="", $link="")
+Rel(SensoresIoTdeocupacion, EasyPark.RESTfulAPI, "Publica el estado de ocupacion", $techn="MQTT/HTTPS", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI, EasyPark.BasedeDatos, "Lee y escribe", $techn="EF Core / MySQL", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI, ServiciodeMapasyGeolocalizacion, "Geocodifica y calcula distancias", $techn="API RESTful/HTTPS", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI, ServiciodeCorreoTransaccional, "Envia correos transaccionales", $techn="API RESTful/HTTPS", $tags="", $link="")
+
+SHOW_LEGEND(true)
+hide stereotypes
+@enduml

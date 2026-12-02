@@ -1,0 +1,48 @@
+@startuml
+title <size:24>Component View: EasyPark - Landing Page</size>\n<size:24>Component View: EasyPark - Landing Page - Diagrama de Componentes (C4, nivel 3).</size>
+
+set separator none
+top to bottom direction
+
+<style>
+  root {
+    BackgroundColor: #ffffff
+    FontColor: #444444
+  }
+</style>
+
+!include <C4/C4>
+!include <C4/C4_Context>
+!include <C4/C4_Container>
+!include <C4/C4_Component>
+
+Person(Visitante, "Visitante", $descr="Conductor o administrador que aun no utiliza EasyPark.", $tags="", $link="")
+
+System_Boundary("EasyPark_boundary", "EasyPark", $tags="") {
+  Container_Boundary("EasyPark.LandingPage_boundary", "Landing Page", $tags="") {
+    Component(EasyPark.LandingPage.Navegacionglobal, "Navegacion global", $techn="HTML + CSS + JavaScript", $descr="Barra fija con anclas a las secciones y botones de inicio de sesion y registro.", $tags="", $link="")
+    Component(EasyPark.LandingPage.Seccionesporsegmento, "Secciones por segmento", $techn="HTML + CSS", $descr="Bloques para conductores y para administradores.", $tags="", $link="")
+    Component(EasyPark.LandingPage.Funcionalidadesyflujodereserva, "Funcionalidades y flujo de reserva", $techn="HTML + CSS", $descr="Capacidades del producto y los cuatro pasos del flujo de reserva.", $tags="", $link="")
+    Component(EasyPark.LandingPage.Modulodeinternacionalizacion, "Modulo de internacionalizacion", $techn="JavaScript", $descr="Alterna los textos entre es_419 y en_US y fija el atributo lang.", $tags="", $link="")
+    Component(EasyPark.LandingPage.Planesypreguntasfrecuentes, "Planes y preguntas frecuentes", $techn="HTML + CSS", $descr="Comparativo de planes y acordeon de preguntas frecuentes.", $tags="", $link="")
+    Component(EasyPark.LandingPage.Heroycalltoaction, "Hero y call-to-action", $techn="HTML + CSS", $descr="Propuesta de valor, metricas de respaldo y los botones Buscar estacionamiento y Soy administrador.", $tags="", $link="")
+    Component(EasyPark.LandingPage.Formulariodecontacto, "Formulario de contacto", $techn="HTML + JavaScript", $descr="Captura y valida nombre, correo y mensaje.", $tags="", $link="")
+  }
+
+  Container(EasyPark.WebApplication, "Web Application", $techn="Vue 3, PrimeVue, Pinia y Vue Router", $descr="Aplicacion de pagina unica que resuelve los modulos de conductor y de administrador segun el rol autenticado.", $tags="", $link="")
+}
+
+Rel(Visitante, EasyPark.LandingPage.Navegacionglobal, "Navega entre secciones", $techn="HTTPS", $tags="", $link="")
+Rel(EasyPark.LandingPage.Navegacionglobal, EasyPark.LandingPage.Seccionesporsegmento, "Desplaza hacia", $techn="", $tags="", $link="")
+Rel(EasyPark.LandingPage.Seccionesporsegmento, EasyPark.LandingPage.Funcionalidadesyflujodereserva, "Desplaza hacia", $techn="", $tags="", $link="")
+Rel(EasyPark.LandingPage.Funcionalidadesyflujodereserva, EasyPark.LandingPage.Planesypreguntasfrecuentes, "Desplaza hacia", $techn="", $tags="", $link="")
+Rel(EasyPark.LandingPage.Planesypreguntasfrecuentes, EasyPark.LandingPage.Formulariodecontacto, "Desplaza hacia", $techn="", $tags="", $link="")
+Rel(EasyPark.LandingPage.Navegacionglobal, EasyPark.LandingPage.Heroycalltoaction, "Lee la propuesta de valor", $techn="", $tags="", $link="")
+Rel(EasyPark.LandingPage.Modulodeinternacionalizacion, EasyPark.LandingPage.Seccionesporsegmento, "Traduce los textos de", $techn="", $tags="", $link="")
+Rel(EasyPark.LandingPage.Heroycalltoaction, EasyPark.WebApplication, "Deriva a iniciar sesion o registro", $techn="HTTPS", $tags="", $link="")
+Rel(EasyPark.LandingPage.Planesypreguntasfrecuentes, EasyPark.WebApplication, "Deriva al registro del plan elegido", $techn="HTTPS", $tags="", $link="")
+Rel(EasyPark.LandingPage.Formulariodecontacto, EasyPark.WebApplication, "Deriva al conductor o administrador al panel", $techn="HTTPS", $tags="", $link="")
+
+SHOW_LEGEND(true)
+hide stereotypes
+@enduml

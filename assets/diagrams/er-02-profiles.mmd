@@ -1,0 +1,27 @@
+erDiagram
+    user_accounts ||--o| profiles : "user_account_id"
+    profiles ||--o{ vehicles : "profile_id (nullable)"
+
+    user_accounts {
+        int id PK
+    }
+    profiles {
+        int id PK
+        int user_account_id FK
+        varchar first_name
+        varchar last_name
+        varchar phone
+        varchar photo_url "nullable"
+        varchar company_name "nullable (operator only)"
+        varchar job_title "nullable (operator only)"
+        datetime created_at
+    }
+    vehicles {
+        int id PK
+        int profile_id FK "nullable (unowned plates)"
+        varchar plate_number UK
+        varchar vehicle_type
+        varchar color "nullable"
+        tinyint is_default
+        datetime created_at
+    }

@@ -565,19 +565,21 @@ Los criterios que guiaron las decisiones de interacción fueron los siguientes:
 
 | Producto | Prototipo | Enlace |
 |---|---|---|
-| Landing Page (escritorio y teléfono) | Recorrido por las catorce secciones y verificación de los call-to-action hacia la aplicación | *(Por completar con el enlace público de Figma)* |
-| Web Application — segmento conductor | Búsqueda, detalle, reserva, cancelación, notificaciones y perfil | *(Por completar con el enlace público de Figma)* |
-| Web Application — segmento administrador | Panel de control, accesos, zonas y espacios, alertas y reportes | *(Por completar con el enlace público de Figma)* |
+| Landing Page (escritorio y teléfono) | Recorrido por las catorce secciones y verificación de los call-to-action hacia la aplicación | [Archivo de diseño del proyecto](https://www.figma.com/design/kNri7YrOA48AbqzttpgeZw/apex-code?node-id=48-3) |
+| Web Application — segmento conductor | Búsqueda, detalle, reserva, cancelación, notificaciones y perfil | [Archivo de diseño del proyecto](https://www.figma.com/design/kNri7YrOA48AbqzttpgeZw/apex-code?node-id=48-3) |
+| Web Application — segmento administrador | Panel de control, accesos, zonas y espacios, alertas y reportes | [Archivo de diseño del proyecto](https://www.figma.com/design/kNri7YrOA48AbqzttpgeZw/apex-code?node-id=48-3) |
 
-El video de demostración de los prototipos, con la explicación de los principales flujos de interacción de cada producto, se publica en Microsoft Stream y se referencia en el anexo de videos junto con la captura de video correspondiente.
+El archivo de diseño reúne los artefactos de interfaz de la Landing Page y la Web Application. Los enlaces identifican el archivo compartido cuando no se dispone de un punto de inicio independiente del prototipo.
 
 Link del video: [https://lix.li/gflIy](https://lix.li/gflIy)
 
 ![Web Prototyping.PNG](../assets/images/Web%20Prototyping.PNG)
 
+El archivo de Figma enlazado reúne los artefactos de diseño del proyecto. El acceso a un archivo de diseño no acredita por sí mismo la existencia de un enlace independiente a cada recorrido interactivo.
+
 ## 4.6. Domain-Driven Software Architecture
 
-Partiendo del Big Picture EventStorming del Capítulo II, el equipo profundizó el modelado del dominio hasta identificar agregados, comandos, eventos, políticas y modelos de lectura, y a partir de ellos delimitó los bounded contexts de la solución. Sobre esa base se elaboró la representación de la arquitectura de software aplicando el C4 Model. Los diagramas C4 se elaboraron como *diagram-as-code* con Structurizr DSL y se renderizaron con Structurizr, de modo que todos los niveles se generan a partir de un único modelo y se mantienen coherentes entre sí; los diagramas de clases y de base de datos de las secciones 4.7 y 4.8 se elaboraron con Mermaid.
+Partiendo del Big Picture EventStorming del Capítulo II, el equipo profundizó el modelado del dominio hasta identificar agregados, comandos, eventos, políticas y modelos de lectura, y a partir de ellos delimitó los bounded contexts de la solución. El modelo identifica ocho bounded contexts —Identity and Access Management, Profiles and Vehicles, Parking Management, Reservations, Access Control, Monitoring and Alerts, Analytics and Reporting y Notifications— implementados en el RESTful API como un monolito modular organizado en seis módulos físicos: `Iam`, `Profiles`, `ParkingManagement`, `Reservations`, `AccessControl` y `ExtendedFeatures`, este último dedicado a los contextos de soporte y al almacén de sesiones del contexto IAM. Cada bounded context conserva su propio vocabulario, sus tablas de persistencia y sus endpoints REST. Sobre esta base se elaboró la representación de la arquitectura de software aplicando el C4 Model. Los diagramas C4 se elaboraron como *diagram-as-code* con Structurizr DSL y se renderizaron con Structurizr; la fuente unica del modelo reside en `assets/diagrams/workspace.dsl` y de ella se derivan los cinco niveles (contexto, contenedores y los tres diagramas de componentes), de modo que todos se mantienen coherentes entre si. Los diagramas de clases y de base de datos de las secciones 4.7 y 4.8 se elaboraron con Mermaid.
 
 ### 4.6.1. Design-Level EventStorming
 
@@ -635,18 +637,18 @@ A partir de esos tableros se consolidaron los dos flujos de extremo a extremo de
 
 Las políticas identificadas son el elemento que articula la solución y explican por qué la ocupación puede mantenerse en tiempo real sin sensores: cada movimiento de acceso actualiza el estado del espacio y de la zona; toda estancia que supera el tiempo permitido configurado por el administrador genera una alerta de permanencia; y toda ocupación que supera el umbral de la zona genera una alerta de capacidad. A su vez, las alertas y los cambios de estado de la reserva disparan las notificaciones dirigidas al conductor.
 
-El siguiente cuadro resume, para cada bounded context, el agregado principal, los comandos que acepta, los eventos que publica y los modelos de lectura que alimenta.
+El siguiente cuadro resume, para cada bounded context, el módulo físico que lo implementa, el agregado principal (y el secundario cuando aplica), los comandos que acepta, los eventos de dominio que publica y los modelos de lectura que alimenta.
 
-| Bounded context | Agregado principal | Comandos | Eventos de dominio | Modelos de lectura |
-|---|---|---|---|---|
-| Identity and Access Management | UserAccount | Registrar cuenta, Iniciar sesión, Renovar token, Cerrar sesión | Cuenta registrada, Sesión iniciada, Sesión cerrada | Sesión vigente y rol |
-| Profiles and Vehicles | Profile | Actualizar datos personales, Registrar vehículo, Definir vehículo por defecto | Perfil actualizado, Vehículo registrado | Ficha de perfil, Lista de vehículos |
-| Parking Management | ParkingZone | Registrar zona, Registrar espacio, Actualizar tarifa, Cambiar estado del espacio | Zona registrada, Ocupación actualizada, Espacio liberado | Resultados de búsqueda, Mapa de espacios |
-| Reservations | Reservation | Reservar espacio, Confirmar reserva, Cancelar reserva | Espacio reservado, Reserva confirmada, Reserva cancelada, Reserva expirada | Reserva vigente, Historial de reservas |
-| Access Control | ParkingStay | Registrar ingreso, Registrar salida, Reasignar espacio | Vehículo ingresado, Vehículo retirado, Permanencia excedida | Registro de entradas y salidas |
-| Monitoring and Alerts | Alert | Configurar regla, Resolver alerta | Alerta emitida, Alerta resuelta | Alertas activas |
-| Analytics and Reporting | Report | Generar reporte, Exportar reporte | Reporte generado | Panel de control, Resumen por zona |
-| Notifications | Notification | Enviar aviso, Marcar como leído | Aviso enviado, Aviso leído | Bandeja de notificaciones |
+| Bounded context | Módulo físico | Agregado(s) | Comandos | Eventos de dominio | Modelos de lectura |
+|---|---|---|---|---|---|
+| Identity and Access Management | `Iam` + sesiones en `ExtendedFeatures` | `UserAccount` | `SignUpCommand`, `SignInCommand`, `ChangePasswordCommand` | Cuenta registrada, Sesión iniciada, Sesión cerrada | Sesión vigente y rol |
+| Profiles and Vehicles | `Profiles` | `Profile`, `Vehicle` | `CreateProfileCommand`, `UpdateProfileCommand`, `RegisterVehicleCommand`, `UpdateVehicleCommand` | Perfil actualizado, Vehículo registrado, Dueño asignado al vehículo | Ficha de perfil, Lista de vehículos del conductor |
+| Parking Management | `ParkingManagement` | `ParkingFacility`, `ParkingSpot` | `CreateParkingFacilityCommand`, `UpdateParkingFacilityCommand`, `CreateParkingSpotCommand`, `UpdateParkingSpotCommand` | Estacionamiento registrado, Espacio registrado, Estado del espacio cambiado | Resultados de búsqueda de estacionamientos, Mapa de espacios de un estacionamiento |
+| Reservations | `Reservations` | `Reservation` | `CreateReservationCommand`, `CancelReservationCommand`, `ExpireOverdueReservationsCommand` | Reserva confirmada, Reserva cancelada, Reserva expirada, Reserva activada, Reserva completada | Reserva vigente, Historial de reservas |
+| Access Control | `AccessControl` | `AccessMovement`, `ParkingStay` | `RegisterAccessCommand`, `RejectAccessMovementCommand`, `ReassignParkingSpotCommand` | Vehículo ingresado, Vehículo retirado, Movimiento rechazado, Permanencia excedida | Registro de entradas y salidas, Estancias activas |
+| Monitoring and Alerts | `ExtendedFeatures` | `Alert`, `AlertRule` | Configurar regla de alerta, Resolver alerta | Alerta emitida, Alerta resuelta | Alertas activas por estacionamiento |
+| Analytics and Reporting | `ExtendedFeatures` | `Report`, `OccupancyMetric` | Generar reporte | Reporte generado, Métrica registrada | Panel de control, Resumen por estacionamiento |
+| Notifications | `ExtendedFeatures` | `Notification`, `NotificationTemplate` | Enviar aviso, Marcar aviso como leído | Aviso enviado, Aviso leído | Bandeja de notificaciones del destinatario |
 
 **Mapa de bounded contexts.** La agrupación resultante distingue los subdominios core, de soporte y genéricos, y explicita el patrón de relación entre ellos.
 
@@ -654,7 +656,24 @@ El siguiente cuadro resume, para cada bounded context, el agregado principal, lo
 
 **Figura 4.51.** Mapa de bounded contexts y relaciones entre subdominios.
 
-Los subdominios **core** concentran la ventaja competitiva de EasyPark: *Parking Management*, *Reservations* y *Access Control*. Los de **soporte** —*Monitoring and Alerts*, *Analytics and Reporting* y *Notifications*— reaccionan ante los eventos publicados por los anteriores. Los **genéricos** —*Identity and Access Management* y *Profiles and Vehicles*— resuelven necesidades comunes a cualquier plataforma de servicio. Las relaciones siguen tres patrones: proveedor/cliente entre *Parking Management* y *Reservations*, y entre *Reservations* y *Access Control*; publicación de eventos de dominio hacia los contextos de soporte; y modelo conforme en el caso de *Analytics and Reporting*, que consume la información de ocupación y movimientos tal como la publican los contextos core. La gestión de suscripciones y pagos de los planes comerciales, presente en el Landing Page, se reconoce como un subdominio de soporte previsto para una iteración posterior y por ello no forma parte del alcance modelado.
+Los subdominios **core** concentran la ventaja competitiva de EasyPark: *Parking Management*, *Reservations* y *Access Control*. Los de **soporte** —*Monitoring and Alerts*, *Analytics and Reporting* y *Notifications*— se materializan dentro del módulo compartido `ExtendedFeatures` y reaccionan ante los hechos registrados por los contextos core. Los **genéricos** —*Identity and Access Management* y *Profiles and Vehicles*— resuelven necesidades comunes a cualquier plataforma de servicio. Las relaciones entre contextos siguen tres patrones y se materializan mediante *Anti-Corruption Layers* implementadas como facades: proveedor/cliente entre *Parking Management* y *Reservations* a través de `IParkingManagementContextFacade`, y entre *Parking Management* / *Profiles* y *Access Control* a través de las facades homónimas; consumo de los hechos del dominio por los contextos de soporte, que leen el estado compartido de `Reservations`, `AccessControl` y `ParkingManagement`; y modelo conforme en el caso de *Analytics and Reporting*, que consume la información de ocupación y movimientos tal como la registran los contextos core. La gestión de suscripciones y pagos de los planes comerciales, presente en el Landing Page, se reconoce como un subdominio de soporte previsto para una iteración posterior y por ello no forma parte del alcance modelado.
+
+La arquitectura se organiza mediante límites lógicos del modelo de dominio dentro de una API modular, sin asumir que cada Bounded Context sea un microservicio independiente. El modelo C4 distingue contexto, contenedores y componentes ([Brown](https://c4model.com/diagrams)); los límites del dominio se definen por las responsabilidades y el significado de los términos del negocio ([Microsoft](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis)).
+
+| Área funcional | Responsabilidad |
+| --- | --- |
+| Identity & Access Management | Identidad, autenticación y autorización. |
+| Profiles & Vehicles | Información de perfiles y vehículos. |
+| Parking Management | Gestión de instalaciones y espacios. |
+| Reservations | Ciclo de vida de las reservas. |
+| Access Control | Registro de ingresos, salidas y permanencias. |
+| Monitoring & Alerts | Evaluación y gestión de alertas. |
+| Notifications | Comunicación de acontecimientos relevantes al usuario. |
+| Analytics & Reporting | Consulta de métricas y reportes operativos. |
+
+La organización física del backend incluye ExtendedFeatures para funcionalidades de soporte; la agrupación en código no implica que todos los conceptos tengan un modelo de dominio idéntico ni que existan tres servicios desplegados de manera independiente.
+
+La descomposición de seis a ocho contextos refina el alcance del diseño para distinguir responsabilidades de soporte. Esta evolución no implica por sí sola una separación física de aplicaciones o bases de datos.
 
 ### 4.6.2. Software Architecture Context Diagram
 
@@ -680,7 +699,7 @@ La solución se compone de cuatro contenedores:
 |---|---|---|
 | Landing Page | HTML5, CSS3 y JavaScript | Presentar el modelo de negocio a los dos segmentos y derivar a cada uno, mediante sus call-to-action, a la vista correspondiente de la aplicación. |
 | Web Application | Vue 3, PrimeVue, Pinia, Vue Router y vue-i18n | Ofrecer la experiencia de usuario responsiva de los dos segmentos, resolviendo las rutas según el rol autenticado. |
-| RESTful API | ASP.NET Core 8 con C# y Entity Framework Core | Concentrar la lógica de negocio de los ocho bounded contexts y exponerla como servicios REST documentados con OpenAPI y protegidos con JWT. |
+| RESTful API | ASP.NET Core 10 con C# y Entity Framework Core | Concentrar la lógica de negocio de los ocho bounded contexts y exponerla como servicios REST documentados con OpenAPI y protegidos con JWT. |
 | Base de Datos | MySQL 8 | Persistir la información de todos los bounded contexts. |
 
 La comunicación entre la Web Application y el API se realiza mediante JSON sobre HTTPS; el API accede a la base de datos a través de Entity Framework Core con el proveedor MySql.EntityFrameworkCore, y consume los dos servicios externos mediante sus API REST. La separación entre el Landing Page y la Web Application responde a la naturaleza de cada producto: el primero es un sitio estático optimizado para posicionamiento y velocidad de carga, mientras que el segundo requiere estado de sesión y actualización frecuente de datos.
@@ -691,12 +710,23 @@ Las principales decisiones de arquitectura que se reflejan en los diagramas C4, 
 |---|---|---|
 | Separar el Landing Page estático de la Web Application | Sitio estático + *Single-Page Application* | El sitio informativo prioriza SEO y tiempo de carga; la aplicación necesita sesión, enrutamiento por rol y actualización frecuente de datos. |
 | Comunicar los clientes con el backend mediante servicios REST con JSON sobre HTTPS | Cliente-servidor, REST | Contrato uniforme y documentado con OpenAPI, independiente de la tecnología de cada cliente. |
-| Construir el API como un único desplegable dividido en un módulo por bounded context | Monolito modular guiado por DDD | Un equipo de cinco integrantes opera un solo despliegue, sin renunciar a límites de contexto claros que permitan extraer servicios en el futuro. |
+| Construir el API como un único desplegable con un módulo por bounded context core y genérico, y agrupar los tres bounded contexts de soporte en un módulo común | Monolito modular guiado por DDD | Un equipo de cinco integrantes opera un solo despliegue, sin renunciar a límites de contexto claros que permitan extraer servicios en el futuro. |
 | Organizar cada módulo en capas de presentación, aplicación, dominio e infraestructura | Arquitectura en capas (*Layered Architecture*) | Las reglas de negocio residen en el dominio y no dependen de frameworks, base de datos ni proveedores externos. |
 | Acceder a la persistencia y a los servicios externos mediante interfaces declaradas en el dominio | Puertos y adaptadores (repositorios y *gateways*) | Cambiar el proveedor de mapas, de correo o el motor de base de datos no afecta las reglas de negocio. |
 | Propagar los cambios entre contextos mediante eventos de dominio y un motor de políticas en segundo plano | Arquitectura orientada a eventos (en proceso) | Alertas, notificaciones y métricas reaccionan a los movimientos y reservas sin acoplarse a los contextos que los originan. |
 | Autenticar cada solicitud con JWT de corta duración y *refresh tokens* | Autenticación sin estado (*stateless*) | El API no mantiene sesión en memoria, lo que permite escalarlo horizontalmente. |
 | Persistir todos los contextos en una sola base MySQL con tablas propias por contexto | Base de datos compartida con propiedad por contexto | Se conserva la integridad referencial y cada contexto sigue siendo dueño exclusivo de sus tablas. |
+
+**Tecnologías identificadas en la implementación.**
+
+| Componente | Tecnología | Evidencia de código |
+| --- | --- | --- |
+| RESTful API | ASP.NET Core 10 | Configuración documentada del backend |
+| Persistencia | MySQL mediante MySql.EntityFrameworkCore | Configuración documentada del backend |
+| Web Application | Vue 3 | Aplicación web |
+| Mapas | Leaflet y OpenStreetMap | Aplicación web |
+
+Fuentes: [easypark-backend](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/tree/main) y [easypark-webapp](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/tree/main).
 
 ### 4.6.4. Software Architecture Components Diagrams
 
@@ -718,18 +748,20 @@ La aplicación organiza sus componentes en cuatro grupos: el núcleo (App Shell 
 
 **Figura 4.56.** Diagrama de Componentes (C4, nivel 3) — RESTful API.
 
-El API se estructura en cuatro capas. La **capa de presentación** agrupa un controller por bounded context, documentado con OpenAPI cuyo documento se genera con Microsoft.AspNetCore.OpenApi y se explora mediante Scalar. La **capa de aplicación** contiene los servicios que orquestan comandos y consultas, junto con el motor de políticas, implementado como servicio en segundo plano, que evalúa la permanencia excedida y la capacidad crítica descritas en el EventStorming. La **capa de dominio** concentra agregados, entidades, objetos de valor y reglas de negocio, y no depende de ninguna otra capa. La **capa de infraestructura** implementa los repositorios con Entity Framework Core y las pasarelas hacia los servicios externos, de modo que un cambio de proveedor de mapas o de correo no afecte al dominio. El middleware de seguridad autentica y autoriza cada solicitud antes de que llegue a los controllers.
+El API se estructura en cuatro capas que se repiten dentro de cada uno de los seis módulos físicos. La **capa de interfaces** (`Interfaces/REST`) agrupa un controller por recurso del bounded context, acompañado por los *resources* de entrada y salida y los *assemblers* que traducen entre esos recursos y los objetos de dominio; la documentación OpenAPI se genera con Swashbuckle y se explora mediante Scalar. La **capa de aplicación** (`Application/Internal/CommandServices` y `QueryServices`) contiene los servicios que orquestan los comandos y consultas del bounded context y que coordinan las Anti-Corruption Layers con otros contextos. La **capa de dominio** (`Domain/Model` y `Domain/Repositories`) concentra agregados, entidades, objetos de valor, enumeraciones y reglas de invariante, y no depende de ninguna otra capa; las interfaces de repositorio se declaran aquí para que la capa de aplicación trabaje contra abstracciones. La **capa de infraestructura** (`Infrastructure/Persistence/EFC`) implementa esos repositorios con Entity Framework Core sobre MySQL 8. Un middleware de seguridad (`Shared/Infrastructure/Interfaces/ASP/Middleware/ErrorHandlingMiddleware`) autentica y autoriza cada solicitud antes de que llegue a los controllers.
 
 ## 4.7. Software Object-Oriented Design
 
-Esta sección detalla la implementación prevista de los componentes de cada bounded context. El diseño aplica los principios de Domain-Driven Design: cada contexto expone un agregado raíz que protege sus invariantes, los conceptos sin identidad propia se modelan como objetos de valor inmutables (`EmailAddress`, `PlateNumber`, `Money`, `GeoLocation`, `Address`, `DateRange`, `ReservationConfirmation`), y el acceso a la persistencia se declara mediante interfaces de repositorio en el dominio, cuya implementación reside en la capa de infraestructura. Las enumeraciones representan los estados que ya se comunican en la interfaz mediante badges, de modo que el lenguaje del código coincida con el del producto.
+Esta sección detalla la implementación de los componentes de cada bounded context. El diseño aplica los principios de Domain-Driven Design: cada contexto expone uno o dos agregados raíz que protegen sus invariantes; los conceptos sin identidad propia con reglas de validación se modelan como objetos de valor inmutables implementados como `record` de C# (`EmailAddress` en IAM, `PlateNumber` en Profiles and Vehicles); las enumeraciones (`UserRole`, `AccountStatus`, `VehicleType`, `FacilityStatus`, `SpotType`, `SpotStatus`, `ReservationStatus`, `MovementType`, `MovementStatus`, `RegistrationMethod`) representan los estados que se comunican en la interfaz mediante *badges*, de modo que el lenguaje del código coincida con el del producto. El acceso a la persistencia se declara mediante interfaces de repositorio en el dominio (`IUserAccountRepository`, `IProfileRepository`, `IVehicleRepository`, `IParkingFacilityRepository`, `IParkingSpotRepository`, `IReservationRepository`, `IAccessMovementRepository`, `IParkingStayRepository`), cuya implementación reside en la capa de infraestructura con Entity Framework Core.
+
+La lógica de negocio reside dentro de los agregados (`UserAccount`, `Profile`, `Vehicle`, `ParkingFacility`, `ParkingSpot`, `Reservation`, `AccessMovement`, `ParkingStay`) y se orquesta en los *Application Command Services* cuando una operación requiere coordinar varios agregados o Anti-Corruption Layers; por ejemplo, `AccessControlCommandService` combina `IProfilesContextFacade` e `IParkingManagementContextFacade` para validar un ingreso. La propagación entre contextos se resuelve mediante esas mismas Anti-Corruption Layers, descritas en el detalle de cada bounded context.
 
 Los diagramas de clases aplican las siguientes convenciones de idioma y nomenclatura, alineadas con las convenciones oficiales de C# y .NET, lenguaje y plataforma en que se implementa el RESTful API:
 
 - **Idioma.** Todo el contenido de los diagramas (clases, atributos, métodos, parámetros, valores de enumeración y etiquetas de las relaciones) se escribe en inglés; la narrativa del informe se mantiene en español.
-- **Tipos.** Clases, objetos de valor, enumeraciones y servicios en `PascalCase` y en singular (`ParkingZone`, `PlateNumber`). Las interfaces llevan el prefijo `I` (`IVehicleRepository`) y los comandos el sufijo `Command` (`CreateReservationCommand`).
+- **Tipos.** Clases, objetos de valor, enumeraciones y servicios en `PascalCase` y en singular (`ParkingFacility`, `ParkingSpot`, `PlateNumber`, `EmailAddress`). Las interfaces llevan el prefijo `I` (`IVehicleRepository`, `IParkingSpotRepository`) y los comandos el sufijo `Command` (`CreateReservationCommand`).
 - **Miembros.** Atributos y parámetros en `camelCase`, privados (`-`) o protegidos (`#`) para preservar el encapsulamiento; métodos en `PascalCase` con verbo inicial (`RegisterEntry`, `Cancel`). Los valores de las enumeraciones se escriben en `UPPER_SNAKE_CASE`.
-- **Referencias entre agregados.** Un agregado referencia a otro únicamente por su identificador, nombrado `<entidad>Id` (`vehicleId`, `parkingZoneId`, `parkingStayId`); cuando la referencia apunta a una cuenta que cumple un rol, se usa el rol (`driverId`, `operatorId`, `recipientId`). Cada uno de estos atributos corresponde exactamente a una columna `<entidad>_id` del diagrama de base de datos.
+- **Referencias entre agregados.** Un agregado referencia a otro únicamente por su identificador, nombrado `<entidad>Id` (`vehicleId`, `parkingFacilityId`, `parkingSpotId`, `parkingStayId`, `reservationId`, `entryMovementId`, `exitMovementId`); cuando la referencia apunta a una cuenta o a un perfil que cumple un rol, se usa el rol (`driverProfileId`, `operatorProfileId`, `operatorId`, `recipientId`). Cada uno de estos atributos corresponde exactamente a una columna `<entidad>_id` del diagrama de base de datos.
 - **Booleanos y fechas.** Los atributos booleanos inician con `is` (`isDefault`, `isEnabled`) y los instantes terminan en `At` (`createdAt`, `occurredAt`).
 
 ### 4.7.1. Class Diagrams
@@ -738,76 +770,76 @@ Los diagramas de clases aplican las siguientes convenciones de idioma y nomencla
 
 **Figura 4.57.** Diagrama de clases — Identity and Access Management.
 
-`UserAccount` es el agregado raíz y concentra las reglas de autenticación y de cambio de estado de la cuenta. El rol determina la experiencia que resuelve la Web Application, y los `RefreshToken` permiten renovar la sesión sin volver a solicitar credenciales.
+`UserAccount` es el agregado raíz del bounded context de IAM, implementado como clase ordinaria en `Iam/Domain/Model/Aggregates/UserAccount.cs`. Encapsula el email normalizado (como objeto de valor `EmailAddress`), el hash de la contraseña, el rol (`UserRole`: `Driver`, `OperatorAdmin`, `OperatorStaff`), el estado (`AccountStatus`: `Active`, `Inactive`), el instante de creación y la última fecha de inicio de sesión. Las operaciones expuestas son `RegisterSignIn`, `ChangePasswordHash` y `Deactivate`; la política de contraseñas (`EnsurePasswordPolicy`) y la autorización de auto-registro (`CanSelfRegisterAs`, limitada a los roles `Driver` y `OperatorAdmin`) se declaran como métodos estáticos. El rol determina la experiencia que resuelve la Web Application. El almacén de sesiones (`RefreshToken`) se persiste dentro del módulo compartido `ExtendedFeatures` y conserva la relación con `UserAccount` mediante `UserAccountId`, con hashing SHA-256 que impide exponer el token en texto plano.
 
 ![Diagrama de clases del bounded context Profiles and Vehicles](../assets/images/class-02-profiles.png)
 
 **Figura 4.58.** Diagrama de clases — Profiles and Vehicles.
 
-`Profile` es una clase abstracta especializada en `DriverProfile` y `OperatorProfile`. `Vehicle` es el único lugar del modelo donde reside la placa: se identifica por el objeto de valor `PlateNumber`, que normaliza y valida su formato, e `IVehicleRepository` permite localizar un vehículo a partir de ella. Las reservas y el control de accesos no copian la placa, sino que referencian al vehículo por su identificador. Un vehículo puede existir sin propietario (`HasOwner()` devuelve falso) cuando el personal registra en el punto de control una placa que no pertenece a ningún conductor; `AssignOwner` lo vincula al perfil si ese conductor se registra después.
+`Profile` es un agregado raíz concreto implementado como una sola clase (no abstracta): un mismo tipo representa tanto el perfil del conductor como el del operador, y los campos `CompanyName` y `JobTitle` se declaran opcionales para que solo apliquen cuando el perfil pertenece a un operador. Cada perfil referencia a su `UserAccountId` (uno a uno) y expone la operación `UpdateDetails` para los cambios de datos personales e `IsOwnedBy` para la verificación de titularidad. `Vehicle` es el segundo agregado raíz del contexto y el único lugar del modelo donde reside la placa: se identifica por el objeto de valor `PlateNumber`, implementado como `record` de C# que normaliza las placas a los formatos `ABC-123` (automóvil) o `1234-AB` (motocicleta) y valida su patrón mediante expresiones regulares. `IVehicleRepository` permite localizar un vehículo por su placa; las reservas y el control de accesos no copian la placa, sino que referencian al vehículo por su identificador. Un vehículo puede existir sin propietario (`HasOwner` devuelve falso) cuando el personal registra en el punto de control una placa que no pertenece a ningún conductor: `Vehicle.RegisterUnowned` crea el registro infiriendo el tipo (`Car` o `Motorcycle`) a partir del patrón de la placa, y `AssignOwner` lo vincula al perfil si ese conductor se registra después. Las operaciones complementarias `UpdateData`, `MarkAsDefault`, `UnmarkAsDefault` y `ReleaseOwner` completan el ciclo de vida del vehículo.
 
 ![Diagrama de clases del bounded context Parking Management](../assets/images/class-03-parking.png)
 
 **Figura 4.59.** Diagrama de clases — Parking Management.
 
-`ParkingZone` compone sus `ParkingSpace` y es responsable de calcular la ocupación y la disponibilidad, evitando que ese cálculo se disperse por la solución. `ParkingSearchService` resuelve la búsqueda, el filtrado y el ordenamiento de la vista del conductor, y delega el cálculo de distancias en la interfaz `IGeolocationGateway`, implementada por la pasarela del servicio de mapas.
+Parking Management expone dos agregados raíz independientes: `ParkingFacility`, que modela el estacionamiento como establecimiento (nombre, dirección, coordenadas opcionales de latitud y longitud, tarifa por hora, horario de apertura y cierre, y estado operativo `FacilityStatus`: `Active`, `Inactive`, `Maintenance`), y `ParkingSpot`, que modela cada cupo individual (código del espacio, nivel, tipo `SpotType`: `Car`, `Suv`, `Van`, `Motorcycle`, y estado `SpotStatus`: `Available`, `Occupied`, `Reserved`, `OutOfService`). La relación entre ambos es por identificador (`ParkingSpot.FacilityId`) y no por composición dentro de un mismo agregado; la decisión preserva la autonomía de cada espacio frente a cambios concurrentes de reserva y ocupación. `ParkingSpot` protege sus transiciones de estado con los métodos `Reserve`, `Occupy`, `Release`, `MarkOutOfService` y `ReturnToService`, y mantiene un contador `Version` que actúa como *optimistic concurrency token* para impedir que dos solicitudes reserven u ocupen el mismo cupo al mismo tiempo. El cálculo de distancia entre el conductor y un estacionamiento se resuelve directamente en el agregado (`ParkingFacility.DistanceInKilometresTo`) aplicando la fórmula del *haversine* sobre las coordenadas almacenadas; no se requiere un servicio externo de mapas en este Sprint. La búsqueda de estacionamientos (`SearchParkingFacilitiesQuery`) y la selección del primer cupo disponible por tipo (`FindFirstAvailableAsync`) se orquestan en la capa de aplicación, que combina las interfaces de repositorio `IParkingFacilityRepository` e `IParkingSpotRepository`.
 
 ![Diagrama de clases del bounded context Reservations](../assets/images/class-04-reservations.png)
 
 **Figura 4.60.** Diagrama de clases — Reservations.
 
-`Reservation` controla su ciclo de vida completo (PENDING, CONFIRMED, ACTIVE, COMPLETED, CANCELLED y EXPIRED) y concentra la regla de cancelación: una reserva solo es cancelable mientras no haya iniciado. La reserva referencia al conductor que la realiza, al vehículo —y a través de él, a la placa— y al espacio asignado; la zona se obtiene a partir del espacio. `AvailabilityValidationService` verifica la disponibilidad contra *Parking Management* mediante una interfaz, con lo que el contexto no depende de la implementación del otro. `ReservationConfirmation` es un objeto de valor que se genera a partir del código de la reserva y produce el código QR que se presenta en el punto de control.
+`Reservation` es el agregado raíz único del contexto y controla el ciclo de vida completo de la reserva mediante los estados `ReservationStatus`: `Pending`, `Confirmed`, `Active`, `Completed`, `Cancelled` y `Expired`. Los métodos `Activate`, `Complete`, `Cancel` y `Expire` aplican las reglas de transición válida; la regla de cancelación admite únicamente los estados `Pending` y `Confirmed` (una reserva que ya se convirtió en estancia no puede cancelarse). La reserva referencia al conductor (`DriverProfileId`), al vehículo (`VehicleId`), al estacionamiento (`ParkingFacilityId`) y al espacio asignado (`ParkingSpotId`); conservar el `ParkingFacilityId` además del `ParkingSpotId` permite filtrar y agrupar reservas por estacionamiento sin recorrer la tabla de espacios. El código de la reserva (`Code`) es una cadena legible generada por la clase estática `ReservationCode` con el patrón `EP-XXXXXXXX` a partir de un alfabeto sin caracteres ambiguos; este código es el que el conductor presenta en el punto de control y a partir del cual se produce el código QR en el frontend. Las invariantes de duración (`MinDurationMinutes = 15`, `MaxDurationMinutes = 1440`) y el cálculo del monto estimado (`CalculateAmount`) se declaran como constantes y métodos estáticos del propio agregado. La validación de disponibilidad del cupo se resuelve en la capa de aplicación mediante `IParkingManagementContextFacade`, que expone `FetchSpotAsync`, `FindAvailableSpotAsync` y `ReserveSpotAsync`: así el contexto de Reservas no depende de la implementación interna de Parking Management.
 
 ![Diagrama de clases del bounded context Access Control](../assets/images/class-05-access.png)
 
 **Figura 4.61.** Diagrama de clases — Access Control.
 
-`AccessMovement` registra cada intento de ingreso o salida en el punto de control —incluidos los rechazados— con la zona, el vehículo, el operador que lo registró y el método empleado. `ParkingStay` representa la permanencia de un vehículo y se compone del movimiento de ingreso y, al cerrarse, del de salida; a partir de ambos calcula su duración y determina si excedió el tiempo permitido de la zona, condición que origina la alerta correspondiente. `AccessValidationService` recibe la placa leída, la resuelve a un vehículo mediante `IVehicleGateway` y devuelve un `ValidationResult` que explica el motivo del rechazo cuando la placa no pertenece a ningún conductor o no existe reserva vigente.
+Access Control expone dos agregados raíz. `AccessMovement` registra cada intento de ingreso o salida en el punto de control (campos `ParkingFacilityId`, `VehicleId`, `PlateNumber` como instantánea de la placa leída, `OperatorId` del usuario que lo registró, `MovementType`: `Entry` o `Exit`, `RegistrationMethod`: `QrCode`, `Manual` o `IotSensor`, `Status`: `InProgress`, `Completed`, `UnderReview` o `Rejected`, `OccurredAt` y `Note`). Los movimientos se crean mediante los métodos de fábrica `AccessMovement.Completed`, `AccessMovement.Rejected` y `AccessMovement.UnderReview`, lo que preserva la integridad del estado desde su origen. Las razones de rechazo se estandarizan en la clase estática `AccessRejectionReasons` (`vehicle-under-review`, `vehicle-already-inside`, `no-active-reservation`, `no-availability`, `no-active-stay`) para que la Web Application pueda internacionalizarlas. `ParkingStay` representa la permanencia de un vehículo en un espacio y se compone del movimiento de ingreso (`EntryMovementId`) y, al cerrarse, del de salida (`ExitMovementId`): el método `Close` recibe el movimiento de salida, el instante de cierre y la tarifa vigente, y persiste el monto cobrado (`ChargedAmount`) calculado por `CalculateCharge` sobre los minutos efectivos de permanencia. El método `ReassignSpot` permite al operador trasladar una estancia abierta a otro espacio en caso de contingencia. La validación de la placa leída —resolución de vehículo, verificación de reserva vigente y de estancia en curso— se orquesta en el servicio de aplicación `AccessControlCommandService`, que combina las facades `IProfilesContextFacade` (resolución de placa a vehículo mediante `FetchOrRegisterVehicleByPlateAsync`, que registra una placa desconocida como `Vehicle` sin propietario) y `IParkingManagementContextFacade` (verificación del estacionamiento y del espacio). Las reglas de "permanencia excedida" y "capacidad crítica" se evalúan sobre las tablas `parking_stays` y `occupancy_metrics` y disparan la creación de las `Alert` correspondientes.
 
 ![Diagrama de clases del bounded context Monitoring and Alerts](../assets/images/class-06-monitoring.png)
 
 **Figura 4.62.** Diagrama de clases — Monitoring and Alerts.
 
-`Alert` mantiene su estado y registra qué operador la resolvió y en qué momento, dato que alimenta el indicador de tiempo promedio de resolución. Cada alerta conserva la zona a la que pertenece y, según su tipo, la estancia o el movimiento que la originó; su título no se almacena, porque se deriva del tipo de alerta en el idioma del usuario. `AlertRule` permite que cada administrador configure el umbral de capacidad de sus zonas sin modificar el código.
+El bounded context de Monitoring and Alerts se materializa dentro del módulo compartido `ExtendedFeatures`. `Alert` conserva, por cada alerta emitida, su `ParkingFacilityId`, el tipo de alerta (`AlertType` como código de contrato), la severidad (`Severity`, `HIGH` por defecto), el estado (`Status`, `ACTIVE` por defecto), un valor de contexto opcional (`ContextValue`, por ejemplo los minutos de exceso de una permanencia o el porcentaje de ocupación que disparó la alerta de capacidad), las referencias nulables a la estancia o al movimiento que la originaron (`ParkingStayId`, `AccessMovementId`), el instante de creación y, al cerrarse, el instante de resolución (`ResolvedAt`), el operador que la resolvió (`ResolvedBy`) y la nota asociada. El título legible se deriva del `AlertType` en el idioma del usuario desde la Web Application, de modo que una misma alerta se lea correctamente en castellano e inglés. `AlertRule` permite que cada administrador configure el umbral (`Threshold`) y la severidad por tipo de alerta y por estacionamiento, y habilitarla o deshabilitarla (`Enabled`) sin modificar el código. La orquestación de la detección y resolución reside en los servicios de aplicación del módulo `ExtendedFeatures`, protegida por la clase `ExtendedAccess`, que asegura que un operador solo lea y modifique alertas de los estacionamientos que administra.
 
 ![Diagrama de clases del bounded context Analytics and Reporting](../assets/images/class-07-analytics.png)
 
 **Figura 4.63.** Diagrama de clases — Analytics and Reporting.
 
-`Report` agrega las `OccupancyMetric` de la zona y del período solicitados, calcula a partir de ellas la recaudación total y la ocupación promedio, y expone las operaciones de exportación. `DashboardSnapshot` es el modelo de lectura que alimenta el panel de control en tiempo real.
+El bounded context de Analytics and Reporting se materializa también dentro de `ExtendedFeatures`. `OccupancyMetric` registra una muestra puntual de ocupación por estacionamiento y por instante (`MeasuredAt`, UTC) con el conteo de cupos totales, ocupados, reservados y fuera de servicio, el porcentaje y la tasa de ocupación, las entradas y salidas acumuladas del período, la permanencia promedio en minutos y el ingreso con su divisa (`Revenue`, `Currency`, `PEN` por defecto); constituye el modelo de lectura que alimenta el panel de control del administrador. `Report` guarda, por cada reporte generado, el `ReportType` (`OCCUPANCY` por defecto), el `OperatorId` solicitante, la ventana temporal (`PeriodStart` a `PeriodEnd`, con tope de 366 días que impone la validación estática `ExtendedRules.ValidPeriod`), el total de movimientos, el total de estancias completadas y la recaudación. La agregación y el cálculo residen en los servicios de aplicación del módulo `ExtendedFeatures`, que atienden las consultas del panel de control y las solicitudes de generación de reportes bajo demanda.
 
 ![Diagrama de clases del bounded context Notifications](../assets/images/class-08-notifications.png)
 
 **Figura 4.64.** Diagrama de clases — Notifications.
 
-`Notification` registra el canal, el estado, el momento de lectura y el hecho que la originó —una reserva, una estancia o una alerta—. `NotificationTemplate` define el contenido según el tipo de evento y la configuración regional, lo que permite entregar los avisos en en_US o es_419 sin duplicar la lógica de envío; el tipo de cada notificación se obtiene de su plantilla.
+Notifications completa el trío de contextos de soporte dentro de `ExtendedFeatures`. `Notification` registra, por cada aviso emitido al conductor o al administrador, el destinatario (`RecipientId`), la plantilla utilizada (`NotificationTemplateId`), el canal (`Channel`, `IN_APP` por defecto), el estado (`Status`, `SENT` por defecto), el instante de creación, el de envío (`SentAt`) y, cuando corresponde, el instante en que el usuario la marcó como leída (`ReadAt`). El hecho que originó la notificación se referencia mediante las columnas nulables `ReservationId`, `ParkingStayId` o `AlertId`, de modo que un mismo registro pueda derivar de distintos contextos core sin perder trazabilidad. El contenido efectivo (`Title`, `Message`) se almacena en el propio registro para preservar el texto tal como se entregó, aun cuando la plantilla cambie después. `NotificationTemplate` define el `TitleTemplate` y el `BodyTemplate` por tipo de evento (`Type`) y configuración regional (`Locale`, `es` por defecto), lo que permite entregar los avisos en `en_US` o `es_419` sin duplicar la lógica de envío; el tipo semántico de cada notificación se deriva, por tanto, del tipo de su plantilla. La unicidad del par (`Type`, `Locale`) garantiza una sola plantilla por combinación de evento e idioma.
 
 ## 4.8. Database Design
 
-La persistencia se resuelve sobre MySQL 8 mediante Entity Framework Core. El diseño mantiene la separación por bounded context: cada contexto es dueño de sus tablas y las referencias hacia otros contextos se establecen mediante llaves foráneas sobre el identificador, sin duplicar sus datos. El modelo consta de dieciocho tablas.
+La persistencia se resuelve sobre MySQL 8 mediante Entity Framework Core. El diseño mantiene la separación por bounded context: cada contexto es dueño de sus tablas y las referencias hacia otros contextos se establecen mediante llaves foráneas sobre el identificador, sin duplicar sus datos. El modelo consta de quince tablas, desplegadas por dos migraciones de Entity Framework Core: `20261025150000_InitialCreate` crea las ocho tablas de IAM, Profiles and Vehicles, Parking Management, Reservations y Access Control, y `20261102000000_ExtendedFeatures` agrega las siete tablas de Monitoring and Alerts, Analytics and Reporting, Notifications y el almacén de sesiones de IAM.
 
 **Convenciones de nomenclatura.** El diseño de la base de datos aplica las siguientes convenciones:
 
-- **Idioma y formato.** Tablas y columnas en inglés y en `snake_case`. Cada tabla lleva el nombre en plural de la clase que persiste (`UserAccount` → `user_accounts`, `ParkingStay` → `parking_stays`) y cada columna corresponde al atributo homónimo de la clase (`plateNumber` → `plate_number`), con dos reglas de correspondencia: el atributo `type` de una clase se almacena como `<concepto>_type` (`Vehicle.type` → `vehicle_type`), para que el nombre no sea ambiguo en consultas que combinan tablas, y los objetos de valor se descomponen en columnas (`Address` → `street`, `district`, `city`; `Money` → monto y `currency`; `DateRange` → `period_start`, `period_end`).
-- **Llaves primarias.** Columna `id` de tipo `char36`. Las tablas de asociación (`favorite_zones` y `zone_features`) usan una llave primaria compuesta por las columnas que relacionan, lo que impide registrar dos veces el mismo par.
-- **Llaves foráneas.** Toda llave foránea termina en `_id` y se nombra con la entidad referenciada en singular (`vehicle_id`, `parking_zone_id`, `notification_template_id`). Cuando apunta a `user_accounts`, o cuando una tabla referencia dos veces a la misma, se nombra con el rol que cumple la fila referenciada (`driver_id`, `operator_id`, `recipient_id`, `entry_movement_id`, `exit_movement_id`).
-- **Tipos de dato.** Instantes en `datetime(6)` almacenados en UTC y sufijo `_at` (`created_at`, `occurred_at`); fechas sin hora en `date` (`period_start`); booleanos con prefijo `is_` (`is_default`, `is_revoked`); montos en `decimal` acompañados de la columna `currency`.
-- **Estados y clasificaciones.** Los estados se almacenan en una columna `status` y las clasificaciones en `<concepto>_type`, como cadenas controladas que replican las enumeraciones del dominio.
+- **Idioma y formato.** Tablas y columnas en inglés y en `snake_case`. Cada tabla lleva el nombre en plural de la clase que persiste (`UserAccount` → `user_accounts`, `ParkingStay` → `parking_stays`) y cada columna corresponde al atributo homónimo de la clase (`plateNumber` → `plate_number`), con dos reglas de correspondencia: el atributo `type` de una clase se almacena como `<concepto>_type` (`Vehicle.type` → `vehicle_type`, `Alert.type` → `alert_type`) para que el nombre no sea ambiguo en consultas que combinan tablas, y la ventana temporal de un reporte se descompone en `period_start` y `period_end`.
+- **Llaves primarias.** Columna `id` de tipo `int` autoincremental en todas las tablas; este tipo coincide con el contrato de identificadores enteros que consume la Web Application.
+- **Llaves foráneas.** Toda llave foránea termina en `_id` y se nombra con la entidad referenciada en singular (`vehicle_id`, `parking_facility_id`, `notification_template_id`). Cuando apunta a `user_accounts`, o cuando una tabla referencia dos veces a la misma, se nombra con el rol que cumple la fila referenciada (`operator_id`, `recipient_id`, `resolved_by`, `entry_movement_id`, `exit_movement_id`). Las referencias a `profiles` conservan el rol en el nombre (`driver_profile_id`, `operator_profile_id`).
+- **Tipos de dato.** Instantes en `datetime(6)` almacenados en UTC y sufijo `_at` (`created_at`, `occurred_at`, `resolved_at`); booleanos con prefijo `is_` (`is_default`) o como `tinyint(1)` para banderas semánticas (`enabled`); montos en `decimal(10,2)` o `decimal(12,2)` acompañados de la columna `currency`.
+- **Estados y clasificaciones.** Los estados se almacenan en una columna `status` y las clasificaciones en `<concepto>_type`, como cadenas controladas que replican las enumeraciones del dominio (`AVAILABLE`, `CONFIRMED`, `OPERATOR_ADMIN`, `HIGH`, `IN_APP`, entre otras).
 - **Obligatoriedad.** Las columnas opcionales se señalan como *nullable* en los diagramas; las demás son obligatorias.
 
-Se definen índices sobre las columnas de búsqueda frecuente (`vehicles.plate_number`, `parking_zones.district`, las columnas `parking_zone_id`, `access_movements.occurred_at` y las columnas `status`) y restricciones de unicidad sobre `user_accounts.email`, `vehicles.plate_number`, `reservations.code`, el par (`parking_zone_id`, `code`) en `parking_spaces`, el par (`parking_zone_id`, `alert_type`) en `alert_rules`, el par (`parking_zone_id`, `measured_at`) en `occupancy_metrics` y el par (`notification_type`, `locale`) en `notification_templates`.
+Se definen índices sobre las columnas de búsqueda frecuente y restricciones de unicidad sobre `user_accounts.email`, `vehicles.plate_number`, `reservations.code`, `refresh_tokens.token_hash`, el par (`facility_id`, `code`) en `parking_spots`, el par (`parking_facility_id`, `alert_type`) en `alert_rules`, el par (`parking_facility_id`, `measured_at`) en `occupancy_metrics` y el par (`type`, `locale`) en `notification_templates`. Los índices compuestos de consulta se definen sobre `reservations(vehicle_id, status)`, `reservations(parking_spot_id, status)`, `reservations(parking_facility_id, start_at)`, `access_movements(parking_facility_id, occurred_at)`, `parking_stays(vehicle_id, exit_movement_id)` y `notifications(recipient_id, created_at)`; y los índices únicos sobre `parking_stays(entry_movement_id)` y `parking_stays(exit_movement_id)` aseguran que un mismo movimiento no abra ni cierre dos estancias.
 
-**La placa como dato central.** La placa es el dato con el que el personal identifica un vehículo en el punto de control, valida una reserva y consulta un vehículo estacionado. Por eso se almacena una sola vez, en `vehicles.plate_number`, con restricción de unicidad e índice, y todas las tablas que necesitan saber qué vehículo intervino —`reservations` y `access_movements`— lo referencian mediante `vehicle_id`. Si en el punto de control se lee una placa que no pertenece a ningún conductor, el vehículo se incorpora sin propietario (`profile_id` nulo), el movimiento queda registrado con su referencia y se emite la alerta de placa no reconocida. De este modo, la consulta por placa se resuelve con una sola búsqueda indexada y no existen copias de la placa que puedan quedar desactualizadas.
+**La placa como dato central.** La placa es el dato con el que el personal identifica un vehículo en el punto de control, valida una reserva y consulta un vehículo estacionado. Por eso se almacena una sola vez, en `vehicles.plate_number`, con restricción de unicidad e índice, y las tablas que necesitan saber qué vehículo intervino —`reservations`, `access_movements` y `parking_stays`— lo referencian mediante `vehicle_id`. Si en el punto de control se lee una placa que no pertenece a ningún conductor, el vehículo se incorpora sin propietario (`profile_id` nulo), el movimiento queda registrado con su referencia y se emite la alerta correspondiente. Adicionalmente, `access_movements.plate_number` conserva la cadena leída en el acceso como instantánea histórica de la lectura, de modo que una modificación posterior de `vehicles.plate_number` no altere el registro de auditoría del movimiento.
 
 **Normalización.** El modelo se normalizó hasta la tercera forma normal (3FN). El siguiente cuadro resume el criterio de cada forma normal y las decisiones del modelo en que se refleja:
 
 | Forma normal | Criterio | Aplicación en el modelo |
 |---|---|---|
-| 1FN | Cada columna almacena un único valor atómico; no existen listas, valores compuestos ni grupos repetidos. | La dirección de la zona se descompone en `street`, `district` y `city`, y su ubicación en `latitude` y `longitude`. Las características de una zona se registran una por fila en `zone_features`, en lugar de una lista dentro de `parking_zones`. El contenido del código QR no se almacena como texto compuesto: se genera a partir de `reservations.code`. |
-| 2FN | En las tablas con llave compuesta, cada atributo depende de la llave completa. | `favorite_zones.created_at` depende del par conductor–zona y no de uno solo de sus componentes; `zone_features` no tiene atributos fuera de su llave. Las demás tablas tienen llave primaria simple. |
-| 3FN | Ningún atributo no clave depende de otro atributo no clave. | La placa reside solo en `vehicles`. La zona de una reserva o de una estancia se obtiene del espacio asignado. El vehículo de una estancia se obtiene de su movimiento de ingreso, y sus horas de ingreso y salida, de los movimientos que la componen. El rol de una persona se toma de `user_accounts.role`, sin repetirlo en `profiles`. El tipo de una notificación se obtiene de su plantilla y el título de una alerta, de su tipo. Los totales de un reporte se calculan a partir de `occupancy_metrics` y no se almacenan. |
+| 1FN | Cada columna almacena un único valor atómico; no existen listas, valores compuestos ni grupos repetidos. | La ubicación del estacionamiento se descompone en `latitude` y `longitude`; su horario en `open_time` y `close_time`. El contenido del código QR no se almacena como texto compuesto: se genera a partir de `reservations.code`. |
+| 2FN | En las tablas con llave compuesta, cada atributo depende de la llave completa. | Todas las tablas del esquema usan llave primaria simple (`id` autoincremental); la restricción se aplica trivialmente. |
+| 3FN | Ningún atributo no clave depende de otro atributo no clave. | La placa reside solo en `vehicles` (el movimiento conserva una instantánea de la lectura). El estacionamiento de una reserva o de una estancia coincide con el del espacio asignado, pero se materializa como columna propia para evitar recorrer `parking_spots` en consultas de lectura frecuente. El vehículo de una estancia se obtiene del movimiento de ingreso. El rol de una persona se toma de `user_accounts.role`, sin repetirlo en `profiles`. El tipo de una notificación se obtiene de su plantilla y el título de una alerta, de su `alert_type`. Los totales de un reporte se calculan a partir de `occupancy_metrics` y no se almacenan como copia agregada. |
 
-Algunos valores se conservan deliberadamente como dato histórico y no como copia: `reservations.estimated_amount` y `parking_stays.charged_amount` registran el monto vigente al momento de la operación, que no debe variar si la tarifa de la zona cambia después, y `notifications.title` y `notifications.message` guardan el texto efectivamente entregado. Del mismo modo, `occupancy_metrics` es un modelo de lectura que consolida por zona y por hora los movimientos registrados, para que los reportes no recorran el historial completo; se recalcula a partir de `access_movements` y `parking_stays`. La única excepción deliberada a la 3FN es `alerts.parking_zone_id`, que se conserva aun cuando la alerta provenga de una estancia o de un movimiento, porque la zona es el criterio con el que se asignan y filtran las alertas activas y es el único dato de origen de las alertas de capacidad.
+Algunos valores se conservan deliberadamente como dato histórico y no como copia: `reservations.estimated_amount` y `parking_stays.charged_amount` registran el monto vigente al momento de la operación, que no debe variar si la tarifa del estacionamiento cambia después, y `notifications.title` y `notifications.message` guardan el texto efectivamente entregado aun cuando la plantilla se modifique. `occupancy_metrics` es un modelo de lectura que consolida por estacionamiento y por instante los movimientos y estancias registrados, para que los reportes no recorran el historial completo; se recalcula a partir de `access_movements` y `parking_stays`. Las excepciones deliberadas a la 3FN son `reservations.parking_facility_id` y `parking_stays.parking_facility_id`, que se conservan junto con el espacio asignado para resolver con una sola búsqueda indexada las consultas por estacionamiento del panel del administrador, y `alerts.parking_facility_id`, que se mantiene aun cuando la alerta provenga de una estancia o de un movimiento, porque el estacionamiento es el criterio con el que se asignan y filtran las alertas activas.
 
 ### 4.8.1. Database Diagrams
 
@@ -815,91 +847,97 @@ Algunos valores se conservan deliberadamente como dato histórico y no como copi
 
 **Figura 4.65.** Diagrama de base de datos — Identity and Access Management.
 
-`user_accounts` concentra las credenciales, el rol y el estado de cada cuenta; `refresh_tokens` registra los tokens de renovación emitidos, de modo que cerrar sesión o suspender una cuenta permita revocarlos.
+`user_accounts` concentra las credenciales, el rol y el estado de cada cuenta, y conserva en `last_login_at` el último inicio de sesión exitoso. `refresh_tokens` registra los tokens de renovación emitidos como hash SHA-256 (`token_hash`, único) con su fecha de expiración y, cuando aplica, su `revoked_at`, de modo que cerrar sesión o suspender una cuenta permita invalidarlos sin exponer el valor original. La eliminación de una cuenta propaga en cascada la de sus `refresh_tokens`.
 
 ![Diagrama de base de datos del bounded context Profiles and Vehicles](../assets/images/er-02-profiles.png)
 
 **Figura 4.66.** Diagrama de base de datos — Profiles and Vehicles.
 
-`profiles` guarda los datos comunes a todas las personas usuarias y `operator_profiles`, solo los que corresponden al personal del estacionamiento (empresa y cargo), de modo que ningún perfil de conductor tenga columnas que no le aplican. `vehicles` es el registro único de placas descrito anteriormente, y `favorite_zones` resuelve la relación de muchos a muchos entre conductores y zonas.
+`profiles` guarda los datos comunes a todas las personas usuarias (nombre, apellido, teléfono y foto opcional) junto con `company_name` y `job_title` como columnas opcionales que solo aplican al personal del estacionamiento, de modo que el perfil del conductor no arrastre campos vacíos ni requiera una tabla separada. La relación con `user_accounts` es uno a uno (`user_account_id` es único). `vehicles` es el registro único de placas descrito anteriormente: `plate_number` es único e indexado, y `profile_id` es nulable para habilitar el registro de vehículos leídos en el punto de control que todavía no tienen conductor asociado.
 
 ![Diagrama de base de datos del bounded context Parking Management](../assets/images/er-03-parking.png)
 
 **Figura 4.67.** Diagrama de base de datos — Parking Management.
 
-`parking_zones` almacena la dirección descompuesta y las coordenadas necesarias para el cálculo de distancia, junto con la tarifa y el tiempo de permanencia permitido que utiliza el motor de alertas. `parking_spaces` conserva el estado que se refleja en el mapa de espacios y la categoría de usuario a la que se destina cada espacio, y `zone_features` registra una característica de la zona por fila.
+`parking_facilities` almacena la dirección en una columna (`address`) y las coordenadas opcionales (`latitude`, `longitude`) necesarias para el cálculo de distancia, junto con la tarifa por hora (`hourly_rate`), el horario de apertura y cierre, y el `status` operativo del estacionamiento. `operator_profile_id` identifica al administrador propietario. `parking_spots` conserva el estado reflejado en el mapa de espacios y el tipo de vehículo al que se destina cada cupo (`spot_type`), con una columna `version` que actúa como *optimistic concurrency token* para impedir que dos solicitudes reserven u ocupen el mismo cupo al mismo tiempo. El par (`facility_id`, `code`) garantiza que el código del espacio sea único dentro de cada estacionamiento.
 
 ![Diagrama de base de datos del bounded context Reservations](../assets/images/er-04-reservations.png)
 
 **Figura 4.68.** Diagrama de base de datos — Reservations.
 
-`reservations` vincula a la persona que reserva (`driver_id`), el vehículo para el que se reserva (`vehicle_id`) y el espacio asignado (`parking_space_id`). El conductor se registra además del vehículo porque la propiedad de un vehículo puede cambiar con el tiempo, mientras que la autoría de una reserva pasada no. La confirmación no requiere una tabla propia: se registra en `confirmed_at` y su código QR se genera a partir de `code`.
+`reservations` vincula al conductor que reserva (`driver_profile_id`), el vehículo (`vehicle_id`), el estacionamiento (`parking_facility_id`) y el espacio asignado (`parking_spot_id`). El conductor se referencia a través de su `Profile` porque la propiedad de un vehículo puede cambiar con el tiempo, mientras que la autoría de una reserva pasada no. `code` es una cadena única legible (`EP-XXXXXXXX`) a partir de la cual el frontend produce el código QR que el conductor presenta en el punto de control; no se requiere una tabla adicional para la confirmación, porque la reserva se crea directamente en estado `CONFIRMED` y los estados posteriores (`ACTIVE`, `COMPLETED`, `CANCELLED`, `EXPIRED`) se registran en `status`.
 
 ![Diagrama de base de datos del bounded context Access Control](../assets/images/er-05-access.png)
 
 **Figura 4.69.** Diagrama de base de datos — Access Control.
 
-`access_movements` registra cada lectura en el punto de control, aceptada o rechazada, con la zona, el vehículo, el operador y el método empleado; `operator_id` queda vacío cuando el movimiento lo registra un sensor IoT. `parking_stays` representa la permanencia y referencia su movimiento de ingreso y, al cerrarse, el de salida, de modo que la duración se obtiene de ambos sin duplicar las horas. La reserva que respalda la estancia es opcional, porque el personal puede aprobar un ingreso que quedó en revisión, y el espacio se actualiza cuando el administrador reasigna el vehículo.
+`access_movements` registra cada lectura en el punto de control, aceptada o rechazada, con el estacionamiento, el vehículo, el `operator_id` (`user_accounts`) y el `registration_method` empleado (`QR_CODE`, `MANUAL`, `IOT_SENSOR`); la columna `plate_number` conserva la cadena exacta leída como instantánea histórica de la lectura, incluso si la placa del vehículo se modifica después. `parking_stays` representa la permanencia en un espacio y referencia su movimiento de ingreso (`entry_movement_id`, único) y, al cerrarse, el de salida (`exit_movement_id`, único y nulable), de modo que la duración se obtiene de ambos sin duplicar los instantes. La reserva que respalda la estancia es opcional, porque el personal puede aprobar un ingreso que quedó en revisión, y el espacio asignado (`parking_spot_id`) se actualiza cuando el administrador reasigna el vehículo mediante `ReassignSpot`.
 
 ![Diagrama de base de datos del bounded context Monitoring and Alerts](../assets/images/er-06-monitoring.png)
 
 **Figura 4.70.** Diagrama de base de datos — Monitoring and Alerts.
 
-`alerts` referencia la zona y, según su tipo, la estancia excedida o el movimiento rechazado que la originó; `operator_id` registra quién la resolvió. `alert_rules` guarda un umbral por zona y por tipo de alerta.
+`alerts` referencia el estacionamiento donde se emitió y, según su `alert_type`, la estancia excedida (`parking_stay_id`) o el movimiento rechazado (`access_movement_id`) que la originó; el operador que la cierra queda registrado en `resolved_by` junto con `resolved_at` y la `note` opcional. `context_value` captura información numérica del evento (minutos de exceso, porcentaje de ocupación). `alert_rules` guarda el umbral (`threshold`) y la severidad (`severity`) por estacionamiento y por tipo de alerta, con una bandera `enabled` que permite habilitarlos o deshabilitarlos sin modificar código; el par (`parking_facility_id`, `alert_type`) es único.
 
 ![Diagrama de base de datos del bounded context Analytics and Reporting](../assets/images/er-07-analytics.png)
 
 **Figura 4.71.** Diagrama de base de datos — Analytics and Reporting.
 
-`reports` registra los parámetros de cada reporte generado: operador, zona, tipo y período. Sus totales se calculan sobre `occupancy_metrics`, que almacena las mediciones consolidadas por zona y por hora, lo que evita recalcular los reportes sobre el historial completo de movimientos cada vez que se consulta un período.
+`reports` registra los parámetros y resultados de cada reporte generado: estacionamiento, operador solicitante, `report_type`, ventana temporal (`period_start`, `period_end`), `total_movements`, `completed_stays` y `revenue`. Sus totales se calculan sobre `occupancy_metrics`, que almacena las mediciones consolidadas por estacionamiento y por instante (`measured_at`) con los conteos de cupos totales, ocupados, reservados y fuera de servicio, el porcentaje y la tasa de ocupación, las entradas y salidas acumuladas, la permanencia promedio y el ingreso con su divisa. Este modelo de lectura evita recalcular los reportes sobre el historial completo de movimientos cada vez que se consulta un período.
 
 ![Diagrama de base de datos del bounded context Notifications](../assets/images/er-08-notifications.png)
 
 **Figura 4.72.** Diagrama de base de datos — Notifications.
 
-`notifications` referencia la plantilla con la que se generó y, mediante llaves foráneas opcionales, el hecho que la originó: una reserva, una estancia o una alerta. Al ser referencias explícitas, la base de datos garantiza que el hecho referenciado exista.
+`notifications` referencia al destinatario en `user_accounts` (`recipient_id`) y la plantilla con la que se generó (`notification_template_id`); mediante llaves foráneas opcionales (`reservation_id`, `parking_stay_id`, `alert_id`) conserva el hecho que la originó, de modo que un mismo registro pueda derivar de distintos contextos core sin perder trazabilidad. El contenido efectivo (`title`, `message`) se almacena en el propio registro para preservar el texto tal como se entregó aun cuando la plantilla cambie después. `notification_templates` define el `title_template` y el `body_template` por tipo de evento (`type`) y configuración regional (`locale`); la unicidad del par (`type`, `locale`) garantiza una sola plantilla por combinación de evento e idioma y permite entregar avisos en `en_US` o `es_419` sin duplicar la lógica de envío.
 
-Finalmente, el siguiente diagrama integra las dieciocho tablas de la solución y evidencia las relaciones entre los bounded contexts.
+Finalmente, el siguiente diagrama integra las quince tablas de la solución y evidencia las relaciones entre los bounded contexts.
 
 ![Diagrama de base de datos integrado](../assets/images/er-09-global.png)
 
 **Figura 4.73.** Diagrama de base de datos integrado de EasyPark.
 
-### 4.8.2. Esquema implementado en el Sprint 3
-
-Los diagramas anteriores representan el diseño objetivo de los ocho bounded contexts. En el Sprint 3 la migracion `20261025150000_InitialCreate` definio ocho tablas de IAM, Profiles and Vehicles, Parking Management, Reservations y Access Control. La migracion `20261102000000_ExtendedFeatures` agrego siete tablas (`alert_rules`, `alerts`, `notification_templates`, `notifications`, `occupancy_metrics`, `reports` y `refresh_tokens`), para un total de **quince tablas** definidas por el codigo fuente. Para mantener el contrato que ya utilizaba la Web Application del Sprint 2, el esquema implementado difiere del diseño en los siguientes puntos:
-
-| Aspecto | Diseño (4.8 y 4.8.1) | Implementado en el Sprint 3 | Motivo |
-| :--- | :--- | :--- | :--- |
-| Llave primaria | `id` `char(36)` | `id` `int` autoincremental | Decisión del Sprint 3 y contrato de la Web Application, que usa IDs enteros |
-| Sede | `parking_zones` | `parking_facilities` (`name`, `address`, `latitude`, `longitude`, `hourly_rate`, `open_time`, `close_time`, `status`) | Recurso REST `/parking-facilities` de la Web Application; la dirección se guarda en una sola columna |
-| Espacio | `parking_spaces` (`parking_zone_id`) | `parking_spots` (`facility_id`, `code`, `level`, `spot_type`, `status`, `version`) | Recurso REST `/parking-spots`; `version` es el control de concurrencia que evita reservar dos veces el mismo espacio |
-| Perfil de operador | `operator_profiles` separado | `company_name` y `job_title` opcionales en `profiles` | Contrato de perfil único de la Web Application |
-| Conductor de la reserva | `driver_id` → `user_accounts` | `driver_profile_id` → `profiles` | Campo `driverProfileId` del contrato |
-| Reserva | `parking_space_id`, `confirmed_at` | `parking_spot_id`, `parking_facility_id` y estado `CONFIRMED` desde su creación | La sede se conserva para consultar las reservas del operador sin recorrer los espacios |
-| Movimiento de acceso | sin placa | `plate_number` como registro histórico de la lectura en el punto de control | Auditoría de la lectura; la placa vigente sigue en `vehicles` |
-| Permanencia | vehículo y horas obtenidos de los movimientos | `vehicle_id`, `parking_facility_id`, `started_at`, `ended_at` | Consultas directas de permanencias abiertas por vehículo, espacio y sede |
-| Extension del esquema | Contextos adicionales del diseno objetivo | Siete tablas nuevas: `alert_rules`, `alerts`, `notification_templates`, `notifications`, `occupancy_metrics`, `reports` y `refresh_tokens` | Segunda migracion `20261102000000_ExtendedFeatures`; verificar la aplicacion del esquema completo en la DB real |
-
-Se mantienen las convenciones de 4.8: nombres en inglés y `snake_case`, instantes en `datetime(6)` en UTC con sufijo `_at`, montos `decimal(10,2)` con `currency`, booleanos con prefijo `is_`, estados como cadenas controladas (`AVAILABLE`, `CONFIRMED`, `OPERATOR_ADMIN`, etc.) y unicidad en `user_accounts.email`, `vehicles.plate_number`, `reservations.code` y el par (`facility_id`, `code`) de `parking_spots`.
+El mismo esquema se declara a continuación en Mermaid, con las columnas clave de cada tabla y las relaciones entre contextos:
 
 ```mermaid
 erDiagram
     user_accounts ||--o| profiles : "user_account_id"
+    user_accounts ||--o{ refresh_tokens : "user_account_id"
+    user_accounts ||--o{ access_movements : "operator_id"
+    user_accounts ||--o{ notifications : "recipient_id"
+    user_accounts ||--o{ reports : "operator_id"
+
     profiles ||--o{ vehicles : "profile_id (nullable)"
     profiles ||--o{ parking_facilities : "operator_profile_id"
-    parking_facilities ||--o{ parking_spots : "facility_id"
     profiles ||--o{ reservations : "driver_profile_id"
+
     vehicles ||--o{ reservations : "vehicle_id"
-    parking_facilities ||--o{ reservations : "parking_facility_id"
-    parking_spots ||--o{ reservations : "parking_spot_id"
-    parking_facilities ||--o{ access_movements : "parking_facility_id"
     vehicles ||--o{ access_movements : "vehicle_id"
-    user_accounts ||--o{ access_movements : "operator_id"
-    parking_spots ||--o{ parking_stays : "parking_spot_id"
     vehicles ||--o{ parking_stays : "vehicle_id"
+
+    parking_facilities ||--o{ parking_spots : "facility_id"
+    parking_facilities ||--o{ reservations : "parking_facility_id"
+    parking_facilities ||--o{ access_movements : "parking_facility_id"
+    parking_facilities ||--o{ parking_stays : "parking_facility_id"
+    parking_facilities ||--o{ alert_rules : "parking_facility_id"
+    parking_facilities ||--o{ alerts : "parking_facility_id"
+    parking_facilities ||--o{ occupancy_metrics : "parking_facility_id"
+    parking_facilities ||--o{ reports : "parking_facility_id"
+
+    parking_spots ||--o{ reservations : "parking_spot_id"
+    parking_spots ||--o{ parking_stays : "parking_spot_id"
+
     reservations |o--o{ parking_stays : "reservation_id (nullable)"
+    reservations ||--o{ notifications : "reservation_id (nullable)"
+
     access_movements ||--o| parking_stays : "entry_movement_id / exit_movement_id"
+    access_movements ||--o{ alerts : "access_movement_id (nullable)"
+
+    parking_stays ||--o{ alerts : "parking_stay_id (nullable)"
+    parking_stays ||--o{ notifications : "parking_stay_id (nullable)"
+
+    alerts ||--o{ notifications : "alert_id (nullable)"
+    notification_templates ||--o{ notifications : "notification_template_id"
 
     user_accounts {
         int id PK
@@ -909,6 +947,14 @@ erDiagram
         varchar status
         datetime created_at
         datetime last_login_at
+    }
+    refresh_tokens {
+        int id PK
+        int user_account_id FK
+        varchar token_hash UK
+        datetime created_at
+        datetime expires_at
+        datetime revoked_at
     }
     profiles {
         int id PK
@@ -992,6 +1038,77 @@ erDiagram
         datetime started_at
         datetime ended_at
     }
+    alert_rules {
+        int id PK
+        int parking_facility_id FK
+        varchar alert_type
+        varchar severity
+        int threshold
+        tinyint enabled
+        datetime updated_at
+    }
+    alerts {
+        int id PK
+        int parking_facility_id FK
+        varchar alert_type
+        varchar severity
+        varchar status
+        int context_value
+        int parking_stay_id FK
+        int access_movement_id FK
+        datetime created_at
+        datetime resolved_at
+        int resolved_by
+        varchar note
+    }
+    notification_templates {
+        int id PK
+        varchar type
+        varchar locale
+        varchar title_template
+        varchar body_template
+    }
+    notifications {
+        int id PK
+        int recipient_id FK
+        int notification_template_id FK
+        int reservation_id FK
+        int parking_stay_id FK
+        int alert_id FK
+        varchar title
+        varchar message
+        varchar channel
+        varchar status
+        datetime created_at
+        datetime sent_at
+        datetime read_at
+    }
+    occupancy_metrics {
+        int id PK
+        int parking_facility_id FK
+        datetime measured_at
+        int total_spots
+        int occupied_spots
+        int reserved_spots
+        int out_of_service_spots
+        decimal occupancy_percent
+        decimal occupancy_rate
+        int entry_count
+        int exit_count
+        decimal average_stay_minutes
+        decimal revenue
+        varchar currency
+    }
+    reports {
+        int id PK
+        int parking_facility_id FK
+        int operator_id FK
+        varchar report_type
+        datetime period_start
+        datetime period_end
+        datetime generated_at
+        int total_movements
+        int completed_stays
+        decimal revenue
+    }
 ```
-
-![Esquema implementado en el Sprint 3](../assets/images/er-sprint3-implementado.png)

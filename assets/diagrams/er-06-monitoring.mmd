@@ -1,0 +1,33 @@
+erDiagram
+    parking_facilities ||--o{ alert_rules : "parking_facility_id"
+    parking_facilities ||--o{ alerts : "parking_facility_id"
+    parking_stays ||--o{ alerts : "parking_stay_id (nullable)"
+    access_movements ||--o{ alerts : "access_movement_id (nullable)"
+
+    parking_facilities { int id PK }
+    parking_stays { int id PK }
+    access_movements { int id PK }
+
+    alert_rules {
+        int id PK
+        int parking_facility_id FK
+        varchar alert_type
+        varchar severity
+        int threshold
+        tinyint enabled
+        datetime updated_at
+    }
+    alerts {
+        int id PK
+        int parking_facility_id FK
+        varchar alert_type
+        varchar severity
+        varchar status
+        int context_value "nullable"
+        int parking_stay_id FK "nullable"
+        int access_movement_id FK "nullable"
+        datetime created_at
+        datetime resolved_at "nullable"
+        int resolved_by "nullable"
+        varchar note "nullable"
+    }

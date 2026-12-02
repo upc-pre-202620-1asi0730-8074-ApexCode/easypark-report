@@ -1,4 +1,4 @@
-﻿# Capítulo I: Introducción
+# Capítulo I: Introducción
 
 ## 1.1 Startup Profile
 
@@ -41,11 +41,11 @@ La problemática afecta principalmente a dos grupos. Por un lado, se encuentran 
 
 **2. ¿Qué ocurre o qué problema se presenta? (What?)**
 
-En la actualidad, Lima es una ciudad con mayor tráfico y mayor uso de vehículos privados. Por ende, los estacionamientos con alta afluencia presentan dificultades ya sea por, los espacios disponibles, organizar adecuadamente el ingreso, su permanencia y salida de los vehículos. Muchos procesos todavía se realizan mediante cuadernos, tickets físicos u observación directa, lo que puede generar errores, información desactualizada y dificultades para controlar la ocupación. Como consecuencia, los conductores pierden tiempo buscando estacionamiento y los administradores tienen menor control sobre la operación.
+Lima concentra un parque automotor y una congestión vehicular considerables, condición reportada de forma recurrente en los informes estadísticos del INEI y del Ministerio de Transportes y Comunicaciones sobre el parque vehicular y la movilidad urbana en Lima Metropolitana (INEI, s.f.; Ministerio de Transportes y Comunicaciones [MTC], s.f.). Como consecuencia, los estacionamientos con alta afluencia presentan dificultades para informar sobre los espacios disponibles y para organizar adecuadamente el ingreso, la permanencia y la salida de los vehículos. Muchos procesos todavía se realizan mediante cuadernos, tickets físicos u observación directa, lo que puede generar errores, información desactualizada y dificultades para controlar la ocupación. Como consecuencia, los conductores dedican tiempo adicional a la búsqueda de estacionamiento y los administradores pierden control sobre la operación.
 
 **3. ¿Cuándo se presenta el problema? (When?)**
 
-El problema se vuelve más evidente durante los periodos de mayor demanda como las hora pico, lugares de mucha afluencia, entre otros. Podemos observar que este problema se agrava cuando varios vehículos intentan ingresar, estacionar o se retiran en un mismo periodo de tiempo. Asimismo, otro factor determinante es el momento en el que el administrador necesita ausentarse, cuando existen fallas en los métodos de registro o cuando un conductor necesita encontrar estacionamiento rápidamente y no dispone de información sobre la disponibilidad.
+El problema se vuelve más evidente durante los periodos de mayor demanda como las horas pico, lugares de mucha afluencia, entre otros. Podemos observar que este problema se agrava cuando varios vehículos intentan ingresar, estacionar o se retiran en un mismo periodo de tiempo. Asimismo, otro factor determinante es el momento en el que el administrador necesita ausentarse, cuando existen fallas en los métodos de registro o cuando un conductor necesita encontrar estacionamiento rápidamente y no dispone de información sobre la disponibilidad.
 
 **4. ¿Dónde sucede? (Where?)**
 
@@ -61,7 +61,7 @@ La problemática se manifiesta mediante registros incompletos o difíciles de co
 
 **7. ¿Cuánto cuesta o cuál es la magnitud? (How Much?)**
 
-La magnitud del problema depende de la demanda y del lugar. Se estima que los conductores pueden tardar entre 7 y 30 minutos buscando estacionamiento en zonas concurridas. Por lo que la búsqueda puede representar una pérdida considerable de tiempo, especialmente cuando la disponibilidad real de los espacios no se conoce con anticipación. Para los administradores, estimamos que cuentan con errores en registros, pagos o control de vehículos también pueden generar pérdidas económicas y dificultades para operar correctamente el negocio.
+La magnitud del problema depende de la demanda y del lugar. Las entrevistas registradas en el Capítulo II describen tiempos de búsqueda perceptibles por los conductores en zonas concurridas, especialmente cuando la disponibilidad real de los espacios no se conoce con anticipación; sin una medición longitudinal con una línea base, el tiempo preciso de búsqueda no puede expresarse como un dato cuantitativo representativo. Para los administradores, los errores en registros, pagos o control de vehículos también pueden generar pérdidas económicas y dificultades para operar correctamente el negocio, según lo recogido en las mismas entrevistas y en los antecedentes documentados por los proveedores del sector (ver bibliografía).
 
 ### 1.2.2 Lean UX Process
 #### 1.2.2.1 Lean UX Problem Statements
@@ -155,6 +155,7 @@ Creemos que lograremos reducir el tiempo y la incertidumbre asociados con la bú
 
 Lo sabremos porque veremos un aumento en el número de reservas realizadas antes de llegar al establecimiento y una reducción en el tiempo promedio que los conductores reportan haber tardado en encontrar estacionamiento.
 
+**Contraste de las hipótesis.** Las entrevistas de investigación y de validación del Capítulo II y del Capítulo V aportan evidencia cualitativa sobre las dificultades para localizar espacios, la necesidad de consultar tarifas y disponibilidad y la utilidad de los indicadores de ocupación. Los comentarios favorables sobre la interfaz permiten valorar su comprensión inicial, pero no cuantifican una reducción del tiempo de búsqueda, pérdidas económicas o errores operativos frente a un proceso manual. Estos resultados requieren una medición comparativa; la integración física de sensores permanece como una posibilidad de evolución del producto.
 
 #### 1.2.2.4 Lean UX Canvas
 
@@ -162,6 +163,8 @@ Link del canva: [https://canva.link/tmpird6tydk3ppn](https://canva.link/tmpird6t
 
 *Figura 1 (Lean UX Canvas)*
 ![Lean UX Canvas](../assets/images/uxcanva.png)
+
+**Criterios de evaluación de la propuesta de valor.** La utilidad del producto se evalúa mediante el tiempo empleado para localizar y reservar un espacio, el éxito del registro de ingreso y salida y la consistencia de la disponibilidad registrada. Estos indicadores permiten contrastar las hipótesis del Lean UX Process sin atribuir porcentajes de mejora a una medición que no se haya realizado. La integración con dispositivos IoT forma parte de la evolución prevista de la solución y no constituye por sí misma evidencia de una integración física operativa.
 
 ### 1.3 Segmentos objetivo
 

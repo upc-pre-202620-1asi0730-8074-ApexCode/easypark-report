@@ -1,0 +1,30 @@
+erDiagram
+    profiles ||--o{ parking_facilities : "operator_profile_id"
+    parking_facilities ||--o{ parking_spots : "facility_id"
+
+    profiles {
+        int id PK
+    }
+    parking_facilities {
+        int id PK
+        int operator_profile_id FK
+        varchar name
+        varchar address
+        decimal latitude "nullable"
+        decimal longitude "nullable"
+        decimal hourly_rate
+        varchar open_time
+        varchar close_time
+        varchar status
+        datetime created_at
+    }
+    parking_spots {
+        int id PK
+        int facility_id FK
+        varchar code
+        int level
+        varchar spot_type
+        varchar status
+        int version
+        datetime created_at
+    }

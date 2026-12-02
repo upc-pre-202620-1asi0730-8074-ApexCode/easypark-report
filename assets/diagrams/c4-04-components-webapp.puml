@@ -1,0 +1,85 @@
+@startuml
+title <size:24>Component View: EasyPark - Web Application</size>\n<size:24>Component View: EasyPark - Web Application - Diagrama de Componentes (C4, nivel 3).</size>
+
+set separator none
+top to bottom direction
+
+<style>
+  root {
+    BackgroundColor: #ffffff
+    FontColor: #444444
+  }
+</style>
+
+!include <C4/C4>
+!include <C4/C4_Context>
+!include <C4/C4_Container>
+!include <C4/C4_Component>
+
+Person(Conductor, "Conductor", $descr="Busca, compara y reserva espacios, y consulta sus avisos.", $tags="", $link="")
+Person(Administradordeestacionamiento, "Administrador de estacionamiento", $descr="Registra zonas y espacios, supervisa la ocupacion y consulta reportes.", $tags="", $link="")
+Person(Personaloperativo, "Personal operativo", $descr="Registra ingresos y salidas, y atiende alertas en sitio.", $tags="", $link="")
+
+System_Boundary("EasyPark_boundary", "EasyPark", $tags="") {
+  Container_Boundary("EasyPark.WebApplication_boundary", "Web Application", $tags="") {
+    Component(EasyPark.WebApplication.AppShellyRouter, "App Shell y Router", $techn="Vue 3 + Vue Router", $descr="Diseno base y guards por rol que enrutan a cada modulo del segmento.", $tags="", $link="")
+    Component(EasyPark.WebApplication.ModulodeAutenticacion, "Modulo de Autenticacion", $techn="Vue 3", $descr="Inicio de sesion, registro de conductor y de administrador, y gestion del token.", $tags="", $link="")
+    Component(EasyPark.WebApplication.Perfil, "Perfil", $techn="Vue 3 (segmento conductor)", $descr="Datos del conductor, vehiculos y placa por defecto.", $tags="", $link="")
+    Component(EasyPark.WebApplication.BusquedayDetalle, "Busqueda y Detalle", $techn="Vue 3 (segmento conductor)", $descr="Busqueda por direccion, mapa de resultados y detalle de sede.", $tags="", $link="")
+    Component(EasyPark.WebApplication.Reservar, "Reservar", $techn="Vue 3 (segmento conductor)", $descr="Flujo de reserva en cuatro pasos y codigo QR de confirmacion.", $tags="", $link="")
+    Component(EasyPark.WebApplication.MisReservas, "Mis Reservas", $techn="Vue 3 (segmento conductor)", $descr="Reservas vigentes, canceladas y por confirmar del conductor.", $tags="", $link="")
+    Component(EasyPark.WebApplication.Dashboard, "Dashboard", $techn="Vue 3 (segmento administrador)", $descr="Indicadores de ocupacion y de reservas de la sede.", $tags="", $link="")
+    Component(EasyPark.WebApplication.ZonasyEspacios, "Zonas y Espacios", $techn="Vue 3 (segmento administrador)", $descr="Gestion de sedes, espacios y configuracion de tarifas.", $tags="", $link="")
+    Component(EasyPark.WebApplication.Ocupacion, "Ocupacion", $techn="Vue 3 (segmento administrador)", $descr="Vista en tiempo real del estado de los espacios.", $tags="", $link="")
+    Component(EasyPark.WebApplication.PuntodeControl, "Punto de Control", $techn="Vue 3 (segmento administrador)", $descr="Registro de ingresos y salidas en el acceso.", $tags="", $link="")
+    Component(EasyPark.WebApplication.Alertas, "Alertas", $techn="Vue 3 (segmento administrador)", $descr="Alertas activas y reglas por sede.", $tags="", $link="")
+    Component(EasyPark.WebApplication.Reportes, "Reportes", $techn="Vue 3 (segmento administrador)", $descr="Generacion y exportacion de reportes por periodo.", $tags="", $link="")
+    Component(EasyPark.WebApplication.ClienteHTTP, "Cliente HTTP", $techn="Axios", $descr="Adjunta el token JWT, normaliza errores y centraliza la comunicacion con el RESTful API.", $tags="", $link="")
+    Component(EasyPark.WebApplication.Almacendesesiones, "Almacen de sesiones", $techn="Pinia", $descr="Guarda el token, el rol y el estado de autenticacion compartido por los modulos.", $tags="", $link="")
+    Component(EasyPark.WebApplication.BibliotecadecomponentesUI, "Biblioteca de componentes UI", $techn="PrimeVue + PrimeFlex + PrimeIcons", $descr="Componentes visuales reutilizables (botones, tablas, formularios, dialogos).", $tags="", $link="")
+  }
+
+  Container(EasyPark.RESTfulAPI, "RESTful API", $techn="ASP.NET Core 10, C# 14 y Entity Framework Core", $descr="Expone la logica de los ocho bounded contexts como servicios REST documentados con OpenAPI y protegidos con JWT.", $tags="", $link="")
+}
+
+Rel(EasyPark.WebApplication.Ocupacion, EasyPark.WebApplication.ClienteHTTP, "Consulta estado de espacios", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.PuntodeControl, EasyPark.WebApplication.ClienteHTTP, "Registra movimientos", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.Alertas, EasyPark.WebApplication.ClienteHTTP, "Consulta y resuelve alertas", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.Reportes, EasyPark.WebApplication.ClienteHTTP, "Genera reportes", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.Almacendesesiones, EasyPark.WebApplication.ClienteHTTP, "Inyecta el token JWT", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.ClienteHTTP, EasyPark.RESTfulAPI, "Llama a los servicios REST", $techn="JSON/HTTPS", $tags="", $link="")
+Rel(EasyPark.WebApplication.Perfil, EasyPark.WebApplication.BibliotecadecomponentesUI, "Compone con", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.BusquedayDetalle, EasyPark.WebApplication.BibliotecadecomponentesUI, "Compone con", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.Reservar, EasyPark.WebApplication.BibliotecadecomponentesUI, "Compone con", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.MisReservas, EasyPark.WebApplication.BibliotecadecomponentesUI, "Compone con", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.Dashboard, EasyPark.WebApplication.BibliotecadecomponentesUI, "Compone con", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.ZonasyEspacios, EasyPark.WebApplication.BibliotecadecomponentesUI, "Compone con", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.Ocupacion, EasyPark.WebApplication.BibliotecadecomponentesUI, "Compone con", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.PuntodeControl, EasyPark.WebApplication.BibliotecadecomponentesUI, "Compone con", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.Alertas, EasyPark.WebApplication.BibliotecadecomponentesUI, "Compone con", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.Reportes, EasyPark.WebApplication.BibliotecadecomponentesUI, "Compone con", $techn="", $tags="", $link="")
+Rel(Conductor, EasyPark.WebApplication.AppShellyRouter, "Accede a la aplicacion", $techn="HTTPS", $tags="", $link="")
+Rel(Administradordeestacionamiento, EasyPark.WebApplication.AppShellyRouter, "Accede al panel administrador", $techn="HTTPS", $tags="", $link="")
+Rel(Personaloperativo, EasyPark.WebApplication.AppShellyRouter, "Accede al punto de control", $techn="HTTPS", $tags="", $link="")
+Rel(EasyPark.WebApplication.AppShellyRouter, EasyPark.WebApplication.ModulodeAutenticacion, "Activa autenticacion y aplica guards", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.AppShellyRouter, EasyPark.WebApplication.Perfil, "Ruta al segmento conductor", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.AppShellyRouter, EasyPark.WebApplication.BusquedayDetalle, "Ruta al segmento conductor", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.AppShellyRouter, EasyPark.WebApplication.Reservar, "Ruta al segmento conductor", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.AppShellyRouter, EasyPark.WebApplication.MisReservas, "Ruta al segmento conductor", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.AppShellyRouter, EasyPark.WebApplication.Dashboard, "Ruta al segmento administrador", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.AppShellyRouter, EasyPark.WebApplication.ZonasyEspacios, "Ruta al segmento administrador", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.AppShellyRouter, EasyPark.WebApplication.Ocupacion, "Ruta al segmento administrador", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.AppShellyRouter, EasyPark.WebApplication.PuntodeControl, "Ruta al segmento administrador", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.AppShellyRouter, EasyPark.WebApplication.Alertas, "Ruta al segmento administrador", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.AppShellyRouter, EasyPark.WebApplication.Reportes, "Ruta al segmento administrador", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.ModulodeAutenticacion, EasyPark.WebApplication.Almacendesesiones, "Persiste la sesion autenticada", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.Perfil, EasyPark.WebApplication.ClienteHTTP, "Consulta y actualiza", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.BusquedayDetalle, EasyPark.WebApplication.ClienteHTTP, "Consulta sedes y espacios", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.Reservar, EasyPark.WebApplication.ClienteHTTP, "Crea y confirma reservas", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.MisReservas, EasyPark.WebApplication.ClienteHTTP, "Consulta y cancela reservas", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.Dashboard, EasyPark.WebApplication.ClienteHTTP, "Consulta indicadores", $techn="", $tags="", $link="")
+Rel(EasyPark.WebApplication.ZonasyEspacios, EasyPark.WebApplication.ClienteHTTP, "Gestiona sedes y espacios", $techn="", $tags="", $link="")
+
+SHOW_LEGEND(true)
+hide stereotypes
+@enduml

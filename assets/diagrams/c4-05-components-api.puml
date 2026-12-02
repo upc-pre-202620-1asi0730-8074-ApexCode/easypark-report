@@ -1,0 +1,76 @@
+@startuml
+title <size:24>Component View: EasyPark - RESTful API</size>\n<size:24>Component View: EasyPark - RESTful API - Diagrama de Componentes (C4, nivel 3).</size>
+
+set separator none
+top to bottom direction
+
+<style>
+  root {
+    BackgroundColor: #ffffff
+    FontColor: #444444
+  }
+</style>
+
+!include <C4/C4>
+!include <C4/C4_Context>
+!include <C4/C4_Container>
+!include <C4/C4_Component>
+
+System(SensoresIoTdeocupacion, "Sensores IoT de ocupacion", $descr="Deteccion automatica del estado de los espacios. Integracion opcional.", $tags="", $link="")
+System(ServiciodeMapasyGeolocalizacion, "Servicio de Mapas y Geolocalizacion", $descr="Geocodificacion de direcciones, mapa de resultados y calculo de distancia al destino.", $tags="", $link="")
+System(ServiciodeCorreoTransaccional, "Servicio de Correo Transaccional", $descr="Entrega de confirmaciones, recordatorios y avisos de vencimiento.", $tags="", $link="")
+
+System_Boundary("EasyPark_boundary", "EasyPark", $tags="") {
+  Container_Boundary("EasyPark.RESTfulAPI_boundary", "RESTful API", $tags="") {
+    Component(EasyPark.RESTfulAPI.MiddlewaredeSeguridad, "Middleware de Seguridad", $techn="ASP.NET Core + JWT", $descr="Autentica y autoriza cada solicitud antes de que llegue a los controllers; valida el JWT y resuelve el usuario y su rol.", $tags="", $link="")
+    Component(EasyPark.RESTfulAPI.IdentityandAccessController, "Identity and Access Controller", $techn="ASP.NET Core Controller", $descr="Expone registro, inicio de sesion y renovacion de token.", $tags="", $link="")
+    Component(EasyPark.RESTfulAPI.ProfilesController, "Profiles Controller", $techn="ASP.NET Core Controller", $descr="Expone perfiles y vehiculos del conductor.", $tags="", $link="")
+    Component(EasyPark.RESTfulAPI.ParkingController, "Parking Controller", $techn="ASP.NET Core Controller", $descr="Expone sedes, espacios y configuracion de tarifas.", $tags="", $link="")
+    Component(EasyPark.RESTfulAPI.ReservationsController, "Reservations Controller", $techn="ASP.NET Core Controller", $descr="Expone el ciclo de vida de reservas y su confirmacion.", $tags="", $link="")
+    Component(EasyPark.RESTfulAPI.AccessController, "Access Controller", $techn="ASP.NET Core Controller", $descr="Expone movimientos y permanencias en el punto de control.", $tags="", $link="")
+    Component(EasyPark.RESTfulAPI.MonitoringController, "Monitoring Controller", $techn="ASP.NET Core Controller", $descr="Expone alertas activas y reglas de alerta por sede.", $tags="", $link="")
+    Component(EasyPark.RESTfulAPI.AnalyticsController, "Analytics Controller", $techn="ASP.NET Core Controller", $descr="Expone reportes y metricas de ocupacion consolidadas.", $tags="", $link="")
+    Component(EasyPark.RESTfulAPI.NotificationsController, "Notifications Controller", $techn="ASP.NET Core Controller", $descr="Expone notificaciones y plantillas multilingues.", $tags="", $link="")
+    Component(EasyPark.RESTfulAPI.ServiciosdeAplicacion, "Servicios de Aplicacion", $techn="Application/Internal/CommandServices y QueryServices", $descr="Orquestan comandos y consultas, coordinan Anti-Corruption Layers y aplican reglas transaccionales entre bounded contexts.", $tags="", $link="")
+    Component(EasyPark.RESTfulAPI.MotordePoliticasyAlertas, "Motor de Politicas y Alertas", $techn="Application/Internal", $descr="Evalua reglas de disponibilidad, concurrencia y umbrales que disparan alertas.", $tags="", $link="")
+    Component(EasyPark.RESTfulAPI.ModelodeDominio, "Modelo de Dominio", $techn="Domain/Model + Domain/Repositories", $descr="Agregados, entidades, objetos de valor, enumeraciones e interfaces de repositorio; concentra invariantes del negocio.", $tags="", $link="")
+    Component(EasyPark.RESTfulAPI.RepositoriosyUnidaddeTrabajo, "Repositorios y Unidad de Trabajo", $techn="Infrastructure/Persistence/EFC", $descr="Implementa IBaseRepository e IUnitOfWork con Entity Framework Core sobre MySQL.", $tags="", $link="")
+    Component(EasyPark.RESTfulAPI.PasareladeGeolocalizacion, "Pasarela de Geolocalizacion", $techn="Infrastructure/External", $descr="Integra el Servicio de Mapas para resolver direcciones y distancias.", $tags="", $link="")
+    Component(EasyPark.RESTfulAPI.PasareladeCorreo, "Pasarela de Correo", $techn="Infrastructure/External", $descr="Integra el Servicio de Correo Transaccional para despachar notificaciones.", $tags="", $link="")
+  }
+
+  Container(EasyPark.WebApplication, "Web Application", $techn="Vue 3, PrimeVue, Pinia y Vue Router", $descr="Aplicacion de pagina unica que resuelve los modulos de conductor y de administrador segun el rol autenticado.", $tags="", $link="")
+  ContainerDb(EasyPark.BasedeDatos, "Base de Datos", $techn="MySQL 8", $descr="Persiste cuentas, perfiles, vehiculos, sedes, espacios, reservas, movimientos, alertas y notificaciones.", $tags="", $link="")
+}
+
+Rel(EasyPark.WebApplication, EasyPark.RESTfulAPI.MiddlewaredeSeguridad, "Envia solicitudes autenticadas", $techn="JSON/HTTPS", $tags="", $link="")
+Rel(SensoresIoTdeocupacion, EasyPark.RESTfulAPI.MiddlewaredeSeguridad, "Publica el estado de ocupacion", $techn="MQTT/HTTPS", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.MiddlewaredeSeguridad, EasyPark.RESTfulAPI.IdentityandAccessController, "Deriva la solicitud autorizada", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.MiddlewaredeSeguridad, EasyPark.RESTfulAPI.ProfilesController, "Deriva la solicitud autorizada", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.MiddlewaredeSeguridad, EasyPark.RESTfulAPI.ParkingController, "Deriva la solicitud autorizada", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.MiddlewaredeSeguridad, EasyPark.RESTfulAPI.ReservationsController, "Deriva la solicitud autorizada", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.MiddlewaredeSeguridad, EasyPark.RESTfulAPI.AccessController, "Deriva la solicitud autorizada", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.MiddlewaredeSeguridad, EasyPark.RESTfulAPI.MonitoringController, "Deriva la solicitud autorizada", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.MiddlewaredeSeguridad, EasyPark.RESTfulAPI.AnalyticsController, "Deriva la solicitud autorizada", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.MiddlewaredeSeguridad, EasyPark.RESTfulAPI.NotificationsController, "Deriva la solicitud autorizada", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.IdentityandAccessController, EasyPark.RESTfulAPI.ServiciosdeAplicacion, "Orquesta", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.ProfilesController, EasyPark.RESTfulAPI.ServiciosdeAplicacion, "Orquesta", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.ParkingController, EasyPark.RESTfulAPI.ServiciosdeAplicacion, "Orquesta", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.ReservationsController, EasyPark.RESTfulAPI.ServiciosdeAplicacion, "Orquesta", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.AccessController, EasyPark.RESTfulAPI.ServiciosdeAplicacion, "Orquesta", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.MonitoringController, EasyPark.RESTfulAPI.ServiciosdeAplicacion, "Orquesta", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.AnalyticsController, EasyPark.RESTfulAPI.ServiciosdeAplicacion, "Orquesta", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.NotificationsController, EasyPark.RESTfulAPI.ServiciosdeAplicacion, "Orquesta", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.ServiciosdeAplicacion, EasyPark.RESTfulAPI.ModelodeDominio, "Opera agregados", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.ServiciosdeAplicacion, EasyPark.RESTfulAPI.MotordePoliticasyAlertas, "Delega reglas de disponibilidad y alertas", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.ServiciosdeAplicacion, EasyPark.RESTfulAPI.RepositoriosyUnidaddeTrabajo, "Lee y escribe", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.ServiciosdeAplicacion, EasyPark.RESTfulAPI.PasareladeGeolocalizacion, "Consulta ubicaciones", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.ServiciosdeAplicacion, EasyPark.RESTfulAPI.PasareladeCorreo, "Dispara correos", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.MotordePoliticasyAlertas, EasyPark.RESTfulAPI.RepositoriosyUnidaddeTrabajo, "Lee estado", $techn="", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.RepositoriosyUnidaddeTrabajo, EasyPark.BasedeDatos, "Persiste y consulta", $techn="EF Core", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.PasareladeGeolocalizacion, ServiciodeMapasyGeolocalizacion, "Geocodifica y calcula distancias", $techn="API RESTful/HTTPS", $tags="", $link="")
+Rel(EasyPark.RESTfulAPI.PasareladeCorreo, ServiciodeCorreoTransaccional, "Envia correos transaccionales", $techn="API RESTful/HTTPS", $tags="", $link="")
+
+SHOW_LEGEND(true)
+hide stereotypes
+@enduml

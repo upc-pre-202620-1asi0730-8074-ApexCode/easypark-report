@@ -1,0 +1,36 @@
+@startuml
+title <size:24>System Context View: EasyPark</size>\n<size:24>System Context View: EasyPark - Diagrama de Contexto (C4, nivel 1) del sistema EasyPark.</size>
+
+set separator none
+top to bottom direction
+
+<style>
+  root {
+    BackgroundColor: #ffffff
+    FontColor: #444444
+  }
+</style>
+
+!include <C4/C4>
+!include <C4/C4_Context>
+
+Person(Conductor, "Conductor", $descr="Busca, compara y reserva espacios, y consulta sus avisos.", $tags="", $link="")
+Person(Administradordeestacionamiento, "Administrador de estacionamiento", $descr="Registra zonas y espacios, supervisa la ocupacion y consulta reportes.", $tags="", $link="")
+Person(Personaloperativo, "Personal operativo", $descr="Registra ingresos y salidas, y atiende alertas en sitio.", $tags="", $link="")
+Person(Visitante, "Visitante", $descr="Conductor o administrador que aun no utiliza EasyPark.", $tags="", $link="")
+System(SensoresIoTdeocupacion, "Sensores IoT de ocupacion", $descr="Deteccion automatica del estado de los espacios. Integracion opcional.", $tags="", $link="")
+System(ServiciodeMapasyGeolocalizacion, "Servicio de Mapas y Geolocalizacion", $descr="Geocodificacion de direcciones, mapa de resultados y calculo de distancia al destino.", $tags="", $link="")
+System(ServiciodeCorreoTransaccional, "Servicio de Correo Transaccional", $descr="Entrega de confirmaciones, recordatorios y avisos de vencimiento.", $tags="", $link="")
+System(EasyPark, "EasyPark", $descr="Centraliza la busqueda, la reserva y el control de disponibilidad de estacionamientos pequenos y medianos.", $tags="", $link="")
+
+Rel(Conductor, EasyPark, "Busca, reserva y consulta avisos", $techn="HTTPS", $tags="", $link="")
+Rel(Administradordeestacionamiento, EasyPark, "Administra zonas y espacios, supervisa y exporta reportes", $techn="HTTPS", $tags="", $link="")
+Rel(Personaloperativo, EasyPark, "Registra ingresos y salidas", $techn="HTTPS", $tags="", $link="")
+Rel(Visitante, EasyPark, "Navega entre secciones", $techn="HTTPS", $tags="", $link="")
+Rel(SensoresIoTdeocupacion, EasyPark, "Reporta el estado de ocupacion", $techn="MQTT/HTTPS", $tags="", $link="")
+Rel(EasyPark, ServiciodeMapasyGeolocalizacion, "Solicita geocodificacion y distancias", $techn="API RESTful/HTTPS", $tags="", $link="")
+Rel(EasyPark, ServiciodeCorreoTransaccional, "Envia correos transaccionales", $techn="API RESTful/HTTPS", $tags="", $link="")
+
+SHOW_LEGEND(true)
+hide stereotypes
+@enduml

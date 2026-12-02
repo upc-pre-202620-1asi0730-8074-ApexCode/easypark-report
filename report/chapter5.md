@@ -2,7 +2,7 @@
 
 ## 5.1. Software Configuration Management
 ### 5.1.1. Software Development Environment Configuration
-Con el objetivo de garantizar un desarrollo fluido, estandarizado y consistente en todos los miembros del equipo ApexCodeSolutions, se ha definido el siguiente entorno de desarrollo para la startup EasyPark:
+Con el objetivo de garantizar un desarrollo fluido, estandarizado y consistente en todos los miembros del equipo ApexCode, se ha definido el siguiente entorno de desarrollo para la startup EasyPark:
 
 | Actividad                           | Producto           | Propósito / Uso                                                                                            |
 | ----------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------- |
@@ -709,6 +709,80 @@ A continuación se relacionan los principales aportes con commits específicos. 
 | Arturo Saravia | Backend | Pruebas de integración, comprobaciones del API y corrección de dependencias | [`2478752`](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/commit/2478752), [`9df8cd7`](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/commit/9df8cd7), [`defd344`](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/commit/defd344) |
 
 La distribución por componentes permitió desarrollar varios servicios de forma paralela. La integración posterior exigió conciliar contratos, dependencias y archivos compartidos; el historial de commits conserva esos cambios. Las tareas asignadas en Trello se revisan junto con estos registros para distinguir lo planificado de lo implementado.
+
+### 5.2.4 Sprint 4
+
+#### 5.2.4.1 Sprint Planning 4
+
+El objetivo del cierre del proyecto es consolidar los productos digitales, su integración y la documentación de las funcionalidades disponibles. El seguimiento retrospectivo del desarrollo toma como referencia los cambios registrados después de la entrega AV2, desde 2026-11-14. Este intervalo de revisión del historial no constituye una fecha de reunión ni una estimación de capacidad.
+
+| Producto | Repositorio de referencia |
+| --- | --- |
+| easypark-backend | [easypark-backend](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/tree/main) |
+| easypark-webapp | [easypark-webapp](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/tree/main) |
+| easypark-landing | [easypark-landing](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-landing/tree/main) |
+
+#### 5.2.4.2 Aspect Leaders and Collaborators
+
+Las contribuciones observadas en el historial del informe permiten identificar las áreas en las que intervino cada integrante. La autoría de un commit no equivale automáticamente a un rol de liderazgo asignado en la planificación.
+
+| Integrante | Commits del informe en el intervalo | Cambios registrados |
+| --- | --- | --- |
+| Sergio Evangelista | easypark-report: 1 | docs(chapter5): update interview records with additional details and links ([50b50dd9](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/50b50dd9fa15c7ac2cc958601c9c4d82e4e5ca98)) |
+| Alvar Córdova | easypark-report: 1 | docs: preserve current report changes before TB2 corrections ([85ce35fd](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/85ce35fddd89bed99e2b13a152a5fa9e85937eeb)) |
+
+#### 5.2.4.3 Sprint Backlog 4
+
+El seguimiento del cierre comprende las siguientes líneas de trabajo, relacionadas con el alcance del producto. El estado de cada historia se determina mediante sus criterios de aceptación y evidencias de ejecución.
+
+| Línea de trabajo | Resultado esperado |
+| --- | --- |
+| Integración | Comunicación entre la aplicación y los servicios REST. |
+| Persistencia | Datos de negocio conservados mediante MySQL y migraciones. |
+| Seguridad | Autenticación y restricciones por rol. |
+| Operación | Reservas, disponibilidad y registro de accesos. |
+| Soporte | Alertas, notificaciones y reportes. |
+| Documentación | Contratos REST y evidencias de desarrollo. |
+
+#### 5.2.4.4 Development Evidence for Sprint Review
+
+Los cambios del desarrollo se conservan en los repositorios de los productos. El informe registra la evolución documental mediante el historial de Git.
+
+| Repositorio | Fecha | Autor Git | Cambio registrado | Commit |
+| --- | --- | --- | --- | --- |
+| easypark-report | 2026-12-02 | AlvarLC | docs: preserve current report changes before TB2 corrections | [85ce35fd](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/85ce35fddd89bed99e2b13a152a5fa9e85937eeb) |
+| easypark-report | 2026-11-30 | Sergi9017 | docs(chapter5): update interview records with additional details and links | [50b50dd9](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/50b50dd9fa15c7ac2cc958601c9c4d82e4e5ca98) |
+
+#### 5.2.4.5 Execution Evidence for Sprint Review
+
+La verificación funcional comprende el recorrido de registro de instalación y espacios, selección de vehículo, reserva, ingreso, salida y consulta de la disponibilidad posterior. El resultado de una compilación o la presencia de una ruta REST no reemplazan la comprobación funcional del recorrido ni la persistencia de sus datos.
+
+
+#### 5.2.4.6 Services Documentation Evidence for Sprint Review
+
+La referencia interactiva de los servicios se presenta mediante [Scalar](https://easypark-backend-qheu.onrender.com/scalar/v1), a partir del [documento OpenAPI](https://easypark-backend-qheu.onrender.com/openapi/v1.json). Scalar proporciona una representación navegable de los contratos de la API, mientras que OpenAPI define su estructura ([Scalar](https://scalar.com/products/api-references/integrations/aspnetcore/integration)).
+
+
+#### 5.2.4.7 Software Deployment Evidence for Sprint Review
+
+| Producto | Dirección publicada |
+| --- | --- |
+| Landing Page | https://upc-pre-202620-1asi0730-8074-apexcode.github.io/easypark-landing/ |
+| Web Application | https://easypark-5ffb2.web.app/ |
+| RESTful API | https://easypark-backend-qheu.onrender.com |
+| Referencia API | https://easypark-backend-qheu.onrender.com/scalar/v1 |
+
+Las direcciones identifican los destinos de publicación registrados por el equipo. La disponibilidad y la correspondencia entre versiones se verifican mediante las pruebas de despliegue.
+
+#### 5.2.4.8 Team Collaboration Insights during Sprint
+
+La colaboración en la elaboración del informe se documenta mediante su historial de cambios. Los registros siguientes corresponden al intervalo de revisión indicado en Sprint Planning.
+
+| Integrante | Commits del informe en el intervalo | Cambios registrados |
+| --- | --- | --- |
+| Sergio Evangelista | easypark-report: 1 | docs(chapter5): update interview records with additional details and links ([50b50dd9](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/50b50dd9fa15c7ac2cc958601c9c4d82e4e5ca98)) |
+| Alvar Córdova | easypark-report: 1 | docs: preserve current report changes before TB2 corrections ([85ce35fd](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-report/commit/85ce35fddd89bed99e2b13a152a5fa9e85937eeb)) |
+
 ## 5.3. Validation Interviews
 
 ### 5.3.1. Diseño de Entrevistas

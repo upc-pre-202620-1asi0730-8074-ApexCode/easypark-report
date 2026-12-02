@@ -41,7 +41,7 @@ La problemática afecta principalmente a dos grupos. Por un lado, se encuentran 
 
 **2. ¿Qué ocurre o qué problema se presenta? (What?)**
 
-En la actualidad, Lima es una ciudad con mayor tráfico y mayor uso de vehículos privados. Por ende, los estacionamientos con alta afluencia presentan dificultades ya sea por, los espacios disponibles, organizar adecuadamente el ingreso, su permanencia y salida de los vehículos. Muchos procesos todavía se realizan mediante cuadernos, tickets físicos u observación directa, lo que puede generar errores, información desactualizada y dificultades para controlar la ocupación. Como consecuencia, los conductores pierden tiempo buscando estacionamiento y los administradores tienen menor control sobre la operación.
+Lima concentra un parque automotor y una congestión vehicular considerables, condición reportada de forma recurrente en los informes estadísticos del INEI y del Ministerio de Transportes y Comunicaciones sobre el parque vehicular y la movilidad urbana en Lima Metropolitana (INEI, s.f.; Ministerio de Transportes y Comunicaciones [MTC], s.f.). Como consecuencia, los estacionamientos con alta afluencia presentan dificultades para informar sobre los espacios disponibles y para organizar adecuadamente el ingreso, la permanencia y la salida de los vehículos. Muchos procesos todavía se realizan mediante cuadernos, tickets físicos u observación directa, lo que puede generar errores, información desactualizada y dificultades para controlar la ocupación. Como consecuencia, los conductores dedican tiempo adicional a la búsqueda de estacionamiento y los administradores pierden control sobre la operación.
 
 **3. ¿Cuándo se presenta el problema? (When?)**
 
@@ -61,7 +61,7 @@ La problemática se manifiesta mediante registros incompletos o difíciles de co
 
 **7. ¿Cuánto cuesta o cuál es la magnitud? (How Much?)**
 
-La magnitud del problema depende de la demanda y del lugar. Se estima que los conductores pueden tardar entre 7 y 30 minutos buscando estacionamiento en zonas concurridas. Por lo que la búsqueda puede representar una pérdida considerable de tiempo, especialmente cuando la disponibilidad real de los espacios no se conoce con anticipación. Para los administradores, estimamos que cuentan con errores en registros, pagos o control de vehículos también pueden generar pérdidas económicas y dificultades para operar correctamente el negocio.
+La magnitud del problema depende de la demanda y del lugar. Las entrevistas registradas en el Capítulo II describen tiempos de búsqueda perceptibles por los conductores en zonas concurridas, especialmente cuando la disponibilidad real de los espacios no se conoce con anticipación; sin una medición longitudinal con una línea base, el tiempo preciso de búsqueda no puede expresarse como un dato cuantitativo representativo. Para los administradores, los errores en registros, pagos o control de vehículos también pueden generar pérdidas económicas y dificultades para operar correctamente el negocio, según lo recogido en las mismas entrevistas y en los antecedentes documentados por los proveedores del sector (ver bibliografía).
 
 ### 1.2.2 Lean UX Process
 #### 1.2.2.1 Lean UX Problem Statements

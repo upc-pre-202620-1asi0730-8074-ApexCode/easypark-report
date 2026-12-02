@@ -103,6 +103,22 @@ Durante la elaboración de la entrega **AV1**, el equipo se organizó distribuye
 | **Córdova, Alvar Lucas** | Participó en el desarrollo de los **Capítulos II: Requirements Elicitation & Analysis** y **III: Requirements Specification**, además de presentar y explicar los contenidos correspondientes durante la exposición del AV1. |
 | **Saravia Huaricancha, Arturo Axel** | Desarrolló el **Capítulo IV: Product Design** y participó en la elaboración del **Landing Page**. Durante la presentación, explicó los aspectos relacionados con el diseño del producto y la propuesta visual desarrollada. |
 
+## TB1 – Stage Review (Sprint 2)
+
+Durante el TB1, el equipo trabajó la primera versión de la Frontend Web Application sobre una API simulada con json-server, distribuyendo el trabajo por bounded context. En paralelo se revisaron y corrigieron los capítulos previos del informe de acuerdo con el feedback del docente y el enunciado. La participación de cada integrante se contrasta con los commits registrados en los repositorios del equipo.
+
+![Contribuciones del Sprint 2](../assets/images/Contribution%20Sprint2.png)
+
+| Integrante | Actividades y aportes del TB1 |
+| :--- | :--- |
+| **Evangelista Ygnacio, Sergio Joaquin** | Lideró los bounded contexts de **Parking Management** y **Reservations** sobre json-server, desarrollando las vistas y servicios de disponibilidad y reserva de espacios. Participó en la revisión del informe y la corrección de secciones del Capítulo I y del Capítulo V. |
+| **Negrón Muñoz, Cayo Manuel Stefano** | Condujo la revisión y corrección del informe para el TB1, verificando el cumplimiento del enunciado y del feedback del docente capítulo por capítulo. Actualizó las secciones de Software Configuration Management y evidencias del Sprint 2 en el Capítulo V. |
+| **Martin Farro, Alexis Sebastian** | Lideró los bounded contexts de **Monitoring & Alerts** y **Notifications**, implementando sus vistas y flujos sobre json-server. Aportó al Capítulo II con correcciones sobre entrevistas y needfinding. |
+| **Córdova, Alvar Lucas** | Lideró los bounded contexts de **Access Control** y **Analytics & Reporting** sobre la API simulada. Revisó y corrigió los Capítulos II y III, consolidando User Stories, Impact Mapping y Product Backlog. |
+| **Saravia Huaricancha, Arturo Axel** | Lideró los bounded contexts de **IAM** y **Profile & Vehicles** sobre json-server, implementando autenticación, registro y gestión de perfiles. Actualizó el Capítulo IV en Wireflows, Mock-ups y User Flow Diagrams para los flujos del TB1. |
+
+Las ramas de feature y los commits de cada bounded context permiten verificar en GitHub el aporte individual de cada integrante en este sprint.
+
 ## AV2 – Sprint Review (Sprint 3)
 
 El trabajo del Sprint 3 se desarrolló entre la implementación de los servicios web, la integración de la aplicación y la actualización del informe. La participación de cada integrante se presenta a partir de los commits de los repositorios del proyecto, sin confundir los responsables de la planificación con los autores de la implementación.

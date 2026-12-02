@@ -656,6 +656,23 @@ El siguiente cuadro resume, para cada bounded context, el agregado principal, lo
 
 Los subdominios **core** concentran la ventaja competitiva de EasyPark: *Parking Management*, *Reservations* y *Access Control*. Los de **soporte** —*Monitoring and Alerts*, *Analytics and Reporting* y *Notifications*— reaccionan ante los eventos publicados por los anteriores. Los **genéricos** —*Identity and Access Management* y *Profiles and Vehicles*— resuelven necesidades comunes a cualquier plataforma de servicio. Las relaciones siguen tres patrones: proveedor/cliente entre *Parking Management* y *Reservations*, y entre *Reservations* y *Access Control*; publicación de eventos de dominio hacia los contextos de soporte; y modelo conforme en el caso de *Analytics and Reporting*, que consume la información de ocupación y movimientos tal como la publican los contextos core. La gestión de suscripciones y pagos de los planes comerciales, presente en el Landing Page, se reconoce como un subdominio de soporte previsto para una iteración posterior y por ello no forma parte del alcance modelado.
 
+La arquitectura se organiza mediante límites lógicos del modelo de dominio dentro de una API modular, sin asumir que cada Bounded Context sea un microservicio independiente. El modelo C4 distingue contexto, contenedores y componentes ([Brown](https://c4model.com/diagrams)); los límites del dominio se definen por las responsabilidades y el significado de los términos del negocio ([Microsoft](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis)).
+
+| Área funcional | Responsabilidad |
+| --- | --- |
+| Identity & Access Management | Identidad, autenticación y autorización. |
+| Profiles & Vehicles | Información de perfiles y vehículos. |
+| Parking Management | Gestión de instalaciones y espacios. |
+| Reservations | Ciclo de vida de las reservas. |
+| Access Control | Registro de ingresos, salidas y permanencias. |
+| Monitoring & Alerts | Evaluación y gestión de alertas. |
+| Notifications | Comunicación de acontecimientos relevantes al usuario. |
+| Analytics & Reporting | Consulta de métricas y reportes operativos. |
+
+La organización física del backend incluye ExtendedFeatures para funcionalidades de soporte; la agrupación en código no implica que todos los conceptos tengan un modelo de dominio idéntico ni que existan tres servicios desplegados de manera independiente.
+
+La descomposición de seis a ocho contextos refina el alcance del diseño para distinguir responsabilidades de soporte. Esta evolución no implica por sí sola una separación física de aplicaciones o bases de datos.
+
 ### 4.6.2. Software Architecture Context Diagram
 
 El diagrama de contexto presenta EasyPark como una sola caja, rodeada por las personas que lo utilizan y los sistemas con los que intercambia información.
@@ -680,7 +697,7 @@ La solución se compone de cuatro contenedores:
 |---|---|---|
 | Landing Page | HTML5, CSS3 y JavaScript | Presentar el modelo de negocio a los dos segmentos y derivar a cada uno, mediante sus call-to-action, a la vista correspondiente de la aplicación. |
 | Web Application | Vue 3, PrimeVue, Pinia, Vue Router y vue-i18n | Ofrecer la experiencia de usuario responsiva de los dos segmentos, resolviendo las rutas según el rol autenticado. |
-| RESTful API | ASP.NET Core 8 con C# y Entity Framework Core | Concentrar la lógica de negocio de los ocho bounded contexts y exponerla como servicios REST documentados con OpenAPI y protegidos con JWT. |
+| RESTful API | ASP.NET Core 10 con C# y Entity Framework Core | Concentrar la lógica de negocio de los ocho bounded contexts y exponerla como servicios REST documentados con OpenAPI y protegidos con JWT. |
 | Base de Datos | MySQL 8 | Persistir la información de todos los bounded contexts. |
 
 La comunicación entre la Web Application y el API se realiza mediante JSON sobre HTTPS; el API accede a la base de datos a través de Entity Framework Core con el proveedor MySql.EntityFrameworkCore, y consume los dos servicios externos mediante sus API REST. La separación entre el Landing Page y la Web Application responde a la naturaleza de cada producto: el primero es un sitio estático optimizado para posicionamiento y velocidad de carga, mientras que el segundo requiere estado de sesión y actualización frecuente de datos.
@@ -697,6 +714,17 @@ Las principales decisiones de arquitectura que se reflejan en los diagramas C4, 
 | Propagar los cambios entre contextos mediante eventos de dominio y un motor de políticas en segundo plano | Arquitectura orientada a eventos (en proceso) | Alertas, notificaciones y métricas reaccionan a los movimientos y reservas sin acoplarse a los contextos que los originan. |
 | Autenticar cada solicitud con JWT de corta duración y *refresh tokens* | Autenticación sin estado (*stateless*) | El API no mantiene sesión en memoria, lo que permite escalarlo horizontalmente. |
 | Persistir todos los contextos en una sola base MySQL con tablas propias por contexto | Base de datos compartida con propiedad por contexto | Se conserva la integridad referencial y cada contexto sigue siendo dueño exclusivo de sus tablas. |
+
+**Tecnologías identificadas en la implementación.**
+
+| Componente | Tecnología | Evidencia de código |
+| --- | --- | --- |
+| RESTful API | ASP.NET Core 10 | Configuración documentada del backend |
+| Persistencia | MySQL mediante MySql.EntityFrameworkCore | Configuración documentada del backend |
+| Web Application | Vue 3 | Aplicación web |
+| Mapas | Leaflet y OpenStreetMap | Aplicación web |
+
+Fuentes: [easypark-backend](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/tree/main) y [easypark-webapp](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-webapp/tree/main).
 
 ### 4.6.4. Software Architecture Components Diagrams
 

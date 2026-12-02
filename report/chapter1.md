@@ -1,4 +1,4 @@
-﻿# Capítulo I: Introducción
+# Capítulo I: Introducción
 
 ## 1.1 Startup Profile
 
@@ -162,6 +162,8 @@ Link del canva: [https://canva.link/tmpird6tydk3ppn](https://canva.link/tmpird6t
 
 *Figura 1 (Lean UX Canvas)*
 ![Lean UX Canvas](../assets/images/uxcanva.png)
+
+**Criterios de evaluación de la propuesta de valor.** La utilidad del producto se evalúa mediante el tiempo empleado para localizar y reservar un espacio, el éxito del registro de ingreso y salida y la consistencia de la disponibilidad registrada. Estos indicadores permiten contrastar las hipótesis del Lean UX Process sin atribuir porcentajes de mejora a una medición que no se haya realizado. La integración con dispositivos IoT forma parte de la evolución prevista de la solución y no constituye por sí misma evidencia de una integración física operativa.
 
 ### 1.3 Segmentos objetivo
 

@@ -565,15 +565,17 @@ Los criterios que guiaron las decisiones de interacción fueron los siguientes:
 
 | Producto | Prototipo | Enlace |
 |---|---|---|
-| Landing Page (escritorio y teléfono) | Recorrido por las catorce secciones y verificación de los call-to-action hacia la aplicación | *(Por completar con el enlace público de Figma)* |
-| Web Application — segmento conductor | Búsqueda, detalle, reserva, cancelación, notificaciones y perfil | *(Por completar con el enlace público de Figma)* |
-| Web Application — segmento administrador | Panel de control, accesos, zonas y espacios, alertas y reportes | *(Por completar con el enlace público de Figma)* |
+| Landing Page (escritorio y teléfono) | Recorrido por las catorce secciones y verificación de los call-to-action hacia la aplicación | [Archivo de diseño del proyecto](https://www.figma.com/design/kNri7YrOA48AbqzttpgeZw/apex-code?node-id=48-3) |
+| Web Application — segmento conductor | Búsqueda, detalle, reserva, cancelación, notificaciones y perfil | [Archivo de diseño del proyecto](https://www.figma.com/design/kNri7YrOA48AbqzttpgeZw/apex-code?node-id=48-3) |
+| Web Application — segmento administrador | Panel de control, accesos, zonas y espacios, alertas y reportes | [Archivo de diseño del proyecto](https://www.figma.com/design/kNri7YrOA48AbqzttpgeZw/apex-code?node-id=48-3) |
 
 El video de demostración de los prototipos, con la explicación de los principales flujos de interacción de cada producto, se publica en Microsoft Stream y se referencia en el anexo de videos junto con la captura de video correspondiente.
 
 Link del video: [https://lix.li/gflIy](https://lix.li/gflIy)
 
 ![Web Prototyping.PNG](../assets/images/Web%20Prototyping.PNG)
+
+El archivo de Figma enlazado reúne los artefactos de diseño del proyecto. El acceso a un archivo de diseño no acredita por sí mismo la existencia de un enlace independiente a cada recorrido interactivo.
 
 ## 4.6. Domain-Driven Software Architecture
 
@@ -645,7 +647,7 @@ El siguiente cuadro resume, para cada bounded context, el módulo físico que lo
 | Reservations | `Reservations` | `Reservation` | `CreateReservationCommand`, `CancelReservationCommand`, `ExpireOverdueReservationsCommand` | Reserva confirmada, Reserva cancelada, Reserva expirada, Reserva activada, Reserva completada | Reserva vigente, Historial de reservas |
 | Access Control | `AccessControl` | `AccessMovement`, `ParkingStay` | `RegisterAccessCommand`, `RejectAccessMovementCommand`, `ReassignParkingSpotCommand` | Vehículo ingresado, Vehículo retirado, Movimiento rechazado, Permanencia excedida | Registro de entradas y salidas, Estancias activas |
 | Monitoring and Alerts | `ExtendedFeatures` | `Alert`, `AlertRule` | Configurar regla de alerta, Resolver alerta | Alerta emitida, Alerta resuelta | Alertas activas por estacionamiento |
-| Analytics and Reporting | `ExtendedFeatures` | `Report`, `OccupancyMetric` | Generar reporte, Consultar métricas de ocupación | Reporte generado, Métrica registrada | Panel de control, Resumen por estacionamiento |
+| Analytics and Reporting | `ExtendedFeatures` | `Report`, `OccupancyMetric` | Generar reporte | Reporte generado, Métrica registrada | Panel de control, Resumen por estacionamiento |
 | Notifications | `ExtendedFeatures` | `Notification`, `NotificationTemplate` | Enviar aviso, Marcar aviso como leído | Aviso enviado, Aviso leído | Bandeja de notificaciones del destinatario |
 
 **Mapa de bounded contexts.** La agrupación resultante distingue los subdominios core, de soporte y genéricos, y explicita el patrón de relación entre ellos.

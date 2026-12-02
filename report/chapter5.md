@@ -749,18 +749,21 @@ El backlog del Sprint 4 cubre las tareas técnicas y de desarrollo para las epic
 
 | User Story ID | User Story Title | Work-Item / Task ID | Work-Item / Task Title | Description | Estimation (Hours) | Assigned To | Status |
 | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| US-29 | Recibir alerta por permanencia | T4-01 | Lógica y alertas de permanencia | Generar alertas automáticas en backend cuando un vehículo excede el tiempo contratado o de tolerancia. | 5 | Alexis Martín | To Do |
-| US-30 / US-31 | Consultar y resolver alertas | T4-02 | Módulo de gestión de alertas | Endpoints REST para listar alertas activas por sede y permitir al operador marcarlas como resueltas. | 6 | Alvar Córdova | To Do |
-| US-35 | Supervisar estacionamiento remotamente | T4-03 | Dashboard de supervisión remota | Implementar vistas y endpoints para supervisar el estado actual de los espacios y sectores en tiempo real. | 6 | Alvar Córdova | To Do |
-| US-36 / US-37 | Notificaciones de tiempo restante y vencimiento | T4-04 | Servicio de notificaciones | Desarrollar el servicio backend para programar y enviar avisos de tiempo restante y vencimiento de reserva. | 6 | Alexis Martín | To Do |
-| US-32 / US-33 | Reportes de ocupación y movimientos | T4-05 | Módulo de analítica y reportes | Crear endpoints y componentes gráficos para consultar reportes históricos de ocupación y flujos de vehículos. | 7 | Sergio Evangelista | To Do |
-| US-18 | Consultar datos de la reserva | T4-06 | Detalle ampliado de reserva | Exponer información detallada y estados históricos de las reservas para el panel del conductor. | 4 | Arturo Saravia | To Do |
-| US-38 / US-40 | Confirmación de ingreso y recordatorio | T4-07 | Integración de avisos operativos | Automatizar avisos de confirmación al registrar ingresos y recordatorios previos a la hora de reserva. | 5 | Cayo Negrón | To Do |
+| US-29 | Recibir alerta por permanencia | T4-01 | Lógica y alertas de permanencia | Generar alertas automáticas en backend cuando un vehículo excede el tiempo contratado o de tolerancia. | 5 | Alexis Martín | Backend verificado |
+| US-30 / US-31 | Consultar y resolver alertas | T4-02 | Módulo de gestión de alertas | Endpoints REST para listar alertas activas por sede y permitir al operador marcarlas como resueltas. | 6 | Alvar Córdova | Backend verificado |
+| US-35 | Supervisar estacionamiento remotamente | T4-03 | Dashboard de supervisión remota | Implementar vistas y endpoints para supervisar el estado actual de los espacios y sectores en tiempo real. | 6 | Alvar Córdova | Métricas verificadas en backend; vista por validar |
+| US-36 / US-37 | Notificaciones de tiempo restante y vencimiento | T4-04 | Servicio de notificaciones | Desarrollar el servicio backend para programar y enviar avisos de tiempo restante y vencimiento de reserva. | 6 | Alexis Martín | Vencimiento implementado; tiempo restante por validar |
+| US-32 / US-33 | Reportes de ocupación y movimientos | T4-05 | Módulo de analítica y reportes | Crear endpoints y componentes gráficos para consultar reportes históricos de ocupación y flujos de vehículos. | 7 | Sergio Evangelista | Backend verificado; interfaz por validar |
+| US-18 | Consultar datos de la reserva | T4-06 | Detalle ampliado de reserva | Exponer información detallada y estados históricos de las reservas para el panel del conductor. | 4 | Arturo Saravia | Contrato REST disponible |
+| US-38 / US-40 | Confirmación de ingreso y recordatorio | T4-07 | Integración de avisos operativos | Automatizar avisos de confirmación al registrar ingresos y recordatorios previos a la hora de reserva. | 5 | Cayo Negrón | Aviso de ingreso verificado; recordatorio previo por validar |
+
+Los estados del backlog distinguen la implementación documentada y la validación del backend de la comprobación integral de la interfaz. Los estados de cierre se sustentan en las [evidencias técnicas del Sprint 4](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/tree/main/docs/evidencias/sprint4); los requerimientos parcialmente verificados no se contabilizan como historias terminadas.
+
 #### 5.2.4.4 Development Evidence for Sprint Review
 
 En el Sprint 4 se consolidó y extendió la plataforma de Web Services de EasyPark (**EasyPark Platform**), desarrollada en C# con ASP.NET Core 10. El código se organiza bajo una arquitectura de monolito modular que inició en el ciclo anterior con cinco *bounded contexts* —`Iam`, `Profiles`, `ParkingManagement`, `Reservations` y `AccessControl`— y se extendió en esta iteración incorporando los tres contextos restantes: **`MonitoringAlerts`**, **`Notifications`** y **`AnalyticsReporting`**, además del núcleo transversal compartido (`Shared`).
 
-Cada contexto se divide estrictamente en las cuatro capas arquitectónicas siguiendo la estructura del proyecto de referencia del curso:
+La organización del backend aplica las siguientes responsabilidades de capa, con componentes compartidos en los módulos transversales:
 * **Domain:** Agregados, entidades, objetos de valor, comandos, consultas y contratos de repositorio.
 * **Application:** Servicios de aplicación (comandos y consultas) y fachadas Anti-Corruption Layer (ACL) para la comunicación desacoplada entre contextos.
 * **Infrastructure:** Configuración de persistencia con Entity Framework Core 10 sobre MySQL 8 y repositorios concretos.
@@ -774,7 +777,7 @@ Cada contexto se divide estrictamente en las cuatro capas arquitectónicas sigui
 ![Sprint 4 - Capture - Database Connected .jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20Database%20Connected%20.jpeg)
 ![Sprint 4 - Capture - Easypark API.jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20Easypark%20API.jpeg)
 
-
+El backend agrupa las capacidades de Monitoring and Alerts, Notifications y Analytics and Reporting en `ExtendedFeatures`. Los ocho límites conceptuales del dominio no implican ocho proyectos ni ocho servicios desplegados. La estructura física se describe en el Capítulo IV y en el [repositorio del backend](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend).
 
 #### 5.2.4.5 Execution Evidence for Sprint Review
 
@@ -794,6 +797,18 @@ Durante el Sprint 4 se completó la integración funcional end-to-end entre la W
 5. **Políticas de Privacidad y Cumplimiento:** Vista legal integrada con detalles sobre tratamiento de datos, geolocalización y cifrado de credenciales.
    ![Sprint 4 - Capture - Privacy Policy.jpeg](../assets/images/Sprint%204%20-%20Capture%20-%20Privacy%20Policy.jpeg)
 
+**Resultados registrados de verificación técnica del backend.** Los registros del Sprint 4 corresponden a pruebas automatizadas y a un entorno de ejecución con MySQL. No se extrapolan estos resultados a todas las interacciones de la interfaz ni a una prueba independiente en Render.
+
+| Verificación | Resultado registrado | Evidencia |
+| --- | --- | --- |
+| Pruebas unitarias y de integración | 79/79 aprobadas | [pruebas-automatizadas.txt](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/evidencias/sprint4/pruebas-automatizadas.txt) |
+| Recorrido E2E con MySQL 8 | 46 comprobaciones aprobadas | [e2e-mysql-flujo-completo.txt](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/evidencias/sprint4/e2e-mysql-flujo-completo.txt) |
+| Persistencia tras reinicio | 9/9 comprobaciones aprobadas | [e2e-mysql-persistencia-reinicio.txt](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/evidencias/sprint4/e2e-mysql-persistencia-reinicio.txt) |
+| Migraciones | 2 migraciones; 15 tablas de negocio y una de historial | [validacion-migraciones.txt](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/evidencias/sprint4/validacion-migraciones.txt) |
+| Auditoría NuGet | 0 paquetes vulnerables reportados tras correcciones | [dependencias-vulnerables.txt](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/evidencias/sprint4/dependencias-vulnerables.txt) |
+
+La [memoria de evidencias del Sprint 4](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/tree/main/docs/evidencias/sprint4) registra la corrección de dos vulnerabilidades altas de dependencias, la validación de las migraciones, el aislamiento de usuarios por propiedad y rol, y la evaluación automática de alertas. La [revisión de dependencias](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/SECURITY-DEPENDENCIES.md) detalla las actualizaciones efectuadas.
+
 #### 5.2.4.6 Services Documentation Evidence for Sprint Review
 El contrato completo de los ocho *bounded contexts* se encuentra documentado mediante OpenAPI 3.0.4 y publicado interactivamente a través de **Scalar** en producción:
 
@@ -807,9 +822,12 @@ El contrato completo de los ocho *bounded contexts* se encuentra documentado med
 | **Parking Management** | `/api/v1/parking-facilities`, `/api/v1/parking-spots` | GET, POST, PUT | Búsqueda georreferenciada, detalle de sedes, tarifas y gestión de espacios. |
 | **Reservations** | `/api/v1/reservations` | GET, POST, PUT | Creación de reservas con bloqueo de espacio, consulta activa y cancelación. |
 | **Access Control** | `/api/v1/access-movements`, `/api/v1/parking-stays` | GET, POST, PUT | Registro de ingresos/salidas por placa, gestión de estancias y reasignación de espacios. |
-| **Monitoring and Alerts** | `/api/v1/alerts` | GET, POST, PUT | Consulta de alertas activas por sede y resolución de incidencias de permanencia. |
-| **Notifications** | `/api/v1/notifications` | GET, PUT | Listado de notificaciones del usuario, filtrado por no leídas y marcado como leído. |
-| **Analytics and Reporting** | `/api/v1/analytics` | GET | Métricas consolidadas de ocupación en tiempo real, ingresos y reportes operativos. |
+| **Monitoring and Alerts** | `/api/v1/alert-rules`, `/api/v1/alerts` | GET, POST, PUT | Consulta de alertas activas por sede y resolución de incidencias de permanencia. |
+| **Notifications** | `/api/v1/notifications`, `/api/v1/notification-templates` | GET, POST, PUT | Listado de notificaciones del usuario, filtrado por no leídas y marcado como leído. |
+| **Analytics and Reporting** | `/api/v1/occupancy-metrics`, `/api/v1/reports` | GET, POST, PUT | Métricas consolidadas de ocupación en tiempo real, ingresos y reportes operativos. |
+
+El [inventario de 61 operaciones HTTP](https://github.com/upc-pre-202620-1asi0730-8074-ApexCode/easypark-backend/blob/main/docs/API-ENDPOINTS.md) identifica métodos, rutas, autenticación y resultados. La renovación de sesión utiliza `/api/v1/sessions/refresh`. Los registros de acceso devuelven un movimiento persistido cuyo `status` determina si se autorizó, rechazó o envió a revisión el acceso; HTTP 201 no implica necesariamente ingreso autorizado.
+
 #### 5.2.4.7 Software Deployment Evidence for Sprint Review
 Al cierre del Sprint 4, la totalidad del ecosistema de **EasyPark** se encuentra desplegado y operativo en la nube, utilizando servicios de alojamiento en la nube y comunicación segura mediante HTTPS:
 
@@ -894,16 +912,16 @@ Este registro reúne las entrevistas realizadas a conductores y administradores 
 | 8 | Administrador / operador | Diego Coartas | 12/11/2026 | 9:00  | Alexis Martin | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202517482_upc_edu_pe/IQAsyd3U-pDITIPEYZlC1OseASN4LXRnkA1mKIXptAPFyy0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=67Hj4Q | |
 
 
-El registro comprende ocho entrevistas: cuatro correspondientes a conductores y cuatro al segmento de administradores u operadores. Los comentarios documentados valoran la claridad de las tarifas, la disponibilidad de espacios y la facilidad de uso de las pantallas. Entre las mejoras sugeridas figuran reforzar los elementos visuales y facilitar la comparación por precio, distancia y disponibilidad. Las duraciones, grabaciones o respuestas que no aparecen en el registro original se mantienen sin atribuirles resultados no documentados.
+El registro contiene ocho sesiones documentadas: cuatro correspondientes a conductores y cuatro al segmento de administradores u operadores. Dos registros corresponden al mismo nombre de entrevistado, por lo que el número de sesiones no equivale al número de participantes únicos. Los comentarios documentados valoran la claridad de las tarifas, la disponibilidad de espacios y la facilidad de uso de las pantallas. Entre las mejoras sugeridas figuran reforzar los elementos visuales y facilitar la comparación por precio, distancia y disponibilidad. Las duraciones, grabaciones o respuestas que no aparecen en el registro original se mantienen sin atribuirles resultados no documentados.
 ![VI - KEVIN.png](../assets/images/VI%20-%20KEVIN.png)
 ![VI - ARISTIDES.png](../assets/images/VI%20-%20ARISTIDES.png)
 ![VI - ARTURO - DIEGO.png](../assets/images/VI%20-%20ARTURO%20-%20DIEGO.png)
 ![VI - ARTURO - UZIEL.png](../assets/images/VI%20-%20ARTURO%20-%20UZIEL.png)
 ### 5.3.3. Evaluaciones según heurísticas
 
-Se aplicará una evaluación heurística a la Web Application integrada usando las diez heurísticas de usabilidad de Jakob Nielsen. Cada hallazgo se registra con la tarea en que apareció, la heurística incumplida, su severidad (0 = no es problema, 1 = cosmético, 2 = menor, 3 = mayor, 4 = catastrófico) y la recomendación.
+La evaluación heurística registrada el 12 de noviembre de 2026 corresponde a la Web Application integrada usando las diez heurísticas de usabilidad de Jakob Nielsen. Cada hallazgo se registra con la tarea en que apareció, la heurística incumplida, su severidad (0 = no es problema, 1 = cosmético, 2 = menor, 3 = mayor, 4 = catastrófico) y la recomendación.
 
-**Carrera:** Ingeniería de Software · **Curso:** Aplicaciones Web · **Producto:** EasyPark Web Application · **Evaluador(es):** Easypark · **Fecha:** 12/11/2026
+**Carrera:** Ingeniería de Software · **Curso:** Aplicaciones Web · **Producto:** EasyPark Web Application · **Producto evaluado por:** equipo EasyPark · **Fecha:** 12/11/2026
 
 **Tareas evaluadas:** registro e inicio de sesión; perfil y vehículos; búsqueda y reserva; cancelación; gestión de sedes y espacios; registro de ingreso y salida.
 
@@ -930,7 +948,7 @@ Se aplicará una evaluación heurística a la Web Application integrada usando l
 
 **Enlace del video About-the-Product:** https://www.youtube.com/watch?v=Lp8mRXcFZK4
 
-**Objetivo:** mostrar en 3 a 5 minutos el problema, la propuesta de valor y el funcionamiento real de EasyPark con la Web Application conectada al RESTful API.
+**Propósito del video:** mostrar el problema, la propuesta de valor y el funcionamiento real de EasyPark con la Web Application conectada al RESTful API.
 
 | Escena | Duración aprox. | Contenido | Pantalla / recurso |
 | :---: | :---: | :--- | :--- |
@@ -938,24 +956,21 @@ Se aplicará una evaluación heurística a la Web Application integrada usando l
 | 2 | 0:30–1:00 | La propuesta: reserva anticipada para conductores y control digital para operadores | Landing Page (beneficios) |
 | 3 | 1:00–2:00 | Conductor: registro, vehículo, búsqueda con tarifa y disponibilidad, reserva con código | Web Application desplegada |
 | 4 | 2:00–3:15 | Operador: sede y espacios, espacio reservado, ingreso por placa, salida con importe | Web Application desplegada |
-| 5 | 3:15–3:45 | Respaldo técnico: datos guardados en MySQL y servicios documentados en Swagger | Swagger del API desplegado |
+| 5 | 3:15–3:45 | Respaldo técnico: datos guardados en MySQL y servicios documentados en Scalar | Referencia interactiva del API desplegado |
 | 6 | 3:45–4:15 | Cierre: próximos pasos y llamado a la acción | Landing Page |
 
-**Checklist antes de publicar:** audio claro; sin contraseñas, tokens ni cadenas de conexión en pantalla; servicio de Render “despierto” antes de grabar; subtítulos o texto en pantalla; URL agregada en esta sección y en el Anexo A.
 
 ## 5.5. Video About-the-Team
 
 **Enlace del video About-the-Team:** https://youtu.be/QKnrOvBO4II
 
-**Objetivo:** mostrar en 3 a 5 minutos cómo trabajó el equipo ApexCode durante el proyecto.
+**Propósito del video:** mostrar cómo trabajó el equipo ApexCode durante el proyecto.
 
 | Escena | Contenido | Responsable |
 | :---: | :--- | :--- |
 | 1 | Presentación del equipo y de la startup ApexCode | Verificado |
-| 2 | Cada integrante (30–40 s): rol, bounded context liderado y principal aporte en el Sprint 3 | Cada integrante |
+| 2 | Cada integrante (30–40 s): rol, bounded context liderado y principal aporte durante el proyecto | Cada integrante |
 | 3 | Organización: Trello, GitFlow, Conventional Commits y reuniones de planificación y revisión | Verificado |
 | 4 | Evidencia de colaboración: GitHub Insights de los repositorios | Verificado |
 | 5 | Aprendizajes y dificultades superadas | Verificado |
 | 6 | Cierre | Verificado |
-
-**Checklist:** todos los integrantes aparecen; la información coincide con 5.2.3.2 y con el Student Outcome; URL agregada en esta sección y en el Anexo A.

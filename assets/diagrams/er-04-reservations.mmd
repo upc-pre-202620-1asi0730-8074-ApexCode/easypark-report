@@ -1,0 +1,25 @@
+erDiagram
+    profiles ||--o{ reservations : "driver_profile_id"
+    vehicles ||--o{ reservations : "vehicle_id"
+    parking_facilities ||--o{ reservations : "parking_facility_id"
+    parking_spots ||--o{ reservations : "parking_spot_id"
+
+    profiles { int id PK }
+    vehicles { int id PK }
+    parking_facilities { int id PK }
+    parking_spots { int id PK }
+
+    reservations {
+        int id PK
+        varchar code UK
+        int driver_profile_id FK
+        int vehicle_id FK
+        int parking_facility_id FK
+        int parking_spot_id FK
+        datetime start_at
+        int duration_minutes
+        decimal estimated_amount
+        varchar currency
+        varchar status
+        datetime created_at
+    }

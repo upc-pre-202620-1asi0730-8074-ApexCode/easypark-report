@@ -1,0 +1,141 @@
+erDiagram
+    user_accounts ||--o| profiles : "user_account_id"
+    user_accounts ||--o{ refresh_tokens : "user_account_id"
+    user_accounts ||--o{ access_movements : "operator_id"
+    user_accounts ||--o{ notifications : "recipient_id"
+    user_accounts ||--o{ reports : "operator_id"
+
+    profiles ||--o{ vehicles : "profile_id"
+    profiles ||--o{ parking_facilities : "operator_profile_id"
+    profiles ||--o{ reservations : "driver_profile_id"
+
+    vehicles ||--o{ reservations : "vehicle_id"
+    vehicles ||--o{ access_movements : "vehicle_id"
+    vehicles ||--o{ parking_stays : "vehicle_id"
+
+    parking_facilities ||--o{ parking_spots : "facility_id"
+    parking_facilities ||--o{ reservations : "parking_facility_id"
+    parking_facilities ||--o{ access_movements : "parking_facility_id"
+    parking_facilities ||--o{ parking_stays : "parking_facility_id"
+    parking_facilities ||--o{ alert_rules : "parking_facility_id"
+    parking_facilities ||--o{ alerts : "parking_facility_id"
+    parking_facilities ||--o{ occupancy_metrics : "parking_facility_id"
+    parking_facilities ||--o{ reports : "parking_facility_id"
+
+    parking_spots ||--o{ reservations : "parking_spot_id"
+    parking_spots ||--o{ parking_stays : "parking_spot_id"
+
+    reservations ||--o{ parking_stays : "reservation_id"
+    reservations ||--o{ notifications : "reservation_id"
+
+    access_movements ||--o| parking_stays : "entry/exit_movement_id"
+    access_movements ||--o{ alerts : "access_movement_id"
+
+    parking_stays ||--o{ alerts : "parking_stay_id"
+    parking_stays ||--o{ notifications : "parking_stay_id"
+
+    alerts ||--o{ notifications : "alert_id"
+    notification_templates ||--o{ notifications : "notification_template_id"
+
+    user_accounts {
+        int id PK
+        varchar email UK
+        varchar role
+        varchar status
+    }
+    refresh_tokens {
+        int id PK
+        int user_account_id FK
+        varchar token_hash UK
+    }
+    profiles {
+        int id PK
+        int user_account_id FK
+        varchar first_name
+        varchar last_name
+        varchar company_name
+        varchar job_title
+    }
+    vehicles {
+        int id PK
+        int profile_id FK
+        varchar plate_number UK
+        varchar vehicle_type
+    }
+    parking_facilities {
+        int id PK
+        int operator_profile_id FK
+        varchar name
+        varchar status
+        decimal hourly_rate
+    }
+    parking_spots {
+        int id PK
+        int facility_id FK
+        varchar code
+        varchar spot_type
+        varchar status
+        int version
+    }
+    reservations {
+        int id PK
+        varchar code UK
+        int driver_profile_id FK
+        int vehicle_id FK
+        int parking_facility_id FK
+        int parking_spot_id FK
+        varchar status
+    }
+    access_movements {
+        int id PK
+        int parking_facility_id FK
+        int vehicle_id FK
+        int operator_id FK
+        varchar movement_type
+        varchar status
+    }
+    parking_stays {
+        int id PK
+        int parking_facility_id FK
+        int parking_spot_id FK
+        int vehicle_id FK
+        int reservation_id FK
+        int entry_movement_id FK
+        int exit_movement_id FK
+    }
+    alert_rules {
+        int id PK
+        int parking_facility_id FK
+        varchar alert_type
+        int threshold
+    }
+    alerts {
+        int id PK
+        int parking_facility_id FK
+        varchar alert_type
+        varchar status
+    }
+    occupancy_metrics {
+        int id PK
+        int parking_facility_id FK
+        datetime measured_at
+        decimal occupancy_rate
+    }
+    reports {
+        int id PK
+        int parking_facility_id FK
+        int operator_id FK
+        varchar report_type
+    }
+    notification_templates {
+        int id PK
+        varchar type
+        varchar locale
+    }
+    notifications {
+        int id PK
+        int recipient_id FK
+        int notification_template_id FK
+        varchar channel
+        varchar status
+    }

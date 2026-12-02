@@ -1,0 +1,34 @@
+erDiagram
+    user_accounts ||--o{ notifications : "recipient_id"
+    notification_templates ||--o{ notifications : "notification_template_id"
+    reservations ||--o{ notifications : "reservation_id (nullable)"
+    parking_stays ||--o{ notifications : "parking_stay_id (nullable)"
+    alerts ||--o{ notifications : "alert_id (nullable)"
+
+    user_accounts { int id PK }
+    reservations { int id PK }
+    parking_stays { int id PK }
+    alerts { int id PK }
+
+    notification_templates {
+        int id PK
+        varchar type
+        varchar locale
+        varchar title_template
+        varchar body_template
+    }
+    notifications {
+        int id PK
+        int recipient_id FK
+        int notification_template_id FK
+        int reservation_id FK "nullable"
+        int parking_stay_id FK "nullable"
+        int alert_id FK "nullable"
+        varchar title
+        varchar message
+        varchar channel
+        varchar status
+        datetime created_at
+        datetime sent_at "nullable"
+        datetime read_at "nullable"
+    }

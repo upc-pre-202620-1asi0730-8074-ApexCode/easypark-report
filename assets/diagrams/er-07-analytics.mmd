@@ -1,0 +1,36 @@
+erDiagram
+    parking_facilities ||--o{ occupancy_metrics : "parking_facility_id"
+    parking_facilities ||--o{ reports : "parking_facility_id"
+    user_accounts ||--o{ reports : "operator_id"
+
+    parking_facilities { int id PK }
+    user_accounts { int id PK }
+
+    occupancy_metrics {
+        int id PK
+        int parking_facility_id FK
+        datetime measured_at
+        int total_spots
+        int occupied_spots
+        int reserved_spots
+        int out_of_service_spots
+        decimal occupancy_percent
+        decimal occupancy_rate
+        int entry_count
+        int exit_count
+        decimal average_stay_minutes
+        decimal revenue
+        varchar currency
+    }
+    reports {
+        int id PK
+        int parking_facility_id FK
+        int operator_id FK
+        varchar report_type
+        datetime period_start
+        datetime period_end
+        datetime generated_at
+        int total_movements
+        int completed_stays
+        decimal revenue
+    }

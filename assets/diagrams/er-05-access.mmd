@@ -1,0 +1,41 @@
+erDiagram
+    parking_facilities ||--o{ access_movements : "parking_facility_id"
+    vehicles ||--o{ access_movements : "vehicle_id"
+    user_accounts ||--o{ access_movements : "operator_id"
+    parking_facilities ||--o{ parking_stays : "parking_facility_id"
+    parking_spots ||--o{ parking_stays : "parking_spot_id"
+    vehicles ||--o{ parking_stays : "vehicle_id"
+    reservations ||--o{ parking_stays : "reservation_id (nullable)"
+    access_movements ||--o| parking_stays : "entry_movement_id / exit_movement_id"
+
+    parking_facilities { int id PK }
+    parking_spots { int id PK }
+    vehicles { int id PK }
+    user_accounts { int id PK }
+    reservations { int id PK }
+
+    access_movements {
+        int id PK
+        int parking_facility_id FK
+        int vehicle_id FK
+        varchar plate_number
+        int operator_id FK
+        varchar movement_type
+        varchar registration_method
+        varchar status
+        datetime occurred_at
+        varchar note "nullable"
+    }
+    parking_stays {
+        int id PK
+        int parking_facility_id FK
+        int parking_spot_id FK
+        int vehicle_id FK
+        int reservation_id FK "nullable"
+        int entry_movement_id FK "UK"
+        int exit_movement_id FK "nullable UK"
+        decimal charged_amount "nullable"
+        varchar currency
+        datetime started_at
+        datetime ended_at "nullable"
+    }

@@ -1,0 +1,20 @@
+erDiagram
+    user_accounts ||--o{ refresh_tokens : "user_account_id"
+
+    user_accounts {
+        int id PK
+        varchar email UK
+        varchar password_hash
+        varchar role
+        varchar status
+        datetime created_at
+        datetime last_login_at "nullable"
+    }
+    refresh_tokens {
+        int id PK
+        int user_account_id FK
+        varchar token_hash UK
+        datetime created_at
+        datetime expires_at
+        datetime revoked_at "nullable"
+    }

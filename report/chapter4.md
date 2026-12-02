@@ -569,7 +569,7 @@ Los criterios que guiaron las decisiones de interacción fueron los siguientes:
 | Web Application — segmento conductor | Búsqueda, detalle, reserva, cancelación, notificaciones y perfil | [Archivo de diseño del proyecto](https://www.figma.com/design/kNri7YrOA48AbqzttpgeZw/apex-code?node-id=48-3) |
 | Web Application — segmento administrador | Panel de control, accesos, zonas y espacios, alertas y reportes | [Archivo de diseño del proyecto](https://www.figma.com/design/kNri7YrOA48AbqzttpgeZw/apex-code?node-id=48-3) |
 
-El video de demostración de los prototipos, con la explicación de los principales flujos de interacción de cada producto, se publica en Microsoft Stream y se referencia en el anexo de videos junto con la captura de video correspondiente.
+El archivo de diseño reúne los artefactos de interfaz de la Landing Page y la Web Application. Los enlaces identifican el archivo compartido cuando no se dispone de un punto de inicio independiente del prototipo.
 
 Link del video: [https://lix.li/gflIy](https://lix.li/gflIy)
 

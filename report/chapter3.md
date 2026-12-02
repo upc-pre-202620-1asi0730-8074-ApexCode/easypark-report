@@ -1,563 +1,60 @@
-﻿# Capítulo III: Requirements Specification
+# Capítulo III: Requirements Specification
 
 ## 3.1. User Stories
 
-### US01 - Buscar estacionamientos por ubicación
 
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US01 |
-| **Epic ID** | EP-01 |
-| **Título** | Buscar estacionamientos por ubicación |
-| **Descripción** | Como conductor, quiero buscar estacionamientos según una ubicación para encontrar alternativas cercanas a mi destino. |
-| **Criterio de aceptación 1** | **Given** que existen estacionamientos registrados relacionados con la ubicación ingresada, **When** el conductor realiza la búsqueda indicando una ubicación, **Then** EasyPark muestra los estacionamientos encontrados. |
-| **Criterio de aceptación 2** | **Given** que no existen estacionamientos relacionados con la ubicación ingresada, **When** el conductor realiza la búsqueda, **Then** EasyPark informa que no se encontraron resultados. |
-
-### US02 - Consultar estacionamientos disponibles
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US02 |
-| **Epic ID** | EP-01 |
-| **Título** | Consultar estacionamientos disponibles |
-| **Descripción** | Como conductor, quiero consultar estacionamientos disponibles para reducir el tiempo dedicado a buscar un espacio. |
-| **Criterio de aceptación 1** | **Given** que existen estacionamientos con al menos un espacio disponible, **When** el conductor consulta los estacionamientos disponibles, **Then** EasyPark muestra los establecimientos que actualmente poseen disponibilidad. |
-| **Criterio de aceptación 2** | **Given** que ningún estacionamiento posee espacios disponibles, **When** el conductor realiza la consulta, **Then** EasyPark informa que actualmente no existen estacionamientos disponibles. |
-
-### US03 - Consultar disponibilidad de espacios
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US03 |
-| **Epic ID** | EP-01 |
-| **Título** | Consultar disponibilidad de espacios |
-| **Descripción** | Como conductor, quiero conocer la disponibilidad de espacios para decidir si dirigirme al estacionamiento. |
-| **Criterio de aceptación 1** | **Given** que el estacionamiento seleccionado posee espacios registrados, **When** el conductor consulta su disponibilidad, **Then** EasyPark muestra la cantidad de espacios disponibles. |
-| **Criterio de aceptación 2** | **Given** que todos los espacios del estacionamiento se encuentran ocupados, **When** el conductor consulta su disponibilidad, **Then** EasyPark muestra que existen cero espacios disponibles. |
-| **Criterio de aceptación 3** | **Given** que se registra correctamente el ingreso o salida de un vehículo, **When** cambia la ocupación del estacionamiento, **Then** EasyPark actualiza la cantidad de espacios disponibles. |
-
-### US04 - Consultar tarifas
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US04 |
-| **Epic ID** | EP-01 |
-| **Título** | Consultar tarifas |
-| **Descripción** | Como conductor, quiero conocer las tarifas para evaluar el costo antes de utilizar un estacionamiento. |
-| **Criterio de aceptación 1** | **Given** que el estacionamiento posee tarifas registradas, **When** el conductor consulta su información, **Then** EasyPark muestra las tarifas vigentes del establecimiento. |
-| **Criterio de aceptación 2** | **Given** que la tarifa de un estacionamiento ha sido actualizada, **When** el conductor vuelve a consultarla, **Then** EasyPark muestra la tarifa vigente. |
-
-### US05 - Consultar ubicación
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US05 |
-| **Epic ID** | EP-01 |
-| **Título** | Consultar ubicación |
-| **Descripción** | Como conductor, quiero conocer la ubicación del estacionamiento para evaluar su cercanía a mi destino. |
-| **Criterio de aceptación 1** | **Given** que el estacionamiento posee una ubicación registrada, **When** el conductor consulta su información, **Then** EasyPark muestra la ubicación correspondiente. |
-| **Criterio de aceptación 2** | **Given** que el estacionamiento no posee información de ubicación disponible, **When** el conductor realiza la consulta, **Then** EasyPark informa que dicha información no está disponible. |
-
-### US06 - Consultar características del estacionamiento
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US06 |
-| **Epic ID** | EP-01 |
-| **Título** | Consultar características del estacionamiento |
-| **Descripción** | Como conductor, quiero conocer las características de un estacionamiento para elegir una alternativa adecuada. |
-| **Criterio de aceptación 1** | **Given** que el estacionamiento posee características registradas, **When** el conductor consulta su información, **Then** EasyPark muestra las características disponibles del establecimiento. |
-| **Criterio de aceptación 2** | **Given** que las características del estacionamiento han sido modificadas, **When** el conductor vuelve a consultarlas, **Then** EasyPark muestra la información actualizada. |
-
-### US07 - Filtrar por disponibilidad
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US07 |
-| **Epic ID** | EP-01 |
-| **Título** | Filtrar por disponibilidad |
-| **Descripción** | Como conductor, quiero filtrar estacionamientos con espacios disponibles para evitar revisar establecimientos ocupados. |
-| **Criterio de aceptación 1** | **Given** que la búsqueda contiene estacionamientos disponibles y ocupados, **When** el conductor aplica el filtro de disponibilidad, **Then** EasyPark muestra únicamente los estacionamientos que poseen espacios disponibles. |
-| **Criterio de aceptación 2** | **Given** que ningún estacionamiento cumple con el filtro de disponibilidad, **When** el conductor aplica el filtro, **Then** EasyPark informa que no existen resultados. |
-
-### US08 - Filtrar por tarifa
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US08 |
-| **Epic ID** | EP-01 |
-| **Título** | Filtrar por tarifa |
-| **Descripción** | Como conductor, quiero filtrar estacionamientos según su tarifa para encontrar alternativas acordes con mi presupuesto. |
-| **Criterio de aceptación 1** | **Given** que existen estacionamientos con diferentes tarifas, **When** el conductor establece un rango de tarifa y aplica el filtro, **Then** EasyPark muestra únicamente los estacionamientos cuya tarifa se encuentra dentro del rango indicado. |
-| **Criterio de aceptación 2** | **Given** que ningún estacionamiento posee una tarifa dentro del rango seleccionado, **When** el conductor aplica el filtro, **Then** EasyPark informa que no existen resultados. |
-
-### US09 - Ordenar por cercanía
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US09 |
-| **Epic ID** | EP-01 |
-| **Título** | Ordenar por cercanía |
-| **Descripción** | Como conductor, quiero ordenar estacionamientos según su cercanía para encontrar rápidamente los más próximos. |
-| **Criterio de aceptación 1** | **Given** que existen varios estacionamientos con información de ubicación, **When** el conductor selecciona la opción de ordenar por cercanía, **Then** EasyPark presenta los estacionamientos desde el más cercano hasta el más lejano. |
-| **Criterio de aceptación 2** | **Given** que un estacionamiento no posee información suficiente para determinar su cercanía, **When** se realiza el ordenamiento, **Then** EasyPark evita utilizar dicho estacionamiento para calcular la proximidad. |
-
-### US10 - Comparar estacionamientos
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US10 |
-| **Epic ID** | EP-01 |
-| **Título** | Comparar estacionamientos |
-| **Descripción** | Como conductor, quiero comparar estacionamientos para seleccionar la alternativa que mejor se adapte a mis necesidades. |
-| **Criterio de aceptación 1** | **Given** que existen varios estacionamientos disponibles para consultar, **When** el conductor compara sus opciones, **Then** EasyPark proporciona información comparable de disponibilidad, tarifa y ubicación. |
-| **Criterio de aceptación 2** | **Given** que alguno de los estacionamientos no posee determinada información, **When** el conductor realiza la comparación, **Then** EasyPark identifica los datos que no se encuentran disponibles. |
-
-### US11 - Reservar espacio
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US11 |
-| **Epic ID** | EP-02 |
-| **Título** | Reservar espacio |
-| **Descripción** | Como conductor, quiero reservar un espacio para tener mayor certeza de encontrar estacionamiento al llegar. |
-| **Criterio de aceptación 1** | **Given** que existe disponibilidad para el periodo seleccionado, **When** el conductor confirma la reserva, **Then** EasyPark registra la reserva correctamente. |
-| **Criterio de aceptación 2** | **Given** que no existen espacios disponibles para el periodo seleccionado, **When** el conductor intenta confirmar la reserva, **Then** EasyPark impide registrarla e informa que no existe disponibilidad. |
-| **Criterio de aceptación 3** | **Given** que los datos requeridos para realizar la reserva están incompletos, **When** el conductor intenta confirmarla, **Then** EasyPark impide registrar la reserva hasta completar la información requerida. |
-
-### US12 - Consultar reserva activa
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US12 |
-| **Epic ID** | EP-02 |
-| **Título** | Consultar reserva activa |
-| **Descripción** | Como conductor, quiero consultar mi reserva para comprobar que continúa vigente. |
-| **Criterio de aceptación 1** | **Given** que el conductor posee una reserva activa, **When** consulta sus reservas activas, **Then** EasyPark muestra la reserva vigente. |
-| **Criterio de aceptación 2** | **Given** que el conductor no posee reservas activas, **When** realiza la consulta, **Then** EasyPark informa que actualmente no posee reservas activas. |
-
-### US13 - Cancelar reserva
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US13 |
-| **Epic ID** | EP-02 |
-| **Título** | Cancelar reserva |
-| **Descripción** | Como conductor, quiero cancelar una reserva que ya no utilizaré para liberar el espacio. |
-| **Criterio de aceptación 1** | **Given** que existe una reserva activa que puede ser cancelada, **When** el conductor confirma su cancelación, **Then** EasyPark cambia el estado de la reserva a cancelada y libera la disponibilidad asociada. |
-| **Criterio de aceptación 2** | **Given** que la reserva ya se encuentra cancelada o finalizada, **When** el conductor intenta cancelarla, **Then** EasyPark rechaza la operación e informa que la reserva no puede cancelarse. |
-
-### US14 - Recibir confirmación de reserva
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US14 |
-| **Epic ID** | EP-02 |
-| **Título** | Recibir confirmación de reserva |
-| **Descripción** | Como conductor, quiero recibir una confirmación de mi reserva para saber que fue registrada correctamente. |
-| **Criterio de aceptación 1** | **Given** que una reserva se registra correctamente, **When** finaliza el proceso de reserva, **Then** EasyPark genera una confirmación indicando que la reserva fue registrada. |
-| **Criterio de aceptación 2** | **Given** que la reserva no pudo registrarse, **When** finaliza el intento, **Then** EasyPark informa que la operación no fue confirmada. |
-
-### US15 - Consultar historial de reservas
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US15 |
-| **Epic ID** | EP-02 |
-| **Título** | Consultar historial de reservas |
-| **Descripción** | Como conductor, quiero consultar mis reservas anteriores para revisar los estacionamientos que he utilizado. |
-| **Criterio de aceptación 1** | **Given** que el conductor posee reservas anteriores, **When** consulta su historial, **Then** EasyPark muestra los registros de sus reservas anteriores. |
-| **Criterio de aceptación 2** | **Given** que el conductor no posee reservas anteriores, **When** consulta su historial, **Then** EasyPark informa que no existen registros disponibles. |
-
-### US16 - Consultar estado de reserva
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US16 |
-| **Epic ID** | EP-02 |
-| **Título** | Consultar estado de reserva |
-| **Descripción** | Como conductor, quiero conocer el estado de mi reserva para saber si continúa activa, fue cancelada o finalizó. |
-| **Criterio de aceptación 1** | **Given** que existe una reserva registrada, **When** el conductor consulta su estado, **Then** EasyPark muestra si la reserva se encuentra activa, cancelada o finalizada. |
-| **Criterio de aceptación 2** | **Given** que el estado de la reserva ha cambiado, **When** el conductor vuelve a consultarla, **Then** EasyPark muestra el estado actualizado. |
-
-### US17 - Validar disponibilidad antes de reservar
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US17 |
-| **Epic ID** | EP-02 |
-| **Título** | Validar disponibilidad antes de reservar |
-| **Descripción** | Como conductor, quiero verificar que exista disponibilidad antes de confirmar una reserva para evitar inconsistencias. |
-| **Criterio de aceptación 1** | **Given** que existen espacios disponibles para el periodo seleccionado, **When** el conductor solicita continuar con la reserva, **Then** EasyPark permite continuar con el proceso. |
-| **Criterio de aceptación 2** | **Given** que ya no existen espacios disponibles para el periodo seleccionado, **When** EasyPark valida la disponibilidad antes de confirmar, **Then** impide registrar la reserva e informa al conductor que no existe disponibilidad. |
-
-### US18 - Consultar datos de la reserva
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US18 |
-| **Epic ID** | EP-02 |
-| **Título** | Consultar datos de la reserva |
-| **Descripción** | Como conductor, quiero consultar los datos de mi reserva para conocer las condiciones asociadas. |
-| **Criterio de aceptación 1** | **Given** que existe una reserva registrada, **When** el conductor consulta su detalle, **Then** EasyPark muestra el estacionamiento, estado y periodo asociados a la reserva. |
-| **Criterio de aceptación 2** | **Given** que la reserva solicitada no existe, **When** el conductor intenta consultar sus datos, **Then** EasyPark informa que no se encontró el registro. |
-
-### US19 - Registrar ingreso de vehículo
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US19 |
-| **Epic ID** | EP-03 |
-| **Título** | Registrar ingreso de vehículo |
-| **Descripción** | Como administrador, quiero registrar el ingreso de un vehículo para mantener actualizada la ocupación. |
-| **Criterio de aceptación 1** | **Given** que existe capacidad disponible en el estacionamiento, **When** el administrador registra un ingreso válido, **Then** EasyPark almacena el movimiento de ingreso. |
-| **Criterio de aceptación 2** | **Given** que el ingreso fue registrado correctamente, **When** finaliza la operación, **Then** EasyPark actualiza la ocupación del estacionamiento. |
-| **Criterio de aceptación 3** | **Given** que no existen espacios disponibles, **When** el administrador intenta registrar un nuevo ingreso, **Then** EasyPark impide completar la operación e informa que el estacionamiento no posee disponibilidad. |
-
-### US20 - Registrar salida de vehículo
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US20 |
-| **Epic ID** | EP-03 |
-| **Título** | Registrar salida de vehículo |
-| **Descripción** | Como administrador, quiero registrar la salida de un vehículo para liberar el espacio utilizado. |
-| **Criterio de aceptación 1** | **Given** que el vehículo posee un ingreso activo, **When** el administrador registra su salida, **Then** EasyPark almacena el movimiento de salida. |
-| **Criterio de aceptación 2** | **Given** que la salida fue registrada correctamente, **When** finaliza la operación, **Then** EasyPark libera el espacio asociado y actualiza la ocupación. |
-| **Criterio de aceptación 3** | **Given** que el vehículo no posee un ingreso activo, **When** el administrador intenta registrar su salida, **Then** EasyPark rechaza la operación e informa que no existe un ingreso activo asociado. |
-
-### US21 - Consultar ocupación actual
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US21 |
-| **Epic ID** | EP-03 |
-| **Título** | Consultar ocupación actual |
-| **Descripción** | Como administrador, quiero conocer la ocupación actual para saber cuántos espacios se encuentran disponibles. |
-| **Criterio de aceptación 1** | **Given** que existen espacios y movimientos registrados, **When** el administrador consulta la ocupación actual, **Then** EasyPark muestra la cantidad de espacios disponibles y ocupados. |
-| **Criterio de aceptación 2** | **Given** que se registra correctamente un nuevo ingreso o salida, **When** cambia la ocupación, **Then** EasyPark actualiza la información disponible para futuras consultas. |
-
-### US22 - Consultar vehículo estacionado
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US22 |
-| **Epic ID** | EP-03 |
-| **Título** | Consultar vehículo estacionado |
-| **Descripción** | Como administrador, quiero consultar un vehículo para conocer su ingreso y permanencia. |
-| **Criterio de aceptación 1** | **Given** que el vehículo posee un ingreso activo, **When** el administrador realiza su consulta, **Then** EasyPark muestra la información registrada sobre su ingreso y permanencia. |
-| **Criterio de aceptación 2** | **Given** que el vehículo no posee un ingreso activo, **When** el administrador realiza la consulta, **Then** EasyPark informa que el vehículo no se encuentra registrado como estacionado. |
-
-### US23 - Registrar espacios
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US23 |
-| **Epic ID** | EP-03 |
-| **Título** | Registrar espacios |
-| **Descripción** | Como administrador, quiero registrar los espacios de mi estacionamiento para mantener control sobre su capacidad. |
-| **Criterio de aceptación 1** | **Given** que el administrador proporciona los datos requeridos para un nuevo espacio, **When** confirma su registro, **Then** EasyPark incorpora el espacio al estacionamiento. |
-| **Criterio de aceptación 2** | **Given** que el espacio ya se encuentra registrado, **When** el administrador intenta registrarlo nuevamente, **Then** EasyPark rechaza el registro duplicado. |
-
-### US24 - Actualizar estado de espacio
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US24 |
-| **Epic ID** | EP-03 |
-| **Título** | Actualizar estado de espacio |
-| **Descripción** | Como administrador, quiero actualizar el estado de un espacio para reflejar correctamente su condición. |
-| **Criterio de aceptación 1** | **Given** que existe un espacio registrado, **When** el administrador selecciona un nuevo estado válido y confirma el cambio, **Then** EasyPark almacena el nuevo estado del espacio. |
-| **Criterio de aceptación 2** | **Given** que el cambio de estado solicitado no es válido, **When** el administrador intenta actualizar el espacio, **Then** EasyPark rechaza la operación y conserva su estado anterior. |
-
-### US25 - Gestionar zonas
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US25 |
-| **Epic ID** | EP-03 |
-| **Título** | Gestionar zonas |
-| **Descripción** | Como administrador, quiero organizar los espacios por zonas para distribuir mejor los vehículos. |
-| **Criterio de aceptación 1** | **Given** que existen espacios registrados, **When** el administrador los asigna a una zona, **Then** EasyPark conserva la asociación entre los espacios y la zona seleccionada. |
-| **Criterio de aceptación 2** | **Given** que una zona existente es modificada, **When** el administrador guarda los cambios, **Then** EasyPark actualiza las asociaciones correspondientes. |
-
-### US26 - Clasificar espacios según tipo de usuario
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US26 |
-| **Epic ID** | EP-03 |
-| **Título** | Clasificar espacios según tipo de usuario |
-| **Descripción** | Como administrador, quiero clasificar espacios según el tipo de usuario para mantener organizada su distribución. |
-| **Criterio de aceptación 1** | **Given** que existe un espacio registrado, **When** el administrador le asigna un tipo de usuario válido, **Then** EasyPark guarda la clasificación seleccionada. |
-| **Criterio de aceptación 2** | **Given** que un espacio ya posee una clasificación, **When** el administrador modifica el tipo de usuario asociado, **Then** EasyPark actualiza la clasificación. |
-
-### US27 - Reasignar vehículo
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US27 |
-| **Epic ID** | EP-03 |
-| **Título** | Reasignar vehículo |
-| **Descripción** | Como administrador, quiero reasignar un vehículo a otro espacio para resolver cambios operativos. |
-| **Criterio de aceptación 1** | **Given** que el vehículo se encuentra estacionado y existe otro espacio disponible, **When** el administrador confirma la reasignación, **Then** EasyPark actualiza el espacio asociado al vehículo. |
-| **Criterio de aceptación 2** | **Given** que el espacio seleccionado para la reasignación se encuentra ocupado, **When** el administrador intenta confirmar el cambio, **Then** EasyPark rechaza la operación. |
-
-### US28 - Consultar historial de movimientos
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US28 |
-| **Epic ID** | EP-03 |
-| **Título** | Consultar historial de movimientos |
-| **Descripción** | Como administrador, quiero consultar ingresos y salidas anteriores para disponer de un registro confiable de la operación. |
-| **Criterio de aceptación 1** | **Given** que existen movimientos registrados, **When** el administrador consulta el historial, **Then** EasyPark muestra los ingresos y salidas almacenados. |
-| **Criterio de aceptación 2** | **Given** que el administrador selecciona un periodo de consulta, **When** solicita visualizar el historial, **Then** EasyPark muestra únicamente los movimientos pertenecientes al periodo seleccionado. |
-| **Criterio de aceptación 3** | **Given** que no existen movimientos en el periodo seleccionado, **When** el administrador realiza la consulta, **Then** EasyPark informa que no existen registros para dicho periodo. |
-
-### US29 - Recibir alerta por permanencia
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US29 |
-| **Epic ID** | EP-04 |
-| **Título** | Recibir alerta por permanencia |
-| **Descripción** | Como administrador, quiero conocer cuando un vehículo excede el tiempo establecido para detectar situaciones irregulares. |
-| **Criterio de aceptación 1** | **Given** que un vehículo permanece en el estacionamiento por más tiempo del establecido, **When** EasyPark detecta que se excedió dicho límite, **Then** genera una alerta de permanencia. |
-| **Criterio de aceptación 2** | **Given** que el vehículo todavía no supera el tiempo establecido, **When** EasyPark evalúa su permanencia, **Then** no genera una alerta. |
-
-### US30 - Consultar alertas activas
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US30 |
-| **Epic ID** | EP-04 |
-| **Título** | Consultar alertas activas |
-| **Descripción** | Como administrador, quiero consultar las alertas activas para identificar situaciones que requieren atención. |
-| **Criterio de aceptación 1** | **Given** que existen alertas pendientes, **When** el administrador consulta las alertas activas, **Then** EasyPark muestra las alertas que todavía requieren atención. |
-| **Criterio de aceptación 2** | **Given** que no existen alertas pendientes, **When** el administrador realiza la consulta, **Then** EasyPark informa que no existen alertas activas. |
-
-### US31 - Resolver alerta
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US31 |
-| **Epic ID** | EP-04 |
-| **Título** | Resolver alerta |
-| **Descripción** | Como administrador, quiero marcar una alerta como resuelta para mantener actualizado el seguimiento de incidencias. |
-| **Criterio de aceptación 1** | **Given** que existe una alerta activa, **When** el administrador confirma que fue resuelta, **Then** EasyPark cambia su estado a resuelta. |
-| **Criterio de aceptación 2** | **Given** que una alerta ya se encuentra resuelta, **When** el administrador vuelve a consultarla, **Then** EasyPark conserva y muestra su estado como resuelta. |
-
-### US32 - Consultar reporte de ocupación
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US32 |
-| **Epic ID** | EP-04 |
-| **Título** | Consultar reporte de ocupación |
-| **Descripción** | Como administrador, quiero consultar reportes de ocupación para analizar el uso de los espacios. |
-| **Criterio de aceptación 1** | **Given** que existen datos de ocupación registrados para el periodo seleccionado, **When** el administrador solicita el reporte, **Then** EasyPark muestra la información de ocupación correspondiente al periodo. |
-| **Criterio de aceptación 2** | **Given** que no existen datos de ocupación para el periodo seleccionado, **When** el administrador solicita el reporte, **Then** EasyPark informa que no existen datos disponibles. |
-
-### US33 - Consultar reporte de movimientos
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US33 |
-| **Epic ID** | EP-04 |
-| **Título** | Consultar reporte de movimientos |
-| **Descripción** | Como administrador, quiero consultar reportes de ingresos y salidas para analizar el flujo de vehículos. |
-| **Criterio de aceptación 1** | **Given** que existen ingresos y salidas registrados, **When** el administrador solicita el reporte de movimientos, **Then** EasyPark muestra los movimientos correspondientes. |
-| **Criterio de aceptación 2** | **Given** que el administrador selecciona un periodo determinado, **When** genera el reporte, **Then** EasyPark considera únicamente los movimientos registrados dentro de dicho periodo. |
-| **Criterio de aceptación 3** | **Given** que no existen movimientos para el periodo seleccionado, **When** el administrador genera el reporte, **Then** EasyPark informa que no existen datos disponibles. |
-
-### US34 - Consultar tiempos de permanencia
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US34 |
-| **Epic ID** | EP-04 |
-| **Título** | Consultar tiempos de permanencia |
-| **Descripción** | Como administrador, quiero consultar los tiempos de permanencia para comprender cuánto utilizan los clientes el estacionamiento. |
-| **Criterio de aceptación 1** | **Given** que existen ingresos y salidas registrados para los vehículos, **When** el administrador consulta los tiempos de permanencia, **Then** EasyPark muestra la duración correspondiente a cada estancia registrada. |
-| **Criterio de aceptación 2** | **Given** que un vehículo todavía se encuentra dentro del estacionamiento, **When** el administrador consulta su permanencia, **Then** EasyPark muestra su tiempo de permanencia actual. |
-
-### US35 - Supervisar estacionamiento remotamente
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US35 |
-| **Epic ID** | EP-04 |
-| **Título** | Supervisar estacionamiento remotamente |
-| **Descripción** | Como administrador, quiero consultar el estado del estacionamiento sin estar presente físicamente para mantener el control de la operación. |
-| **Criterio de aceptación 1** | **Given** que existe información operativa registrada, **When** el administrador consulta remotamente el estado del estacionamiento, **Then** EasyPark muestra la ocupación y los movimientos vigentes. |
-| **Criterio de aceptación 2** | **Given** que se registra un nuevo ingreso o salida, **When** el administrador vuelve a consultar el estado del estacionamiento, **Then** EasyPark muestra la información operativa actualizada. |
-
-### US36 - Notificación de tiempo restante
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US36 |
-| **Epic ID** | EP-05 |
-| **Título** | Notificación de tiempo restante |
-| **Descripción** | Como conductor, quiero conocer el tiempo restante de mi estacionamiento para evitar exceder el periodo previsto. |
-| **Criterio de aceptación 1** | **Given** que el conductor posee una estancia activa y se aproxima el final del periodo establecido, **When** se cumple la condición configurada para realizar el aviso, **Then** EasyPark genera una notificación de tiempo restante. |
-| **Criterio de aceptación 2** | **Given** que todavía no se cumple la condición para enviar el aviso, **When** EasyPark evalúa la estancia activa, **Then** no genera la notificación de tiempo restante. |
-
-### US37 - Notificación de vencimiento
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US37 |
-| **Epic ID** | EP-05 |
-| **Título** | Notificación de vencimiento |
-| **Descripción** | Como conductor, quiero recibir un aviso cuando finalice mi periodo para evitar inconvenientes adicionales. |
-| **Criterio de aceptación 1** | **Given** que el conductor posee una estancia activa, **When** se alcanza el final del periodo establecido, **Then** EasyPark genera una notificación de vencimiento. |
-| **Criterio de aceptación 2** | **Given** que la estancia finalizó antes del vencimiento originalmente previsto, **When** se alcanza la hora que había sido establecida como vencimiento, **Then** EasyPark no genera una nueva notificación. |
-
-### US38 - Confirmación de ingreso
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US38 |
-| **Epic ID** | EP-05 |
-| **Título** | Confirmación de ingreso |
-| **Descripción** | Como conductor, quiero recibir confirmación de mi ingreso para saber que mi vehículo fue registrado correctamente. |
-| **Criterio de aceptación 1** | **Given** que el ingreso del vehículo se registra correctamente, **When** finaliza el registro, **Then** EasyPark genera una confirmación de ingreso para el conductor. |
-| **Criterio de aceptación 2** | **Given** que el ingreso no pudo ser registrado, **When** finaliza el intento, **Then** EasyPark informa que el ingreso no fue confirmado. |
-
-### US39 - Confirmación de salida
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US39 |
-| **Epic ID** | EP-05 |
-| **Título** | Confirmación de salida |
-| **Descripción** | Como conductor, quiero recibir confirmación de mi salida para saber que mi permanencia finalizó correctamente. |
-| **Criterio de aceptación 1** | **Given** que la salida del vehículo se registra correctamente, **When** finaliza el registro, **Then** EasyPark genera una confirmación de salida para el conductor. |
-| **Criterio de aceptación 2** | **Given** que no existe una estancia activa asociada al vehículo, **When** se intenta registrar su salida, **Then** EasyPark informa que la operación no puede completarse. |
-
-### US40 - Recordatorio de reserva
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US40 |
-| **Epic ID** | EP-05 |
-| **Título** | Recordatorio de reserva |
-| **Descripción** | Como conductor, quiero recibir un recordatorio de una reserva próxima para no olvidar el espacio reservado. |
-| **Criterio de aceptación 1** | **Given** que el conductor posee una reserva futura activa y se aproxima el periodo reservado, **When** se cumple la condición establecida para enviar el recordatorio, **Then** EasyPark genera una notificación de recordatorio. |
-| **Criterio de aceptación 2** | **Given** que la reserva fue cancelada antes del periodo reservado, **When** llega el momento en que se habría generado el recordatorio, **Then** EasyPark no envía la notificación. |
-
-### US41 - Conocer EasyPark
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US41 |
-| **Epic ID** | EP-06 |
-| **Título** | Conocer EasyPark |
-| **Descripción** | Como visitante, quiero conocer qué es EasyPark para comprender el propósito de la solución. |
-| **Criterio de aceptación 1** | **Given** que el visitante accede al Landing Page, **When** consulta la sección informativa sobre EasyPark, **Then** encuentra una descripción del propósito de la solución. |
-| **Criterio de aceptación 2** | **Given** que el visitante desea conocer la propuesta de valor, **When** revisa la información presentada, **Then** puede identificar el problema que EasyPark busca resolver. |
-
-### US42 - Conocer beneficios para conductores
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US42 |
-| **Epic ID** | EP-06 |
-| **Título** | Conocer beneficios para conductores |
-| **Descripción** | Como visitante conductor, quiero conocer los beneficios de EasyPark para evaluar si la solución satisface mis necesidades. |
-| **Criterio de aceptación 1** | **Given** que el visitante pertenece al segmento de conductores, **When** consulta la información sobre sus beneficios, **Then** encuentra información relacionada con búsqueda, disponibilidad y reservas. |
-| **Criterio de aceptación 2** | **Given** que el visitante desea evaluar la utilidad de EasyPark, **When** revisa los beneficios para conductores, **Then** puede identificar las principales capacidades dirigidas a este segmento. |
-
-### US43 - Conocer beneficios para administradores
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US43 |
-| **Epic ID** | EP-06 |
-| **Título** | Conocer beneficios para administradores |
-| **Descripción** | Como visitante administrador, quiero conocer los beneficios de EasyPark para evaluar su utilidad en mi estacionamiento. |
-| **Criterio de aceptación 1** | **Given** que el visitante pertenece al segmento de administradores, **When** consulta la información sobre sus beneficios, **Then** encuentra información relacionada con gestión, supervisión y reportes. |
-| **Criterio de aceptación 2** | **Given** que el visitante desea evaluar la utilidad de EasyPark para su estacionamiento, **When** revisa sus beneficios, **Then** puede identificar las capacidades dirigidas a administradores. |
-
-### US44 - Conocer funcionalidades principales
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US44 |
-| **Epic ID** | EP-06 |
-| **Título** | Conocer funcionalidades principales |
-| **Descripción** | Como visitante, quiero conocer las funcionalidades principales para comprender cómo EasyPark puede resolver el problema. |
-| **Criterio de aceptación 1** | **Given** que el visitante consulta la información del producto, **When** revisa la sección de funcionalidades, **Then** encuentra las principales capacidades disponibles en EasyPark. |
-| **Criterio de aceptación 2** | **Given** que una funcionalidad no forma parte de la solución actual, **When** el visitante revisa las funcionalidades disponibles, **Then** EasyPark no la presenta como una capacidad actualmente disponible. |
-
-### US45 - Conocer funcionamiento de reservas
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US45 |
-| **Epic ID** | EP-06 |
-| **Título** | Conocer funcionamiento de reservas |
-| **Descripción** | Como visitante conductor, quiero conocer cómo funcionan las reservas para entender el proceso antes de utilizar EasyPark. |
-| **Criterio de aceptación 1** | **Given** que el visitante desea conocer la funcionalidad de reservas, **When** consulta la información correspondiente, **Then** encuentra una explicación sobre el propósito de realizar una reserva. |
-| **Criterio de aceptación 2** | **Given** que el visitante desea conocer los beneficios de reservar un espacio, **When** revisa la información disponible, **Then** identifica que una reserva permite reducir la incertidumbre sobre la disponibilidad. |
-
-### US46 - Conocer gestión digital para administradores
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US46 |
-| **Epic ID** | EP-06 |
-| **Título** | Conocer gestión digital para administradores |
-| **Descripción** | Como visitante administrador, quiero conocer cómo EasyPark digitaliza la operación para evaluar su adopción. |
-| **Criterio de aceptación 1** | **Given** que el visitante consulta información dirigida a administradores, **When** revisa la propuesta de EasyPark, **Then** encuentra información sobre registros, ocupación y supervisión. |
-| **Criterio de aceptación 2** | **Given** que el administrador actualmente utiliza procesos manuales, **When** consulta las capacidades de EasyPark, **Then** puede identificar las alternativas de digitalización ofrecidas por la solución. |
-
-### US47 - Conocer integración progresiva con IoT
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US47 |
-| **Epic ID** | EP-06 |
-| **Título** | Conocer integración progresiva con IoT |
-| **Descripción** | Como visitante administrador, quiero conocer la posibilidad de incorporar IoT progresivamente para evaluar futuras mejoras de automatización. |
-| **Criterio de aceptación 1** | **Given** que el visitante desea conocer las posibilidades de integración tecnológica, **When** consulta la información relacionada con IoT, **Then** identifica que esta tecnología puede incorporarse progresivamente. |
-| **Criterio de aceptación 2** | **Given** que el estacionamiento no dispone actualmente de sensores, **When** el visitante consulta los requisitos iniciales de EasyPark, **Then** identifica que el hardware especializado no es obligatorio para comenzar a utilizar la solución. |
-
-### US48 - Consultar preguntas frecuentes
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US48 |
-| **Epic ID** | EP-06 |
-| **Título** | Consultar preguntas frecuentes |
-| **Descripción** | Como visitante, quiero consultar respuestas a preguntas frecuentes para resolver dudas antes de utilizar EasyPark. |
-| **Criterio de aceptación 1** | **Given** que el visitante posee una duda incluida dentro de las preguntas frecuentes, **When** consulta dicha sección, **Then** encuentra una respuesta relacionada con su consulta. |
-| **Criterio de aceptación 2** | **Given** que el visitante desea conocer aspectos generales del servicio, **When** revisa las preguntas frecuentes, **Then** encuentra información sobre el funcionamiento general de EasyPark. |
-
-### US49 - Contactar con EasyPark
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US49 |
-| **Epic ID** | EP-06 |
-| **Título** | Contactar con EasyPark |
-| **Descripción** | Como visitante, quiero conocer los medios de contacto para comunicarme con el equipo responsable de EasyPark. |
-| **Criterio de aceptación 1** | **Given** que el visitante desea comunicarse con EasyPark, **When** consulta la información de contacto, **Then** encuentra los medios disponibles para comunicarse con el equipo responsable. |
-| **Criterio de aceptación 2** | **Given** que el visitante pertenece a cualquiera de los segmentos objetivo, **When** busca la información de contacto, **Then** puede identificar al menos un medio disponible para comunicarse con EasyPark. |
-
-### US50 - Acceder a la aplicación web
-
-| Campo | Detalle |
-|---|---|
-| **User Story ID** | US50 |
-| **Epic ID** | EP-06 |
-| **Título** | Acceder a la aplicación web |
-| **Descripción** | Como visitante, quiero acceder a la aplicación EasyPark para comenzar a utilizar el servicio. |
-| **Criterio de aceptación 1** | **Given** que la aplicación web se encuentra disponible, **When** el visitante selecciona la opción para acceder a EasyPark, **Then** puede continuar hacia la aplicación web. |
-| **Criterio de aceptación 2** | **Given** que la aplicación web no se encuentra disponible, **When** el visitante intenta acceder, **Then** EasyPark informa que el acceso no puede completarse en ese momento. |
-
+| User Story ID | Epic ID | Título | Descripción | Criterios de aceptación |
+| --- | --- | --- | --- | --- |
+| <a id="us01---buscar-estacionamientos-por-ubicación"></a>US01 | EP-01 | Buscar estacionamientos por ubicación | Como conductor, quiero buscar estacionamientos según una ubicación para encontrar alternativas cercanas a mi destino. | 1. **Given** que existen estacionamientos registrados relacionados con la ubicación ingresada, **When** el conductor realiza la búsqueda indicando una ubicación, **Then** EasyPark muestra los estacionamientos encontrados.<br><br>2. **Given** que no existen estacionamientos relacionados con la ubicación ingresada, **When** el conductor realiza la búsqueda, **Then** EasyPark informa que no se encontraron resultados. |
+| <a id="us02---consultar-estacionamientos-disponibles"></a>US02 | EP-01 | Consultar estacionamientos disponibles | Como conductor, quiero consultar estacionamientos disponibles para reducir el tiempo dedicado a buscar un espacio. | 1. **Given** que existen estacionamientos con al menos un espacio disponible, **When** el conductor consulta los estacionamientos disponibles, **Then** EasyPark muestra los establecimientos que actualmente poseen disponibilidad.<br><br>2. **Given** que ningún estacionamiento posee espacios disponibles, **When** el conductor realiza la consulta, **Then** EasyPark informa que actualmente no existen estacionamientos disponibles. |
+| <a id="us03---consultar-disponibilidad-de-espacios"></a>US03 | EP-01 | Consultar disponibilidad de espacios | Como conductor, quiero conocer la disponibilidad de espacios para decidir si dirigirme al estacionamiento. | 1. **Given** que el estacionamiento seleccionado posee espacios registrados, **When** el conductor consulta su disponibilidad, **Then** EasyPark muestra la cantidad de espacios disponibles.<br><br>2. **Given** que todos los espacios del estacionamiento se encuentran ocupados, **When** el conductor consulta su disponibilidad, **Then** EasyPark muestra que existen cero espacios disponibles.<br><br>3. **Given** que se registra correctamente el ingreso o salida de un vehículo, **When** cambia la ocupación del estacionamiento, **Then** EasyPark actualiza la cantidad de espacios disponibles. |
+| <a id="us04---consultar-tarifas"></a>US04 | EP-01 | Consultar tarifas | Como conductor, quiero conocer las tarifas para evaluar el costo antes de utilizar un estacionamiento. | 1. **Given** que el estacionamiento posee tarifas registradas, **When** el conductor consulta su información, **Then** EasyPark muestra las tarifas vigentes del establecimiento.<br><br>2. **Given** que la tarifa de un estacionamiento ha sido actualizada, **When** el conductor vuelve a consultarla, **Then** EasyPark muestra la tarifa vigente. |
+| <a id="us05---consultar-ubicación"></a>US05 | EP-01 | Consultar ubicación | Como conductor, quiero conocer la ubicación del estacionamiento para evaluar su cercanía a mi destino. | 1. **Given** que el estacionamiento posee una ubicación registrada, **When** el conductor consulta su información, **Then** EasyPark muestra la ubicación correspondiente.<br><br>2. **Given** que el estacionamiento no posee información de ubicación disponible, **When** el conductor realiza la consulta, **Then** EasyPark informa que dicha información no está disponible. |
+| <a id="us06---consultar-características-del-estacionamiento"></a>US06 | EP-01 | Consultar características del estacionamiento | Como conductor, quiero conocer las características de un estacionamiento para elegir una alternativa adecuada. | 1. **Given** que el estacionamiento posee características registradas, **When** el conductor consulta su información, **Then** EasyPark muestra las características disponibles del establecimiento.<br><br>2. **Given** que las características del estacionamiento han sido modificadas, **When** el conductor vuelve a consultarlas, **Then** EasyPark muestra la información actualizada. |
+| <a id="us07---filtrar-por-disponibilidad"></a>US07 | EP-01 | Filtrar por disponibilidad | Como conductor, quiero filtrar estacionamientos con espacios disponibles para evitar revisar establecimientos ocupados. | 1. **Given** que la búsqueda contiene estacionamientos disponibles y ocupados, **When** el conductor aplica el filtro de disponibilidad, **Then** EasyPark muestra únicamente los estacionamientos que poseen espacios disponibles.<br><br>2. **Given** que ningún estacionamiento cumple con el filtro de disponibilidad, **When** el conductor aplica el filtro, **Then** EasyPark informa que no existen resultados. |
+| <a id="us08---filtrar-por-tarifa"></a>US08 | EP-01 | Filtrar por tarifa | Como conductor, quiero filtrar estacionamientos según su tarifa para encontrar alternativas acordes con mi presupuesto. | 1. **Given** que existen estacionamientos con diferentes tarifas, **When** el conductor establece un rango de tarifa y aplica el filtro, **Then** EasyPark muestra únicamente los estacionamientos cuya tarifa se encuentra dentro del rango indicado.<br><br>2. **Given** que ningún estacionamiento posee una tarifa dentro del rango seleccionado, **When** el conductor aplica el filtro, **Then** EasyPark informa que no existen resultados. |
+| <a id="us09---ordenar-por-cercanía"></a>US09 | EP-01 | Ordenar por cercanía | Como conductor, quiero ordenar estacionamientos según su cercanía para encontrar rápidamente los más próximos. | 1. **Given** que existen varios estacionamientos con información de ubicación, **When** el conductor selecciona la opción de ordenar por cercanía, **Then** EasyPark presenta los estacionamientos desde el más cercano hasta el más lejano.<br><br>2. **Given** que un estacionamiento no posee información suficiente para determinar su cercanía, **When** se realiza el ordenamiento, **Then** EasyPark evita utilizar dicho estacionamiento para calcular la proximidad. |
+| <a id="us10---comparar-estacionamientos"></a>US10 | EP-01 | Comparar estacionamientos | Como conductor, quiero comparar estacionamientos para seleccionar la alternativa que mejor se adapte a mis necesidades. | 1. **Given** que existen varios estacionamientos disponibles para consultar, **When** el conductor compara sus opciones, **Then** EasyPark proporciona información comparable de disponibilidad, tarifa y ubicación.<br><br>2. **Given** que alguno de los estacionamientos no posee determinada información, **When** el conductor realiza la comparación, **Then** EasyPark identifica los datos que no se encuentran disponibles. |
+| <a id="us11---reservar-espacio"></a>US11 | EP-02 | Reservar espacio | Como conductor, quiero reservar un espacio para tener mayor certeza de encontrar estacionamiento al llegar. | 1. **Given** que existe disponibilidad para el periodo seleccionado, **When** el conductor confirma la reserva, **Then** EasyPark registra la reserva correctamente.<br><br>2. **Given** que no existen espacios disponibles para el periodo seleccionado, **When** el conductor intenta confirmar la reserva, **Then** EasyPark impide registrarla e informa que no existe disponibilidad.<br><br>3. **Given** que los datos requeridos para realizar la reserva están incompletos, **When** el conductor intenta confirmarla, **Then** EasyPark impide registrar la reserva hasta completar la información requerida. |
+| <a id="us12---consultar-reserva-activa"></a>US12 | EP-02 | Consultar reserva activa | Como conductor, quiero consultar mi reserva para comprobar que continúa vigente. | 1. **Given** que el conductor posee una reserva activa, **When** consulta sus reservas activas, **Then** EasyPark muestra la reserva vigente.<br><br>2. **Given** que el conductor no posee reservas activas, **When** realiza la consulta, **Then** EasyPark informa que actualmente no posee reservas activas. |
+| <a id="us13---cancelar-reserva"></a>US13 | EP-02 | Cancelar reserva | Como conductor, quiero cancelar una reserva que ya no utilizaré para liberar el espacio. | 1. **Given** que existe una reserva activa que puede ser cancelada, **When** el conductor confirma su cancelación, **Then** EasyPark cambia el estado de la reserva a cancelada y libera la disponibilidad asociada.<br><br>2. **Given** que la reserva ya se encuentra cancelada o finalizada, **When** el conductor intenta cancelarla, **Then** EasyPark rechaza la operación e informa que la reserva no puede cancelarse. |
+| <a id="us14---recibir-confirmación-de-reserva"></a>US14 | EP-02 | Recibir confirmación de reserva | Como conductor, quiero recibir una confirmación de mi reserva para saber que fue registrada correctamente. | 1. **Given** que una reserva se registra correctamente, **When** finaliza el proceso de reserva, **Then** EasyPark genera una confirmación indicando que la reserva fue registrada.<br><br>2. **Given** que la reserva no pudo registrarse, **When** finaliza el intento, **Then** EasyPark informa que la operación no fue confirmada. |
+| <a id="us15---consultar-historial-de-reservas"></a>US15 | EP-02 | Consultar historial de reservas | Como conductor, quiero consultar mis reservas anteriores para revisar los estacionamientos que he utilizado. | 1. **Given** que el conductor posee reservas anteriores, **When** consulta su historial, **Then** EasyPark muestra los registros de sus reservas anteriores.<br><br>2. **Given** que el conductor no posee reservas anteriores, **When** consulta su historial, **Then** EasyPark informa que no existen registros disponibles. |
+| <a id="us16---consultar-estado-de-reserva"></a>US16 | EP-02 | Consultar estado de reserva | Como conductor, quiero conocer el estado de mi reserva para saber si continúa activa, fue cancelada o finalizó. | 1. **Given** que existe una reserva registrada, **When** el conductor consulta su estado, **Then** EasyPark muestra si la reserva se encuentra activa, cancelada o finalizada.<br><br>2. **Given** que el estado de la reserva ha cambiado, **When** el conductor vuelve a consultarla, **Then** EasyPark muestra el estado actualizado. |
+| <a id="us17---validar-disponibilidad-antes-de-reservar"></a>US17 | EP-02 | Validar disponibilidad antes de reservar | Como conductor, quiero verificar que exista disponibilidad antes de confirmar una reserva para evitar inconsistencias. | 1. **Given** que existen espacios disponibles para el periodo seleccionado, **When** el conductor solicita continuar con la reserva, **Then** EasyPark permite continuar con el proceso.<br><br>2. **Given** que ya no existen espacios disponibles para el periodo seleccionado, **When** EasyPark valida la disponibilidad antes de confirmar, **Then** impide registrar la reserva e informa al conductor que no existe disponibilidad. |
+| <a id="us18---consultar-datos-de-la-reserva"></a>US18 | EP-02 | Consultar datos de la reserva | Como conductor, quiero consultar los datos de mi reserva para conocer las condiciones asociadas. | 1. **Given** que existe una reserva registrada, **When** el conductor consulta su detalle, **Then** EasyPark muestra el estacionamiento, estado y periodo asociados a la reserva.<br><br>2. **Given** que la reserva solicitada no existe, **When** el conductor intenta consultar sus datos, **Then** EasyPark informa que no se encontró el registro. |
+| <a id="us19---registrar-ingreso-de-vehículo"></a>US19 | EP-03 | Registrar ingreso de vehículo | Como administrador, quiero registrar el ingreso de un vehículo para mantener actualizada la ocupación. | 1. **Given** que existe capacidad disponible en el estacionamiento, **When** el administrador registra un ingreso válido, **Then** EasyPark almacena el movimiento de ingreso.<br><br>2. **Given** que el ingreso fue registrado correctamente, **When** finaliza la operación, **Then** EasyPark actualiza la ocupación del estacionamiento.<br><br>3. **Given** que no existen espacios disponibles, **When** el administrador intenta registrar un nuevo ingreso, **Then** EasyPark impide completar la operación e informa que el estacionamiento no posee disponibilidad. |
+| <a id="us20---registrar-salida-de-vehículo"></a>US20 | EP-03 | Registrar salida de vehículo | Como administrador, quiero registrar la salida de un vehículo para liberar el espacio utilizado. | 1. **Given** que el vehículo posee un ingreso activo, **When** el administrador registra su salida, **Then** EasyPark almacena el movimiento de salida.<br><br>2. **Given** que la salida fue registrada correctamente, **When** finaliza la operación, **Then** EasyPark libera el espacio asociado y actualiza la ocupación.<br><br>3. **Given** que el vehículo no posee un ingreso activo, **When** el administrador intenta registrar su salida, **Then** EasyPark rechaza la operación e informa que no existe un ingreso activo asociado. |
+| <a id="us21---consultar-ocupación-actual"></a>US21 | EP-03 | Consultar ocupación actual | Como administrador, quiero conocer la ocupación actual para saber cuántos espacios se encuentran disponibles. | 1. **Given** que existen espacios y movimientos registrados, **When** el administrador consulta la ocupación actual, **Then** EasyPark muestra la cantidad de espacios disponibles y ocupados.<br><br>2. **Given** que se registra correctamente un nuevo ingreso o salida, **When** cambia la ocupación, **Then** EasyPark actualiza la información disponible para futuras consultas. |
+| <a id="us22---consultar-vehículo-estacionado"></a>US22 | EP-03 | Consultar vehículo estacionado | Como administrador, quiero consultar un vehículo para conocer su ingreso y permanencia. | 1. **Given** que el vehículo posee un ingreso activo, **When** el administrador realiza su consulta, **Then** EasyPark muestra la información registrada sobre su ingreso y permanencia.<br><br>2. **Given** que el vehículo no posee un ingreso activo, **When** el administrador realiza la consulta, **Then** EasyPark informa que el vehículo no se encuentra registrado como estacionado. |
+| <a id="us23---registrar-espacios"></a>US23 | EP-03 | Registrar espacios | Como administrador, quiero registrar los espacios de mi estacionamiento para mantener control sobre su capacidad. | 1. **Given** que el administrador proporciona los datos requeridos para un nuevo espacio, **When** confirma su registro, **Then** EasyPark incorpora el espacio al estacionamiento.<br><br>2. **Given** que el espacio ya se encuentra registrado, **When** el administrador intenta registrarlo nuevamente, **Then** EasyPark rechaza el registro duplicado. |
+| <a id="us24---actualizar-estado-de-espacio"></a>US24 | EP-03 | Actualizar estado de espacio | Como administrador, quiero actualizar el estado de un espacio para reflejar correctamente su condición. | 1. **Given** que existe un espacio registrado, **When** el administrador selecciona un nuevo estado válido y confirma el cambio, **Then** EasyPark almacena el nuevo estado del espacio.<br><br>2. **Given** que el cambio de estado solicitado no es válido, **When** el administrador intenta actualizar el espacio, **Then** EasyPark rechaza la operación y conserva su estado anterior. |
+| <a id="us25---gestionar-zonas"></a>US25 | EP-03 | Gestionar zonas | Como administrador, quiero organizar los espacios por zonas para distribuir mejor los vehículos. | 1. **Given** que existen espacios registrados, **When** el administrador los asigna a una zona, **Then** EasyPark conserva la asociación entre los espacios y la zona seleccionada.<br><br>2. **Given** que una zona existente es modificada, **When** el administrador guarda los cambios, **Then** EasyPark actualiza las asociaciones correspondientes. |
+| <a id="us26---clasificar-espacios-según-tipo-de-usuario"></a>US26 | EP-03 | Clasificar espacios según tipo de usuario | Como administrador, quiero clasificar espacios según el tipo de usuario para mantener organizada su distribución. | 1. **Given** que existe un espacio registrado, **When** el administrador le asigna un tipo de usuario válido, **Then** EasyPark guarda la clasificación seleccionada.<br><br>2. **Given** que un espacio ya posee una clasificación, **When** el administrador modifica el tipo de usuario asociado, **Then** EasyPark actualiza la clasificación. |
+| <a id="us27---reasignar-vehículo"></a>US27 | EP-03 | Reasignar vehículo | Como administrador, quiero reasignar un vehículo a otro espacio para resolver cambios operativos. | 1. **Given** que el vehículo se encuentra estacionado y existe otro espacio disponible, **When** el administrador confirma la reasignación, **Then** EasyPark actualiza el espacio asociado al vehículo.<br><br>2. **Given** que el espacio seleccionado para la reasignación se encuentra ocupado, **When** el administrador intenta confirmar el cambio, **Then** EasyPark rechaza la operación. |
+| <a id="us28---consultar-historial-de-movimientos"></a>US28 | EP-03 | Consultar historial de movimientos | Como administrador, quiero consultar ingresos y salidas anteriores para disponer de un registro confiable de la operación. | 1. **Given** que existen movimientos registrados, **When** el administrador consulta el historial, **Then** EasyPark muestra los ingresos y salidas almacenados.<br><br>2. **Given** que el administrador selecciona un periodo de consulta, **When** solicita visualizar el historial, **Then** EasyPark muestra únicamente los movimientos pertenecientes al periodo seleccionado.<br><br>3. **Given** que no existen movimientos en el periodo seleccionado, **When** el administrador realiza la consulta, **Then** EasyPark informa que no existen registros para dicho periodo. |
+| <a id="us29---recibir-alerta-por-permanencia"></a>US29 | EP-04 | Recibir alerta por permanencia | Como administrador, quiero conocer cuando un vehículo excede el tiempo establecido para detectar situaciones irregulares. | 1. **Given** que un vehículo permanece en el estacionamiento por más tiempo del establecido, **When** EasyPark detecta que se excedió dicho límite, **Then** genera una alerta de permanencia.<br><br>2. **Given** que el vehículo todavía no supera el tiempo establecido, **When** EasyPark evalúa su permanencia, **Then** no genera una alerta. |
+| <a id="us30---consultar-alertas-activas"></a>US30 | EP-04 | Consultar alertas activas | Como administrador, quiero consultar las alertas activas para identificar situaciones que requieren atención. | 1. **Given** que existen alertas pendientes, **When** el administrador consulta las alertas activas, **Then** EasyPark muestra las alertas que todavía requieren atención.<br><br>2. **Given** que no existen alertas pendientes, **When** el administrador realiza la consulta, **Then** EasyPark informa que no existen alertas activas. |
+| <a id="us31---resolver-alerta"></a>US31 | EP-04 | Resolver alerta | Como administrador, quiero marcar una alerta como resuelta para mantener actualizado el seguimiento de incidencias. | 1. **Given** que existe una alerta activa, **When** el administrador confirma que fue resuelta, **Then** EasyPark cambia su estado a resuelta.<br><br>2. **Given** que una alerta ya se encuentra resuelta, **When** el administrador vuelve a consultarla, **Then** EasyPark conserva y muestra su estado como resuelta. |
+| <a id="us32---consultar-reporte-de-ocupación"></a>US32 | EP-04 | Consultar reporte de ocupación | Como administrador, quiero consultar reportes de ocupación para analizar el uso de los espacios. | 1. **Given** que existen datos de ocupación registrados para el periodo seleccionado, **When** el administrador solicita el reporte, **Then** EasyPark muestra la información de ocupación correspondiente al periodo.<br><br>2. **Given** que no existen datos de ocupación para el periodo seleccionado, **When** el administrador solicita el reporte, **Then** EasyPark informa que no existen datos disponibles. |
+| <a id="us33---consultar-reporte-de-movimientos"></a>US33 | EP-04 | Consultar reporte de movimientos | Como administrador, quiero consultar reportes de ingresos y salidas para analizar el flujo de vehículos. | 1. **Given** que existen ingresos y salidas registrados, **When** el administrador solicita el reporte de movimientos, **Then** EasyPark muestra los movimientos correspondientes.<br><br>2. **Given** que el administrador selecciona un periodo determinado, **When** genera el reporte, **Then** EasyPark considera únicamente los movimientos registrados dentro de dicho periodo.<br><br>3. **Given** que no existen movimientos para el periodo seleccionado, **When** el administrador genera el reporte, **Then** EasyPark informa que no existen datos disponibles. |
+| <a id="us34---consultar-tiempos-de-permanencia"></a>US34 | EP-04 | Consultar tiempos de permanencia | Como administrador, quiero consultar los tiempos de permanencia para comprender cuánto utilizan los clientes el estacionamiento. | 1. **Given** que existen ingresos y salidas registrados para los vehículos, **When** el administrador consulta los tiempos de permanencia, **Then** EasyPark muestra la duración correspondiente a cada estancia registrada.<br><br>2. **Given** que un vehículo todavía se encuentra dentro del estacionamiento, **When** el administrador consulta su permanencia, **Then** EasyPark muestra su tiempo de permanencia actual. |
+| <a id="us35---supervisar-estacionamiento-remotamente"></a>US35 | EP-04 | Supervisar estacionamiento remotamente | Como administrador, quiero consultar el estado del estacionamiento sin estar presente físicamente para mantener el control de la operación. | 1. **Given** que existe información operativa registrada, **When** el administrador consulta remotamente el estado del estacionamiento, **Then** EasyPark muestra la ocupación y los movimientos vigentes.<br><br>2. **Given** que se registra un nuevo ingreso o salida, **When** el administrador vuelve a consultar el estado del estacionamiento, **Then** EasyPark muestra la información operativa actualizada. |
+| <a id="us36---notificación-de-tiempo-restante"></a>US36 | EP-05 | Notificación de tiempo restante | Como conductor, quiero conocer el tiempo restante de mi estacionamiento para evitar exceder el periodo previsto. | 1. **Given** que el conductor posee una estancia activa y se aproxima el final del periodo establecido, **When** se cumple la condición configurada para realizar el aviso, **Then** EasyPark genera una notificación de tiempo restante.<br><br>2. **Given** que todavía no se cumple la condición para enviar el aviso, **When** EasyPark evalúa la estancia activa, **Then** no genera la notificación de tiempo restante. |
+| <a id="us37---notificación-de-vencimiento"></a>US37 | EP-05 | Notificación de vencimiento | Como conductor, quiero recibir un aviso cuando finalice mi periodo para evitar inconvenientes adicionales. | 1. **Given** que el conductor posee una estancia activa, **When** se alcanza el final del periodo establecido, **Then** EasyPark genera una notificación de vencimiento.<br><br>2. **Given** que la estancia finalizó antes del vencimiento originalmente previsto, **When** se alcanza la hora que había sido establecida como vencimiento, **Then** EasyPark no genera una nueva notificación. |
+| <a id="us38---confirmación-de-ingreso"></a>US38 | EP-05 | Confirmación de ingreso | Como conductor, quiero recibir confirmación de mi ingreso para saber que mi vehículo fue registrado correctamente. | 1. **Given** que el ingreso del vehículo se registra correctamente, **When** finaliza el registro, **Then** EasyPark genera una confirmación de ingreso para el conductor.<br><br>2. **Given** que el ingreso no pudo ser registrado, **When** finaliza el intento, **Then** EasyPark informa que el ingreso no fue confirmado. |
+| <a id="us39---confirmación-de-salida"></a>US39 | EP-05 | Confirmación de salida | Como conductor, quiero recibir confirmación de mi salida para saber que mi permanencia finalizó correctamente. | 1. **Given** que la salida del vehículo se registra correctamente, **When** finaliza el registro, **Then** EasyPark genera una confirmación de salida para el conductor.<br><br>2. **Given** que no existe una estancia activa asociada al vehículo, **When** se intenta registrar su salida, **Then** EasyPark informa que la operación no puede completarse. |
+| <a id="us40---recordatorio-de-reserva"></a>US40 | EP-05 | Recordatorio de reserva | Como conductor, quiero recibir un recordatorio de una reserva próxima para no olvidar el espacio reservado. | 1. **Given** que el conductor posee una reserva futura activa y se aproxima el periodo reservado, **When** se cumple la condición establecida para enviar el recordatorio, **Then** EasyPark genera una notificación de recordatorio.<br><br>2. **Given** que la reserva fue cancelada antes del periodo reservado, **When** llega el momento en que se habría generado el recordatorio, **Then** EasyPark no envía la notificación. |
+| <a id="us41---conocer-easypark"></a>US41 | EP-06 | Conocer EasyPark | Como visitante, quiero conocer qué es EasyPark para comprender el propósito de la solución. | 1. **Given** que el visitante accede al Landing Page, **When** consulta la sección informativa sobre EasyPark, **Then** encuentra una descripción del propósito de la solución.<br><br>2. **Given** que el visitante desea conocer la propuesta de valor, **When** revisa la información presentada, **Then** puede identificar el problema que EasyPark busca resolver. |
+| <a id="us42---conocer-beneficios-para-conductores"></a>US42 | EP-06 | Conocer beneficios para conductores | Como visitante conductor, quiero conocer los beneficios de EasyPark para evaluar si la solución satisface mis necesidades. | 1. **Given** que el visitante pertenece al segmento de conductores, **When** consulta la información sobre sus beneficios, **Then** encuentra información relacionada con búsqueda, disponibilidad y reservas.<br><br>2. **Given** que el visitante desea evaluar la utilidad de EasyPark, **When** revisa los beneficios para conductores, **Then** puede identificar las principales capacidades dirigidas a este segmento. |
+| <a id="us43---conocer-beneficios-para-administradores"></a>US43 | EP-06 | Conocer beneficios para administradores | Como visitante administrador, quiero conocer los beneficios de EasyPark para evaluar su utilidad en mi estacionamiento. | 1. **Given** que el visitante pertenece al segmento de administradores, **When** consulta la información sobre sus beneficios, **Then** encuentra información relacionada con gestión, supervisión y reportes.<br><br>2. **Given** que el visitante desea evaluar la utilidad de EasyPark para su estacionamiento, **When** revisa sus beneficios, **Then** puede identificar las capacidades dirigidas a administradores. |
+| <a id="us44---conocer-funcionalidades-principales"></a>US44 | EP-06 | Conocer funcionalidades principales | Como visitante, quiero conocer las funcionalidades principales para comprender cómo EasyPark puede resolver el problema. | 1. **Given** que el visitante consulta la información del producto, **When** revisa la sección de funcionalidades, **Then** encuentra las principales capacidades disponibles en EasyPark.<br><br>2. **Given** que una funcionalidad no forma parte de la solución actual, **When** el visitante revisa las funcionalidades disponibles, **Then** EasyPark no la presenta como una capacidad actualmente disponible. |
+| <a id="us45---conocer-funcionamiento-de-reservas"></a>US45 | EP-06 | Conocer funcionamiento de reservas | Como visitante conductor, quiero conocer cómo funcionan las reservas para entender el proceso antes de utilizar EasyPark. | 1. **Given** que el visitante desea conocer la funcionalidad de reservas, **When** consulta la información correspondiente, **Then** encuentra una explicación sobre el propósito de realizar una reserva.<br><br>2. **Given** que el visitante desea conocer los beneficios de reservar un espacio, **When** revisa la información disponible, **Then** identifica que una reserva permite reducir la incertidumbre sobre la disponibilidad. |
+| <a id="us46---conocer-gestión-digital-para-administradores"></a>US46 | EP-06 | Conocer gestión digital para administradores | Como visitante administrador, quiero conocer cómo EasyPark digitaliza la operación para evaluar su adopción. | 1. **Given** que el visitante consulta información dirigida a administradores, **When** revisa la propuesta de EasyPark, **Then** encuentra información sobre registros, ocupación y supervisión.<br><br>2. **Given** que el administrador actualmente utiliza procesos manuales, **When** consulta las capacidades de EasyPark, **Then** puede identificar las alternativas de digitalización ofrecidas por la solución. |
+| <a id="us47---conocer-integración-progresiva-con-iot"></a>US47 | EP-06 | Conocer integración progresiva con IoT | Como visitante administrador, quiero conocer la posibilidad de incorporar IoT progresivamente para evaluar futuras mejoras de automatización. | 1. **Given** que el visitante desea conocer las posibilidades de integración tecnológica, **When** consulta la información relacionada con IoT, **Then** identifica que esta tecnología puede incorporarse progresivamente.<br><br>2. **Given** que el estacionamiento no dispone actualmente de sensores, **When** el visitante consulta los requisitos iniciales de EasyPark, **Then** identifica que el hardware especializado no es obligatorio para comenzar a utilizar la solución. |
+| <a id="us48---consultar-preguntas-frecuentes"></a>US48 | EP-06 | Consultar preguntas frecuentes | Como visitante, quiero consultar respuestas a preguntas frecuentes para resolver dudas antes de utilizar EasyPark. | 1. **Given** que el visitante posee una duda incluida dentro de las preguntas frecuentes, **When** consulta dicha sección, **Then** encuentra una respuesta relacionada con su consulta.<br><br>2. **Given** que el visitante desea conocer aspectos generales del servicio, **When** revisa las preguntas frecuentes, **Then** encuentra información sobre el funcionamiento general de EasyPark. |
+| <a id="us49---contactar-con-easypark"></a>US49 | EP-06 | Contactar con EasyPark | Como visitante, quiero conocer los medios de contacto para comunicarme con el equipo responsable de EasyPark. | 1. **Given** que el visitante desea comunicarse con EasyPark, **When** consulta la información de contacto, **Then** encuentra los medios disponibles para comunicarse con el equipo responsable.<br><br>2. **Given** que el visitante pertenece a cualquiera de los segmentos objetivo, **When** busca la información de contacto, **Then** puede identificar al menos un medio disponible para comunicarse con EasyPark. |
+| <a id="us50---acceder-a-la-aplicación-web"></a>US50 | EP-06 | Acceder a la aplicación web | Como visitante, quiero acceder a la aplicación EasyPark para comenzar a utilizar el servicio. | 1. **Given** que la aplicación web se encuentra disponible, **When** el visitante selecciona la opción para acceder a EasyPark, **Then** puede continuar hacia la aplicación web.<br><br>2. **Given** que la aplicación web no se encuentra disponible, **When** el visitante intenta acceder, **Then** EasyPark informa que el acceso no puede completarse en ese momento. |
 
 ## 3.1.2. Technical Stories
 
@@ -763,6 +260,7 @@ El Impact Mapping es una técnica de planificación estratégica que permite rel
 
 <img src="../assets/images/Impact map Administradores.png" >
 
+La trazabilidad de los requerimientos se apoya en las Epics, los identificadores de historias y los contratos de servicio. El estado de ejecución no se deduce únicamente de la existencia de un endpoint: requiere verificar los criterios de aceptación, las restricciones por rol y los resultados observables en la aplicación. Los requerimientos de evolución conservan su identidad en el Product Backlog aunque no formen parte del alcance implementado.
 
 ## 3.3. Product Backlog
 Link del Trello : https://trello.com/b/KxGrDhN2/sprintseasypark
@@ -839,8 +337,3 @@ Link del Trello : https://trello.com/b/KxGrDhN2/sprintseasypark
 | 64 | US-47 | Conocer integración progresiva con IoT | Como visitante administrador, quiero conocer la posibilidad de incorporar IoT progresivamente para evaluar futuras mejoras de automatización. | 2 |
 | 65 | US-48 | Consultar preguntas frecuentes | Como visitante, quiero consultar respuestas a preguntas frecuentes para resolver dudas antes de utilizar EasyPark. | 2 |
 | 66 | US-49 | Contactar con EasyPark | Como visitante, quiero conocer los medios de contacto para comunicarme con el equipo responsable de EasyPark. | 2 |
-
-
-
-
-
